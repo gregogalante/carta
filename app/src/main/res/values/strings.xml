@@ -38,6 +38,15 @@
     <string name="short_wallpaper">Wallpaper</string>
 
     <string name="paper_intensity_title">Texture intensity</string>
+    <string name="warm_mode_title">Through the day</string>
+    <string name="warm_mode_gradual">Gradual</string>
+    <string name="warm_mode_always">Always warm</string>
+
+    <string name="theme_title">Theme</string>
+    <string name="theme_description">The look of the phone while Carta is on. Your own comes back when you turn it off.</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 
     <string name="section_setup">Setup</string>
     <string name="setup_secure_title">System permission</string>
@@ -59,4 +68,6 @@
     <string name="widget_description">Turn Carta on and off from the home screen.</string>
     <string name="widget_state_on">On</string>
     <string name="widget_state_off">Off</string>
+    <string name="widget_theme_label">Carta light and dark</string>
+    <string name="widget_theme_description">Turn Carta on in the light or dark theme from the home screen.</string>
 </resources>

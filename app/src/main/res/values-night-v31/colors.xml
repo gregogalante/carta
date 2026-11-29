@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material You on ink: a lighter tone of the system accent, readable as text. -->
+    <color name="accent">@android:color/system_accent1_300</color>
+    <color name="accent_fill">@android:color/system_accent1_600</color>
+</resources>

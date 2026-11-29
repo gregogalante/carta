@@ -1,8 +1,11 @@
 package com.gregoriogalante.carta
 
 import android.Manifest
+import android.annotation.SuppressLint
+import android.app.UiModeManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.provider.Settings
 import java.time.Clock
 import java.time.LocalTime
@@ -28,6 +31,8 @@ class SecureSettings(private val context: Context, private val clock: Clock = Cl
         val restoreAs: (String) -> String = { it },
         val onValue: (original: String?, now: LocalTime) -> String,
     ) {
+        val backupKey get() = "$table/$key"
+
         constructor(table: Table, key: String, onValue: String, systemDefault: String) :
             this(table, key, systemDefault, onValue = { _, _ -> onValue })
     }
@@ -43,14 +48,38 @@ class SecureSettings(private val context: Context, private val clock: Clock = Cl
      * Returns false when Android refuses a write, so the effect is reported as not applied.
      */
     fun set(toggle: Toggle, on: Boolean): Boolean = try {
-        TWEAKS[toggle]?.forEach { if (on) enable(it) else restore(it) }
+        tweaks[toggle]?.forEach { if (on) enable(it) else restore(it) }
+        true
+    } catch (e: SecurityException) {
+        false
+    }
+
+    /**
+     * Forces the system dark theme on or off; null puts the user's own setting back. Third-party
+     * apps may not call UiModeManager.setNightMode, and Android reads this key only at boot and when
+     * leaving car mode: a car mode round trip makes the change take effect now.
+     */
+    @SuppressLint("WrongConstant") // disableCarMode(0): no flag, so it does not jump to the home screen.
+    fun setNightMode(dark: Boolean?): Boolean = try {
+        val uiModeManager = context.getSystemService(UiModeManager::class.java)
+        // Its getter mirrors the key (auto, no, yes, custom) and needs no read access to it.
+        val current = uiModeManager.nightMode.toString()
+        val tweak = Tweak(Table.SECURE, UI_NIGHT_MODE, if (dark == true) NIGHT_YES else NIGHT_NO, current)
+        val target = if (dark == null) backup.getString(tweak.backupKey, null) else tweak.onValue(null, LocalTime.MIN)
+        if (dark == null) restore(tweak) else enable(tweak)
+        // The round trip recreates every app on screen: only when the theme changes. Already in car
+        // mode (driving), leaving it would disrupt the user; the theme then applies when they do.
+        if (target != null && target != current && uiModeManager.currentModeType != Configuration.UI_MODE_TYPE_CAR) {
+            uiModeManager.enableCarMode(0)
+            uiModeManager.disableCarMode(0)
+        }
         true
     } catch (e: SecurityException) {
         false
     }
 
     private fun enable(tweak: Tweak) {
-        val backupKey = "${tweak.table}/${tweak.key}"
+        val backupKey = tweak.backupKey
         if (!backup.contains(backupKey)) {
             backup.edit().putString(backupKey, read(tweak) ?: tweak.systemDefault ?: UNSET).apply()
         }
@@ -59,7 +88,7 @@ class SecureSettings(private val context: Context, private val clock: Clock = Cl
     }
 
     private fun restore(tweak: Tweak) {
-        val backupKey = "${tweak.table}/${tweak.key}"
+        val backupKey = tweak.backupKey
         val original = backup.getString(backupKey, null) ?: return
         write(tweak, original.takeUnless { it == UNSET }?.let(tweak.restoreAs))
         backup.edit().remove(backupKey).apply()
@@ -102,10 +131,19 @@ class SecureSettings(private val context: Context, private val clock: Clock = Cl
         const val FONT_WEIGHT_ADJUSTMENT = "font_weight_adjustment"
         const val BOLD_WEIGHT = "300"
 
+        // Hidden Settings.Secure key behind the dark theme switch: 1 = light, 2 = dark.
+        const val UI_NIGHT_MODE = "ui_night_mode"
+        const val NIGHT_NO = "1"
+        const val NIGHT_YES = "2"
+
         // Marks a key that had no value, so restoring removes it instead of inventing a default.
         const val UNSET = ""
 
-        val TWEAKS = mapOf(
+    }
+
+    // Not in the companion: warm light reads the user's chosen mode.
+    private val tweaks by lazy {
+        mapOf(
             Toggle.GRAYSCALE to listOf(
                 Tweak(Table.SECURE, DALTONIZER_MODE, MONOCHROMACY, "12"),
                 Tweak(Table.SECURE, DALTONIZER_ENABLED, "1", "0"),
@@ -113,7 +151,7 @@ class SecureSettings(private val context: Context, private val clock: Clock = Cl
             Toggle.WARM_LIGHT to listOf(
                 // A Night Light already warmer than the schedule is the user's choice: keep it.
                 Tweak(Table.SECURE, NIGHT_DISPLAY_TEMPERATURE, null) { original, now ->
-                    val scheduled = WarmLightSchedule.kelvinAt(now)
+                    val scheduled = WarmLightSchedule.kelvinAt(now, context.einkPrefs().warmLightMode())
                     minOf(original?.toIntOrNull() ?: scheduled, scheduled).toString()
                 },
                 // Manual mode, or a sunrise schedule would switch it off while Carta is on.

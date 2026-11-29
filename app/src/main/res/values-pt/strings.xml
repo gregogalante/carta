@@ -31,6 +31,15 @@
     <string name="short_wallpaper">Fundo</string>
 
     <string name="paper_intensity_title">Intensidade da textura</string>
+    <string name="warm_mode_title">Ao longo do dia</string>
+    <string name="warm_mode_gradual">Gradual</string>
+    <string name="warm_mode_always">Sempre quente</string>
+
+    <string name="theme_title">Tema</string>
+    <string name="theme_description">A aparência do telefone enquanto o Carta está ativo. O seu volta quando o desativa.</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
 
     <string name="section_setup">Configuração</string>
     <string name="setup_secure_title">Permissão do sistema</string>
@@ -52,4 +61,6 @@
     <string name="widget_description">Ligue e desligue o Carta pela tela inicial.</string>
     <string name="widget_state_on">Ligada</string>
     <string name="widget_state_off">Desligada</string>
+    <string name="widget_theme_label">Carta claro e escuro</string>
+    <string name="widget_theme_description">Ative o Carta com tema claro ou escuro a partir do ecrã inicial.</string>
 </resources>

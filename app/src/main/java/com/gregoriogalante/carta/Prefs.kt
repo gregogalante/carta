@@ -101,3 +101,31 @@ fun SharedPreferences.paperIntensity(darkTheme: Boolean): Int {
     val suggested = suggestedPaperIntensity(darkTheme)
     return if (isPaperIntensityAuto()) suggested else getInt(PAPER_INTENSITY_KEY, suggested)
 }
+
+/** Theme Carta puts the phone in while on; [SYSTEM] leaves the phone's own. */
+enum class CartaTheme(val key: String, val dark: Boolean?) {
+    SYSTEM("system", null),
+    LIGHT("light", false),
+    DARK("dark", true),
+}
+
+const val THEME_KEY = "theme"
+/** Theme forced by the current session: the preferred one, or the one picked on the theme widget. */
+const val ACTIVE_THEME_KEY = "active_theme"
+
+private fun SharedPreferences.theme(key: String) =
+    CartaTheme.entries.find { it.key == getString(key, null) } ?: CartaTheme.SYSTEM
+
+fun SharedPreferences.preferredTheme() = theme(THEME_KEY)
+
+// Reset to SYSTEM on switching off, and written before the effects on switching on: the wallpaper
+// reads it to pick its color.
+fun SharedPreferences.activeTheme() = theme(ACTIVE_THEME_KEY)
+
+/** How warm light changes while on: following the time of day, or at its evening warmth throughout. */
+enum class WarmLightMode(val key: String) { GRADUAL("gradual"), ALWAYS("always") }
+
+const val WARM_LIGHT_MODE_KEY = "warm_light_mode"
+
+fun SharedPreferences.warmLightMode() =
+    WarmLightMode.entries.find { it.key == getString(WARM_LIGHT_MODE_KEY, null) } ?: WarmLightMode.GRADUAL

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2×1: Carta in the light theme and in the dark one, side by side, each with its own pill switch. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:background="@drawable/bg_widget"
+    android:clipToOutline="true"
+    tools:targetApi="31"
+    android:orientation="horizontal"
+    android:paddingVertical="8dp">
+
+    <LinearLayout
+        android:id="@+id/theme_light"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:maxLines="1"
+            android:text="@string/theme_light"
+            android:textColor="@color/widget_on_surface"
+            android:textSize="15sp" />
+
+        <FrameLayout
+            android:id="@+id/light_track"
+            android:layout_width="40dp"
+            android:layout_height="24dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_widget_track_off"
+            android:padding="4dp">
+
+            <ImageView
+                android:id="@+id/light_knob_off"
+                android:importantForAccessibility="no"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="start|center_vertical"
+                android:background="@drawable/bg_widget_knob_off" />
+
+            <ImageView
+                android:id="@+id/light_knob_on"
+                android:importantForAccessibility="no"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="end|center_vertical"
+                android:background="@drawable/bg_widget_knob_on"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginVertical="6dp"
+        android:alpha="0.3"
+        android:background="@color/widget_on_surface_muted" />
+
+    <LinearLayout
+        android:id="@+id/theme_dark"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:maxLines="1"
+            android:text="@string/theme_dark"
+            android:textColor="@color/widget_on_surface"
+            android:textSize="15sp" />
+
+        <FrameLayout
+            android:id="@+id/dark_track"
+            android:layout_width="40dp"
+            android:layout_height="24dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_widget_track_off"
+            android:padding="4dp">
+
+            <ImageView
+                android:id="@+id/dark_knob_off"
+                android:importantForAccessibility="no"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="start|center_vertical"
+                android:background="@drawable/bg_widget_knob_off" />
+
+            <ImageView
+                android:id="@+id/dark_knob_on"
+                android:importantForAccessibility="no"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="end|center_vertical"
+                android:background="@drawable/bg_widget_knob_on"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

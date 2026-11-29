@@ -12,6 +12,12 @@ class WarmLightScheduleTest {
     private fun kelvinAt(hour: Int, minute: Int = 0) = WarmLightSchedule.kelvinAt(LocalTime.of(hour, minute))
 
     @Test
+    fun `always mode keeps the evening warmth all day`() {
+        assertEquals(NIGHT_KELVIN, WarmLightSchedule.kelvinAt(LocalTime.of(12, 0), WarmLightMode.ALWAYS))
+        assertEquals(NIGHT_KELVIN, WarmLightSchedule.kelvinAt(LocalTime.of(7, 0), WarmLightMode.ALWAYS))
+    }
+
+    @Test
     fun `is neutral by day and warm at night`() {
         assertEquals(DAY_KELVIN, kelvinAt(12))
         assertEquals(DAY_KELVIN, kelvinAt(8))

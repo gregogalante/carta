@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Filled ink when auto is on, outlined when the intensity is manual. -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/ink_muted">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/on_page_muted">
     <item>
         <selector>
             <item android:state_activated="true">
                 <shape>
                     <corners android:radius="14dp" />
-                    <solid android:color="@color/accent" />
+                    <solid android:color="@color/accent_fill" />
                 </shape>
             </item>
             <item>
                 <shape>
                     <corners android:radius="14dp" />
-                    <stroke android:width="1dp" android:color="@color/ink_muted" />
+                    <stroke android:width="1dp" android:color="@color/on_page_muted" />
                 </shape>
             </item>
         </selector>

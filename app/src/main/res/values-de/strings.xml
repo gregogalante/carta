@@ -31,6 +31,15 @@
     <string name="short_wallpaper">Hintergrund</string>
 
     <string name="paper_intensity_title">Texturstärke</string>
+    <string name="warm_mode_title">Im Tagesverlauf</string>
+    <string name="warm_mode_gradual">Allmählich</string>
+    <string name="warm_mode_always">Immer warm</string>
+
+    <string name="theme_title">Design</string>
+    <string name="theme_description">So sieht das Telefon aus, solange Carta an ist. Deines kehrt beim Ausschalten zurück.</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
 
     <string name="section_setup">Einrichtung</string>
     <string name="setup_secure_title">Systemberechtigung</string>
@@ -52,4 +61,6 @@
     <string name="widget_description">Schalte Carta vom Startbildschirm aus ein und aus.</string>
     <string name="widget_state_on">An</string>
     <string name="widget_state_off">Aus</string>
+    <string name="widget_theme_label">Carta hell und dunkel</string>
+    <string name="widget_theme_description">Carta im hellen oder dunklen Design vom Startbildschirm aus einschalten.</string>
 </resources>

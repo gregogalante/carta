@@ -17,9 +17,9 @@ fun Context.isDarkTheme() =
     resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
 /**
- * Swaps the home and lock wallpapers for a flat paper (light theme) or ink (dark theme) color,
- * backing up the user's originals first. Not pure white/black: e-ink panels are neither, and the
- * warm neutrals also steer Material You toward a calm system palette.
+ * Swaps the home and lock wallpapers for a flat near-white (light theme) or ink (dark theme) color,
+ * backing up the user's originals first. Not pure white/black: e-ink panels are neither. The light
+ * one is a neutral white rather than the app's warm paper, matching other apps' light widgets.
  *
  * Reading the current wallpaper on Android 14+ requires "All files access".
  */
@@ -35,7 +35,7 @@ class NeutralWallpaper(private val context: Context) {
     /** Backs up the user's wallpapers once, then applies the color matching the theme. */
     fun apply(dark: Boolean): Boolean = runCatching {
         if (!isActive()) backUp()
-        val color = context.getColor(if (dark) R.color.ink else R.color.paper)
+        val color = context.getColor(if (dark) R.color.ink else R.color.wallpaper_light)
         val bitmap = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888).apply { eraseColor(color) }
         manager.setBitmap(bitmap, null, true, FLAG_SYSTEM or FLAG_LOCK)
         state.edit().putBoolean(KEY_ACTIVE, true).putBoolean(KEY_DARK, dark).apply()

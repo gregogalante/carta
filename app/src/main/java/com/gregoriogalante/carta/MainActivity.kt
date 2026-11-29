@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.ComponentName
 import android.content.Intent
 import android.database.ContentObserver
+import android.graphics.Point
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -45,12 +46,17 @@ class MainActivity : Activity() {
         val effects = findViewById<LinearLayout>(R.id.effects)
         val intensityRow = findViewById<View>(R.id.intensity_row)
         (intensityRow.parent as ViewGroup).removeView(intensityRow)
+        val warmModeRow = findViewById<View>(R.id.warm_mode_row)
+        (warmModeRow.parent as ViewGroup).removeView(warmModeRow)
         Toggle.supported.forEach {
             effects.addView(effectRow(effects, it))
             // The slider belongs right under the effect it tunes.
             if (it == Toggle.PAPER) effects.addView(intensityRow)
+            if (it == Toggle.WARM_LIGHT) effects.addView(warmModeRow)
         }
         bindIntensity()
+        bindTheme()
+        bindWarmMode()
 
         findViewById<TextView>(R.id.secure_command).text = getString(R.string.secure_command, packageName)
         findViewById<View>(R.id.service_button).setOnClickListener {
@@ -131,6 +137,48 @@ class MainActivity : Activity() {
         show()
     }
 
+    private val themeChips by lazy {
+        mapOf(
+            CartaTheme.SYSTEM to findViewById<View>(R.id.chip_theme_system),
+            CartaTheme.LIGHT to findViewById<View>(R.id.chip_theme_light),
+            CartaTheme.DARK to findViewById<View>(R.id.chip_theme_dark),
+        )
+    }
+
+    private fun bindTheme() = themeChips.forEach { (theme, chip) ->
+        chip.setOnClickListener {
+            val apply = {
+                if (!mode.setPreferredTheme(theme)) showMissing(Requirement.SECURE_SETTINGS)
+                refreshTheme()
+            }
+            // While on, picking another theme flips the phone right away: same curtain as switching.
+            if (mode.isActive() && theme != mode.preferredTheme()) {
+                EinkOverlayService.cover(theme.dark ?: mode.isDark(), chip.screenCenter(), apply)
+            } else {
+                apply()
+            }
+        }
+    }
+
+    private val warmModeChips by lazy {
+        mapOf(
+            WarmLightMode.GRADUAL to findViewById<View>(R.id.chip_warm_gradual),
+            WarmLightMode.ALWAYS to findViewById<View>(R.id.chip_warm_always),
+        )
+    }
+
+    private fun bindWarmMode() = warmModeChips.forEach { (warmMode, chip) ->
+        chip.setOnClickListener {
+            mode.setWarmLightMode(warmMode)
+            refreshEffects()
+        }
+    }
+
+    private fun refreshTheme() {
+        val preferred = mode.preferredTheme()
+        themeChips.forEach { (theme, chip) -> chip.isActivated = theme == preferred }
+    }
+
     /** The switches edit the configuration; it is applied right away only while Carta is on. */
     private fun onSwitchChanged(button: CompoundButton, selected: Boolean) {
         val toggle = button.tag as Toggle
@@ -140,9 +188,11 @@ class MainActivity : Activity() {
 
     private fun toggleCarta() {
         val turningOn = !mode.isActive()
-        val skipped = mode.toggle(::startActivity)
-        if (turningOn) skipped.firstOrNull()?.let { showMissing(it.requirement) }
-        refreshEffects()
+        EinkOverlayService.cover(mode.toggleCurtainDark(), hero.screenCenter()) {
+            val skipped = mode.toggle(::startActivity)
+            if (turningOn) skipped.firstOrNull()?.let { showMissing(it.requirement) }
+            refreshEffects()
+        }
     }
 
     private fun showMissing(requirement: Requirement) {
@@ -156,10 +206,18 @@ class MainActivity : Activity() {
     private fun refreshEffects() {
         Toggle.supported.forEach { showSwitch(it, mode.isSelected(it)) }
         refreshHero()
+        refreshTheme()
         // Tunable while Carta is off too, as long as the texture is part of the configuration.
         val paperSelected = mode.isSelected(Toggle.PAPER)
         findViewById<View>(R.id.intensity_row).alpha = if (paperSelected) 1f else DISABLED_ALPHA
         findViewById<View>(R.id.intensity).isEnabled = paperSelected
+        // Like the slider: set while Carta is off too, as long as warm light is selected.
+        val warmSelected = mode.isSelected(Toggle.WARM_LIGHT)
+        findViewById<View>(R.id.warm_mode_row).alpha = if (warmSelected) 1f else DISABLED_ALPHA
+        warmModeChips.forEach { (warmMode, chip) ->
+            chip.isEnabled = warmSelected
+            chip.isActivated = warmMode == mode.warmLightMode()
+        }
     }
 
     private fun refreshHero() {
@@ -211,7 +269,7 @@ class MainActivity : Activity() {
     private fun showMarker(id: Int, done: Boolean, step: Int) {
         findViewById<TextView>(id).apply {
             text = if (done) "✓" else "$step."
-            setTextColor(getColor(if (done) R.color.accent else R.color.ink))
+            setTextColor(getColor(if (done) R.color.accent else R.color.on_page))
         }
     }
 
@@ -223,6 +281,11 @@ class MainActivity : Activity() {
             .orEmpty()
             .split(':')
             .any { ComponentName.unflattenFromString(it) == self }
+    }
+
+    private fun View.screenCenter(): Point {
+        val location = IntArray(2).also(::getLocationOnScreen)
+        return Point(location[0] + width / 2, location[1] + height / 2)
     }
 
     /** Announces the hero card as a switch to TalkBack. */

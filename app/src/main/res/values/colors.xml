@@ -11,9 +11,25 @@
     <color name="accent">#2E5A88</color>
     <color name="on_accent_muted">#CAD7E6</color>
 
+    <!-- App surfaces; values-night swaps them for the dark theme. The raw colors above stay fixed
+         for what must not follow the theme (wallpaper, widget, icon, the hero's ink and paper). -->
+    <color name="page">@color/paper</color>
+    <color name="page_dim">@color/paper_dim</color>
+    <color name="on_page">@color/ink</color>
+    <color name="on_page_muted">@color/ink_muted</color>
+    <color name="rule">@color/hairline</color>
+    <color name="hero_on">@color/ink</color>
+    <!-- Accent surfaces carrying paper text (hero, chips, switches); text-colored accent is "accent". -->
+    <color name="accent_fill">@color/accent</color>
+    <bool name="light_bars">true</bool>
+
+    <!-- Light neutral wallpaper: near-white like other apps' light widgets, less yellow than paper. -->
+    <color name="wallpaper_light">#FCFCFC</color>
+
     <!-- Widget: follows the system theme only; on/off shows in the switch, not the surface. -->
-    <color name="widget_surface">@color/paper</color>
+    <!-- Same colors as the neutral wallpaper, so the widget blends into it. -->
+    <color name="widget_surface">@color/wallpaper_light</color>
     <color name="widget_on_surface">@color/ink</color>
     <color name="widget_on_surface_muted">@color/ink_muted</color>
-    <color name="widget_chip">@color/paper_dim</color>
+    <color name="widget_chip">#EBEBEB</color>
 </resources>

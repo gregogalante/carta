@@ -31,6 +31,15 @@
     <string name="short_wallpaper">Sfondo</string>
 
     <string name="paper_intensity_title">Intensità texture</string>
+    <string name="warm_mode_title">Durante il giorno</string>
+    <string name="warm_mode_gradual">Graduale</string>
+    <string name="warm_mode_always">Sempre calda</string>
+
+    <string name="theme_title">Tema</string>
+    <string name="theme_description">L’aspetto del telefono mentre Carta è attiva. Il tuo torna quando la spegni.</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
 
     <string name="section_setup">Configurazione</string>
     <string name="setup_secure_title">Permesso di sistema</string>
@@ -52,4 +61,6 @@
     <string name="widget_description">Attiva e spegni Carta dalla schermata Home.</string>
     <string name="widget_state_on">Attiva</string>
     <string name="widget_state_off">Spenta</string>
+    <string name="widget_theme_label">Carta chiaro e scuro</string>
+    <string name="widget_theme_description">Attiva Carta con tema chiaro o scuro dalla schermata Home.</string>
 </resources>

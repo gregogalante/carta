@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Always light: the app itself is the paper the filter imitates. -->
-    <style name="Theme.Carta" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
-        <item name="android:windowBackground">@color/paper</item>
+    <!-- Follows the system theme: paper by day, ink by night (colors in values-night). -->
+    <style name="Theme.Carta" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/page</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:colorAccent">@color/ink</item>
-        <item name="android:textColorPrimary">@color/ink</item>
-        <item name="android:textColorSecondary">@color/ink_muted</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="android:colorAccent">@color/on_page</item>
+        <item name="android:textColorPrimary">@color/on_page</item>
+        <item name="android:textColorSecondary">@color/on_page_muted</item>
     </style>
 
     <!-- Implicit parent of the Carta.* styles below. -->
@@ -17,28 +19,42 @@
 
     <style name="Carta.Title">
         <item name="android:fontFamily">@font/literata</item>
-        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColor">@color/on_page</item>
         <item name="android:textSize">18sp</item>
     </style>
 
     <style name="Carta.Body">
         <item name="android:fontFamily">@font/literata</item>
-        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:textColor">@color/on_page_muted</item>
         <item name="android:textSize">14sp</item>
         <item name="android:lineSpacingMultiplier">1.15</item>
     </style>
 
     <style name="Carta.Overline">
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:textColor">@color/on_page_muted</item>
         <item name="android:textSize">12sp</item>
         <item name="android:letterSpacing">0.15</item>
         <item name="android:textAllCaps">true</item>
     </style>
 
+    <!-- Filled when activated (selected), outlined otherwise. -->
+    <style name="Carta.Chip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
     <style name="Carta.Divider">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
-        <item name="android:background">@color/hairline</item>
+        <item name="android:background">@color/rule</item>
     </style>
 </resources>

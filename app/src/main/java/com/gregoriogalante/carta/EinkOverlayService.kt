@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.graphics.PixelFormat
+import android.graphics.Point
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import android.view.accessibility.AccessibilityEvent
@@ -17,8 +18,10 @@ class EinkOverlayService : AccessibilityService(), SharedPreferences.OnSharedPre
     private val prefs by lazy { einkPrefs() }
     private val windowManager by lazy { getSystemService(WindowManager::class.java) }
     private var overlay: PaperOverlayView? = null
+    private val curtain by lazy { Curtain(this) { windowManager.addView(it, overlayParams()) } }
 
     override fun onServiceConnected() {
+        instance = this
         prefs.registerOnSharedPreferenceChangeListener(this)
         syncOverlay()
     }
@@ -29,8 +32,10 @@ class EinkOverlayService : AccessibilityService(), SharedPreferences.OnSharedPre
     // intensity in step with dark/light switches.
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        NeutralWallpaper(this).followTheme(isDarkTheme())
+        // The theme being forced, not the in-between ones Android passes through on the way.
+        NeutralWallpaper(this).followTheme(EinkMode(this).isDark())
         syncOverlay()
+        EinkWidget.refreshAll(this) // The theme switches can follow the phone.
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) = Unit
@@ -38,9 +43,22 @@ class EinkOverlayService : AccessibilityService(), SharedPreferences.OnSharedPre
     override fun onInterrupt() = Unit
 
     override fun onDestroy() {
+        instance = null
+        curtain.remove()
         prefs.unregisterOnSharedPreferenceChangeListener(this)
         removeOverlay()
         super.onDestroy()
+    }
+
+    companion object {
+        private var instance: EinkOverlayService? = null
+
+        /**
+         * Covers the screen in [dark]'s color, growing from [origin] (screen coordinates), while
+         * [change] runs; without the service, just runs it.
+         */
+        fun cover(dark: Boolean, origin: Point?, change: () -> Unit) =
+            instance?.curtain?.cover(dark, origin, change) ?: change()
     }
 
     private fun syncOverlay() {

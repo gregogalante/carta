@@ -30,7 +30,9 @@ object WarmLightSchedule {
     // Plain set() lets Android delay the alarm by up to an hour; a short window keeps the steps even.
     private val ALARM_WINDOW: Duration = Duration.ofMinutes(10)
 
-    fun kelvinAt(time: LocalTime): Int {
+    /** Kelvin for [time]; [WarmLightMode.ALWAYS] stays at the evening warmth all day. */
+    fun kelvinAt(time: LocalTime, mode: WarmLightMode = WarmLightMode.GRADUAL): Int {
+        if (mode == WarmLightMode.ALWAYS) return NIGHT_KELVIN
         val warmth = when {
             time in EVENING_START..EVENING_START + RAMP -> fraction(EVENING_START, time)
             time in MORNING_START..MORNING_START + RAMP -> 1 - fraction(MORNING_START, time)
@@ -79,7 +81,7 @@ object WarmLightSchedule {
             if (!context.einkPrefs().isOn(Toggle.WARM_LIGHT)) return
             val settings = SecureSettings(context)
             if (settings.hasPermission()) settings.set(Toggle.WARM_LIGHT, true)
-            schedule(context)
+            if (context.einkPrefs().warmLightMode() == WarmLightMode.GRADUAL) schedule(context)
         }
     }
 }

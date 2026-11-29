@@ -9,16 +9,20 @@ Carta makes a phone look and feel closer to an e-ink reader. You pick the effect
 | Effect | What it does | Needs |
 |---|---|---|
 | Grayscale | Removes color from the whole screen, using Android's own color correction. | System permission (one adb command) |
-| Warm light | Filters out blue light with Android's Night Light: close to paper by day, warmer in the evening (19:00 to 21:00, back by 8:00). A warmer Night Light of yours is kept. | System permission (one adb command) |
+| Warm light | Filters out blue light with Android's Night Light, either gradually (close to paper by day, warmer in the evening: 19:00 to 21:00, back by 8:00) or always warm. A warmer Night Light of yours is kept. | System permission (one adb command) |
 | Extra dim | Dims whites below the usual minimum brightness, at the strength set in Android. Android 12+. | System permission (one adb command) |
 | Bold text | Android's bold text everywhere, for full, print-like letters. Android 12+. | System permission (one adb command) |
 | Still motion | Turns off system animations, so screens change instantly. | System permission (one adb command) |
 | Paper texture | A paper grain over every app and slightly softened blacks, with adjustable intensity or an automatic one that follows the light/dark theme. | Accessibility service |
-| Neutral wallpaper | Paper-colored wallpaper with the light theme, ink with the dark one. Your wallpaper is saved and restored. | All files access |
+| Neutral wallpaper | Near-white wallpaper with the light theme, ink with the dark one. Your wallpaper is saved and restored. | All files access |
+| Theme | Optionally puts the phone in the light or dark theme while Carta is on (System leaves it alone); your own theme comes back when you turn it off. | System permission (one adb command) |
 
 Also included:
 
 - **Widget**, resizable from 1×1 to wide, following the system light/dark theme.
+- **Light/dark widget** (2×1): two switches that turn Carta on in the light or the dark theme; tapping the other one switches theme without turning Carta off.
+- **Smooth switching**: with the texture service on, a sheet grows from the tapped control and covers the screen while theme and wallpaper change, then fades out.
+- **App theme**: the app itself follows the system light/dark theme.
 - **Languages**: English, Italian, Spanish, French, German, Portuguese, selectable per app in Android's language settings.
 - The app's accent follows your Material You color on Android 12+.
 

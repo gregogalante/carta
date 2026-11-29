@@ -92,7 +92,7 @@ const val PAPER_INTENSITY_AUTO_KEY = "paper_intensity_auto"
  * A dark theme is mostly black, where the grain cannot show and the lifted blacks read as a gray
  * veil over everything; a light theme is mostly white, where the grain is the paper.
  */
-fun suggestedPaperIntensity(darkTheme: Boolean) = if (darkTheme) 30 else 60
+fun suggestedPaperIntensity(darkTheme: Boolean) = if (darkTheme) 30 else 50
 
 fun SharedPreferences.isPaperIntensityAuto() = getBoolean(PAPER_INTENSITY_AUTO_KEY, true)
 

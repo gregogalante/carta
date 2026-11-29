@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.graphics.Point
+import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import android.view.accessibility.AccessibilityEvent
@@ -20,8 +21,14 @@ class EinkOverlayService : AccessibilityService(), SharedPreferences.OnSharedPre
     private var overlay: PaperOverlayView? = null
     private val curtain by lazy { Curtain(this) { windowManager.addView(it, overlayParams()) } }
 
+    // A 1 px transparent window kept for the service's whole life. When the last overlay window
+    // closed during a theme change, Android hid the whole accessibility overlay layer and never showed
+    // it again until a reboot (seen on Android 16, Motorola): with this one there, it is never empty.
+    private var anchor: View? = null
+
     override fun onServiceConnected() {
         instance = this
+        anchor = View(this).also { windowManager.addView(it, overlayParams(size = 1)) }
         prefs.registerOnSharedPreferenceChangeListener(this)
         syncOverlay()
     }
@@ -47,6 +54,8 @@ class EinkOverlayService : AccessibilityService(), SharedPreferences.OnSharedPre
         curtain.remove()
         prefs.unregisterOnSharedPreferenceChangeListener(this)
         removeOverlay()
+        anchor?.let(windowManager::removeView)
+        anchor = null
         super.onDestroy()
     }
 
@@ -77,9 +86,9 @@ class EinkOverlayService : AccessibilityService(), SharedPreferences.OnSharedPre
         overlay = null
     }
 
-    private fun overlayParams() = LayoutParams(
-        LayoutParams.MATCH_PARENT,
-        LayoutParams.MATCH_PARENT,
+    private fun overlayParams(size: Int = LayoutParams.MATCH_PARENT) = LayoutParams(
+        size,
+        size,
         LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
         LayoutParams.FLAG_NOT_TOUCHABLE or
             LayoutParams.FLAG_NOT_FOCUSABLE or

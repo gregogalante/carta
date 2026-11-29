@@ -62,6 +62,9 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.service_button).setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
+        findViewById<View>(R.id.service_info_button).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        }
         findViewById<View>(R.id.files_button).setOnClickListener {
             startActivity(
                 Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.fromParts("package", packageName, null)),
@@ -257,6 +260,8 @@ class MainActivity : Activity() {
         findViewById<TextView>(R.id.service_body)
             .setText(if (serviceOn) R.string.setup_service_done else R.string.setup_service_pending)
         findViewById<View>(R.id.service_button).visibility = if (serviceOn) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.service_restricted).visibility = if (serviceOn) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.service_info_button).visibility = if (serviceOn) View.GONE else View.VISIBLE
 
         val filesGranted = mode.isGranted(Requirement.ALL_FILES)
         showMarker(R.id.files_marker, filesGranted, 3)

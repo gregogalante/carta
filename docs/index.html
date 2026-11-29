@@ -138,10 +138,11 @@
       <h2>Install</h2>
       <ol class="steps">
         <li>Download the APK above and install it.</li>
-        <li>Grant the system permission once, from a computer with <a href="https://developer.android.com/tools/adb">adb</a> and USB debugging enabled:
-          <pre><code>adb shell pm grant com.gregoriogalante.carta android.permission.WRITE_SECURE_SETTINGS</code></pre>
+        <li>Grant the system permission once, from a computer with <a href="https://developer.android.com/tools/adb">adb</a> and USB debugging enabled. The second command lifts the restriction Android 13+ puts on accessibility services of apps installed from a file:
+          <pre><code>adb shell pm grant com.gregoriogalante.carta android.permission.WRITE_SECURE_SETTINGS
+adb shell appops set com.gregoriogalante.carta ACCESS_RESTRICTED_SETTINGS allow</code></pre>
         </li>
-        <li>Open Carta and follow the <em>Setup</em> section for the texture service and file access.</li>
+        <li>Open Carta and follow the <em>Setup</em> section for the texture service and file access. If Carta is greyed out among the accessibility services, open its App info, tap ⋮ and choose <em>Allow restricted settings</em>.</li>
       </ol>
       <p class="note">Each permission only unlocks its own effects; skip any you do not need.</p>
     </section>

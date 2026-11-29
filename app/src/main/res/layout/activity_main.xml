@@ -341,6 +341,28 @@
                     android:text="@string/setup_service_action"
                     android:textColor="@color/accent"
                     android:textSize="15sp" />
+
+                <!-- Android 13+ greys out accessibility for apps installed from a file until allowed in App info. -->
+                <TextView
+                    android:id="@+id/service_restricted"
+                    style="@style/Carta.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/setup_service_restricted" />
+
+                <TextView
+                    android:id="@+id/service_info_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_outline_button"
+                    android:fontFamily="@font/literata"
+                    android:gravity="center"
+                    android:paddingHorizontal="20dp"
+                    android:text="@string/setup_service_info_action"
+                    android:textColor="@color/accent"
+                    android:textSize="15sp" />
             </LinearLayout>
         </LinearLayout>
 

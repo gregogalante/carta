@@ -31,13 +31,14 @@ Also included:
 Requires Android 11 or newer.
 
 1. Download `carta-<version>.apk` from [Releases](https://github.com/gregogalante/carta/releases) and install it.
-2. Grant the system permission once, from a computer with [adb](https://developer.android.com/tools/adb) and USB debugging enabled:
+2. Grant the system permission once, from a computer with [adb](https://developer.android.com/tools/adb) and USB debugging enabled. The second command lifts the restriction Android 13+ puts on accessibility services of apps installed from a file:
 
    ```bash
    adb shell pm grant com.gregoriogalante.carta android.permission.WRITE_SECURE_SETTINGS
+   adb shell appops set com.gregoriogalante.carta ACCESS_RESTRICTED_SETTINGS allow
    ```
 
-3. Open Carta and follow the **Setup** section: enable the texture service among the accessibility services, and grant file access for the neutral wallpaper.
+3. Open Carta and follow the **Setup** section: enable the texture service among the accessibility services, and grant file access for the neutral wallpaper. Without adb, if Carta is greyed out among the accessibility services, open its App info, tap ⋮ and choose *Allow restricted settings*.
 
 Each permission only unlocks its own effects; skip any you do not need.
 

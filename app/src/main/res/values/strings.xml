@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name" translatable="false">Carta</string>
     <string name="version" translatable="false">Carta %1$s</string>
-    <string name="secure_command" translatable="false">adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="secure_command" translatable="false">adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS\nadb shell appops set %1$s ACCESS_RESTRICTED_SETTINGS allow</string>
     <string name="paper_intensity_value" translatable="false">%1$d%%</string>
     <string name="paper_intensity_auto" translatable="false">Auto</string>
     <string name="summary_separator" translatable="false">" · "</string>
@@ -56,6 +56,8 @@
     <string name="setup_service_pending">Needed to draw the paper texture. Enable Carta among the accessibility services.</string>
     <string name="setup_service_done">Active. The paper texture can be drawn over every app.</string>
     <string name="setup_service_action">Open accessibility settings</string>
+    <string name="setup_service_restricted">Is Carta greyed out there? Android restricts apps installed from a file: open App info, tap ⋮ and choose Allow restricted settings.</string>
+    <string name="setup_service_info_action">Open app info</string>
     <string name="setup_files_title">File access</string>
     <string name="setup_files_pending">Needed to save your wallpaper and put it back later. Android only allows it through All files access.</string>
     <string name="setup_files_done">Granted. Your wallpaper is saved before it changes.</string>

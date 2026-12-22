@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta — Il tuo telefono Android come un lettore e-ink</title>
+  <meta name="description" content="Scala di grigi, texture carta, luce calda e luminosità ridotta in un tocco. Lo schermo Android diventa quieto come una pagina. Gratis, senza pubblicità.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://carta.gregoriogalante.com/it/">
+  <link rel="alternate" hreflang="en" href="https://carta.gregoriogalante.com/">
+  <link rel="alternate" hreflang="it" href="https://carta.gregoriogalante.com/it/">
+  <link rel="alternate" hreflang="x-default" href="https://carta.gregoriogalante.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Carta">
+  <meta property="og:url" content="https://carta.gregoriogalante.com/it/">
+  <meta property="og:title" content="Carta — Il tuo telefono Android come un lettore e-ink">
+  <meta property="og:description" content="Scala di grigi, texture carta, luce calda e luminosità ridotta in un tocco. Lo schermo Android diventa quieto come una pagina. Gratis, senza pubblicità.">
+  <meta property="og:image" content="https://carta.gregoriogalante.com/img/share-it.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Carta — il tuo schermo, quieto come una pagina stampata">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3EFE6">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Carta", "description": "Scala di grigi, texture carta, luce calda e luminosità ridotta in un tocco. Lo schermo Android diventa quieto come una pagina. Gratis, senza pubblicità.", "url": "https://carta.gregoriogalante.com/it/", "image": "https://carta.gregoriogalante.com/img/share-it.png", "inLanguage": "it", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android 15+", "downloadUrl": "https://play.google.com/store/apps/details?id=com.gregoriogalante.carta", "license": "https://opensource.org/license/mit", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Gregorio Galante", "url": "https://github.com/gregogalante"}}</script>
+</head>
+<body>
+  <nav class="wrap">
+    <a class="brand" href="./"><img src="../favicon.svg" alt="" width="36" height="36">Carta</a>
+    <div class="links">
+      <a class="quiet" href="#features">Funzioni</a>
+      <a class="quiet" href="#how">Come funziona</a>
+      <a class="quiet" href="#faq">FAQ</a>
+      <a class="quiet" href="https://github.com/gregogalante/carta">GitHub</a>
+      <a class="lang" href="../" hreflang="en">English</a>
+      <a class="get" href="#downloads">Scarica gratis</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="wrap hero">
+      <div>
+        <p class="eyebrow">Gratuita e open source</p>
+        <h1>Il tuo telefono, quieto come una pagina stampata.</h1>
+        <p class="lead">Un tocco trasforma lo schermo Android in un lettore in stile e-ink: meno colori, meno abbaglio, meno motivi per continuare a scorrere.</p>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.gregoriogalante.carta"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/it_badge_web_generic.png" alt="Disponibile su Google Play" width="220" height="85"></a>
+        <p class="fine">Android 15+ · <a href="#how">Come funziona</a></p>
+      </div>
+      <div class="demo">
+        <div class="phone" id="phone"><div class="screen before" aria-hidden="true"><div class="bar"></div><div class="apps"><i style="--c:#ff3b6b"></i><i style="--c:#ffb020"></i><i style="--c:#22c58b"></i><i style="--c:#3b82ff"></i><i style="--c:#a855f7"></i><i style="--c:#ff6b35"></i><i style="--c:#06b6d4"></i><i style="--c:#ef4444"></i></div><div class="card" style="--c:#ff5c8a"><b></b><em></em><em></em></div><div class="card" style="--c:#3b82ff"><b></b><em></em><em></em></div></div><div class="screen after" aria-hidden="true"><div class="bar"></div><div class="apps"><i style="--c:#ff3b6b"></i><i style="--c:#ffb020"></i><i style="--c:#22c58b"></i><i style="--c:#3b82ff"></i><i style="--c:#a855f7"></i><i style="--c:#ff6b35"></i><i style="--c:#06b6d4"></i><i style="--c:#ef4444"></i></div><div class="card" style="--c:#ff5c8a"><b></b><em></em><em></em></div><div class="card" style="--c:#3b82ff"><b></b><em></em><em></em></div></div><div class="handle"></div></div>
+        <input type="range" id="split" min="0" max="100" value="50" aria-label="Prima e dopo" oninput="phone.style.setProperty('--split', value + '%')">
+        <p class="fine">Trascina per confrontare (illustrazione)</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <ul class="proof">
+        <li><strong>€0</strong>Niente pubblicità o abbonamenti</li>
+        <li><strong>100% locale</strong>Nessun accesso a internet</li>
+        <li><strong>1 tocco</strong>Accendi, spegni, torna come prima</li>
+        <li><strong>Niente root</strong>E non serve un computer</li>
+      </ul>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Tutto ciò che rende riposante la carta</h2>
+        <p class="sub">Scegli gli effetti che preferisci. Carta li applica tutti insieme.</p>
+        <div class="grid">
+          <div class="box"><h3>Scala di grigi</h3><p>Basta icone colorate che ti richiamano. Tutto lo schermo diventa inchiostro.</p></div><div class="box"><h3>Texture carta</h3><p>Una grana sottile e neri più morbidi danno al vetro l’aspetto di una pagina. Automatica o regolabile.</p></div><div class="box"><h3>Luce calda</h3><p>Una tinta che si intensifica la sera, come una lampada da lettura.</p></div><div class="box"><h3>Luminosità ridotta</h3><p>Un’ombra leggera toglie l’abbaglio dalle pagine bianche.</p></div><div class="box"><h3>Sfondo attenuato</h3><p>Il tuo sfondo passa in secondo piano, senza essere modificato.</p></div><div class="box"><h3>Widget a un tocco</h3><p>Accendi e spegni tutto dalla schermata Home.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <h2>Una card. Un tocco.</h2>
+        <p class="sub">Niente menu in cui perdersi: configuri una volta, poi accendi quando vuoi rallentare.</p>
+        <div class="shots">
+          <img src="../img/it-1-off.jpg" alt="Schermata principale di Carta" width="540" height="960" loading="lazy">
+          <img src="../img/it-3-effects.jpg" alt="Elenco degli effetti di Carta" width="540" height="960" loading="lazy">
+          <img src="../img/it-4-setup.jpg" alt="Configurazione guidata di Carta" width="540" height="960" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>Pronto in un minuto</h2>
+        <div class="grid">
+          <div class="box"><span class="num">1</span><h3>Installa</h3><p>Scarica Carta sul telefono. Niente computer, niente root.</p></div><div class="box"><span class="num">2</span><h3>Consenti</h3><p>Due interruttori nelle impostazioni Android, guidati dall’app.</p></div><div class="box"><span class="num">3</span><h3>Leggi</h3><p>Un tocco trasforma lo schermo in carta. Un altro riporta i colori.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="wrap">
+        <h2>Domande</h2>
+        <details><summary>È gratis?</summary><p>Sì. Niente pubblicità, abbonamenti o acquisti in app.</p></details><details><summary>Su quali telefoni funziona?</summary><p>Android 15 o successivo. La scala di grigi usa la correzione colore del telefono, quindi il risultato può variare in base al produttore.</p></details><details><summary>Perché chiede l’accesso Non disturbare?</summary><p>Android lega scala di grigi e sfondo attenuato alle sue “modalità”. Le notifiche non vengono mai silenziate né modificate.</p></details><details><summary>Può vedere cosa faccio?</summary><p>No. Carta non ha accesso a internet e non legge lo schermo.</p></details><details><summary>Cambia le mie impostazioni?</summary><p>Spegni Carta e lo schermo torna com’era. Il tema chiaro o scuro non viene mai toccato.</p></details>
+      </div>
+    </section>
+
+    <section id="downloads" class="final">
+      <div class="wrap">
+        <h2>Regala ai tuoi occhi uno schermo più quieto.</h2>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.gregoriogalante.carta"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/it_badge_web_generic.png" alt="Disponibile su Google Play" width="220" height="85"></a>
+        <p><a href="https://github.com/gregogalante/carta/releases/latest">Oppure scarica l’APK da GitHub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../privacy.html">Privacy</a> · <a href="https://github.com/gregogalante/carta">Codice sorgente</a> · <a href="https://github.com/gregogalante/carta/blob/main/LICENSE">MIT</a> · Literata<br>
+    Google Play and the Google Play logo are trademarks of Google LLC.
+  </footer>
+
+</body>
+</html>

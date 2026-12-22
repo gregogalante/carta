@@ -18,15 +18,17 @@
     <color name="on_page">@color/ink</color>
     <color name="on_page_muted">@color/ink_muted</color>
     <color name="rule">@color/hairline</color>
+    <!-- Settings cards, a sheet lifted off the page. -->
+    <color name="card">#FBF9F3</color>
     <color name="hero_on">@color/ink</color>
     <!-- Accent surfaces carrying paper text (hero, chips, switches); text-colored accent is "accent". -->
     <color name="accent_fill">@color/accent</color>
     <bool name="light_bars">true</bool>
 
     <!-- Widget: follows the system theme only; on/off shows in the switch, not the surface. -->
-    <!-- Near-white like other apps' light widgets, so it stands out on the gray wallpaper. -->
-    <color name="widget_surface">#FCFCFC</color>
-    <color name="widget_on_surface">@color/ink</color>
-    <color name="widget_on_surface_muted">@color/ink_muted</color>
-    <color name="widget_chip">#EBEBEB</color>
+    <!-- Same dynamic background as Google's widgets (Calendar, Gemini), following the wallpaper. -->
+    <color name="widget_surface">@android:color/system_accent2_50</color>
+    <color name="widget_on_surface">@android:color/system_neutral1_900</color>
+    <color name="widget_on_surface_muted">@android:color/system_neutral2_700</color>
+    <color name="widget_chip">@android:color/system_accent2_100</color>
 </resources>

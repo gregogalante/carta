@@ -6,17 +6,16 @@
     <string name="hero_title_off">Carta está desactivada</string>
     <string name="hero_summary_off">Toca para convertir tu pantalla en papel.</string>
 
-    <string name="section_effects">Efectos</string>
     <string name="effect_grayscale_title">Escala de grises</string>
-    <string name="effect_grayscale_description">Quita el color de toda la pantalla, como tinta sobre papel.</string>
+    <string name="effect_grayscale_description">Sin color, como tinta sobre papel.</string>
     <string name="effect_warm_light_title">Luz cálida</string>
-    <string name="effect_warm_light_description">Pone un tinte cálido sobre la pantalla: suave de día, más intenso como una lámpara por la noche.</string>
+    <string name="effect_warm_light_description">Un tono cálido, de lámpara.</string>
     <string name="effect_extra_dim_title">Atenuación extra</string>
-    <string name="effect_extra_dim_description">Pone una sombra suave sobre la pantalla: el papel refleja la luz, no brilla.</string>
+    <string name="effect_extra_dim_description">Una sombra suave sobre los blancos.</string>
     <string name="effect_paper_title">Textura de papel</string>
-    <string name="effect_paper_description">Añade la textura del papel y suaviza el negro puro, como tinta en una página.</string>
+    <string name="effect_paper_description">Grano y negros más suaves.</string>
     <string name="effect_wallpaper_title">Fondo atenuado</string>
-    <string name="effect_wallpaper_description">El fondo pasa a segundo plano. No se sustituye ni se modifica.</string>
+    <string name="effect_wallpaper_description">Lo atenúa, sin cambiarlo.</string>
     <string name="short_grayscale">Grises</string>
     <string name="short_warm_light">Cálida</string>
     <string name="short_extra_dim">Atenuado</string>
@@ -37,7 +36,7 @@
     <string name="widget_state_on">Activada</string>
     <string name="widget_state_off">Desactivada</string>
     <string name="setup_modes_title">Modos de pantalla</string>
-    <string name="setup_modes_pending">Para escala de grises y fondo atenuado. Android lo llama “Acceso a No molestar”; las notificaciones no cambian.</string>
+    <string name="setup_modes_pending">Para escala de grises, fondo atenuado, lectura tranquila y sin pantalla siempre activa. Android lo llama “Acceso a No molestar”; las notificaciones solo cambian con la lectura tranquila.</string>
     <string name="setup_modes_done">Permitido.</string>
     <string name="setup_overlay_title">Mostrar sobre apps</string>
     <string name="setup_overlay_pending">Para textura de papel, luz cálida y atenuación extra.</string>
@@ -47,4 +46,35 @@
     <string name="missing_setup">Abre Carta y concede el acceso primero.</string>
     <string name="notification_channel">Capa de pantalla</string>
     <string name="notification_text">Carta está dibujando en la pantalla</string>
+
+    <string name="effect_quiet_title">Lectura tranquila</string>
+    <string name="effect_quiet_description">Solo pasan alarmas, multimedia, favoritos y llamadas repetidas.</string>
+    <string name="short_quiet">Silencio</string>
+    <string name="effect_aod_title">Sin pantalla siempre activa</string>
+    <string name="effect_aod_description">Apagada del todo cuando no la usas.</string>
+    <string name="short_aod">Sin AOD</string>
+    <string name="paper_smooth">Lisa</string>
+    <string name="paper_rough">Rugosa</string>
+    <string name="paper_laid">Verjurada</string>
+    <string name="paper_recycled">Reciclada</string>
+    <string name="shortcut_on">Activar Carta</string>
+    <string name="shortcut_off">Desactivar Carta</string>
+    <string name="tone_title">Tono</string>
+    <string name="tone_color">Color</string>
+    <string name="tone_gray">Gris</string>
+    <string name="tone_warm">Cálido</string>
+    <string name="tone_color_description">Los colores se quedan como están.</string>
+    <string name="section_page">Página</string>
+    <string name="section_screen">Pantalla</string>
+    <string name="section_calm">Calma</string>
+    <string name="warm_intensity_title">Calidez</string>
+    <string name="dim_intensity_title">Intensidad de la sombra</string>
+    <string name="section_access">Acceso rápido</string>
+    <string name="access_widget">Añadir el widget</string>
+    <string name="access_tile">Añadir el ajuste rápido</string>
+    <string name="access_pause_tile">Añadir el botón de pausa</string>
+    <string name="access_dream">Elegir el salvapantallas</string>
+    <string name="pause_label">Pausa 5 min</string>
+    <string name="hero_summary_paused">En pausa, vuelve a las %1$s.</string>
+    <string name="tile_already_added">Ya está añadido.</string>
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/on_page_muted">
+    <item android:id="@android:id/mask">
+        <shape>
+            <corners android:radius="17dp" />
+            <solid android:color="@color/paper" />
+        </shape>
+    </item>
+    <item>
+        <selector>
+            <item android:state_activated="true">
+                <shape>
+                    <corners android:radius="17dp" />
+                    <solid android:color="@color/accent_fill" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

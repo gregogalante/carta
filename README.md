@@ -8,21 +8,25 @@ Carta makes a phone look and feel closer to an e-ink reader. You pick the effect
 
 ## Effects
 
+The page tone is one choice: color, gray or warm. Gray and warm exclude each other, because Android would turn the warm layer gray too.
+
 No computer, no adb. Android 15 or newer.
 
 | Effect | What it does | Needs |
 |---|---|---|
-| Grayscale | Removes color from the whole screen. | Screen modes |
+| Page tone: Gray | Removes color from the whole screen. | Screen modes |
+| Page tone: Warm | A warm tint, gradual through the evening or always on. | Display over apps |
 | Dimmed wallpaper | Fades the wallpaper into the background, without replacing it. | Screen modes |
-| Paper texture | A paper grain over apps and slightly softened blacks, automatic or adjustable. | Display over apps |
-| Warm light | A warm tint, gradual through the evening or always on. | Display over apps |
+| Paper texture | A paper grain (smooth, rough, laid or recycled) over apps and slightly softened blacks, adjustable. | Display over apps |
 | Extra dim | A soft shade that lowers the whites. | Display over apps |
+| Quiet reading | Silences notifications; alarms, media, starred and repeat callers get through. Off by default. | Screen modes |
+| No always-on display | Keeps the screen fully off when idle. Off by default. | Screen modes |
 
 Carta follows the phone’s light or dark theme and never changes it.
 
-A home screen widget, resizable from 1×1 to wide, turns everything on and off.
+A home screen widget (resizable from 1×1 to wide), a Quick Settings tile and an icon shortcut turn everything on and off. A second tile, the circle on the wide widget or a long press on the icon pauses Carta for five minutes. A screen saver shows time and date as a printed page. Warm tint, extra dim and texture have their own strength.
 
-**Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects only and lets every notification through. **Display over apps** draws a layer above other apps, below the status and navigation bars; a foreground service keeps it there. Both are granted from the app's Setup section.
+**Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects and lets every notification through, unless you turn on Quiet reading. **Display over apps** draws a layer above other apps, below the status and navigation bars; a foreground service keeps it there. Both are granted from the app's Setup section.
 
 ## Install
 

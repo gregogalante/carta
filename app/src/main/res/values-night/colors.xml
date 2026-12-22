@@ -6,14 +6,15 @@
     <color name="on_page">@color/paper</color>
     <color name="on_page_muted">@color/paper_muted</color>
     <color name="rule">#3A3833</color>
+    <color name="card">#262522</color>
     <color name="hero_on">@color/ink_raised</color>
     <bool name="light_bars">false</bool>
     <!-- A lighter blue, readable as text on ink. -->
     <color name="accent">#6F98C6</color>
     <color name="accent_fill">#2E5A88</color>
 
-    <color name="widget_surface">@color/ink</color>
-    <color name="widget_on_surface">@color/paper</color>
-    <color name="widget_on_surface_muted">@color/paper_muted</color>
-    <color name="widget_chip">@color/ink_raised</color>
+    <color name="widget_surface">@android:color/system_accent2_800</color>
+    <color name="widget_on_surface">@android:color/system_neutral1_100</color>
+    <color name="widget_on_surface_muted">@android:color/system_neutral2_200</color>
+    <color name="widget_chip">@android:color/system_accent2_700</color>
 </resources>

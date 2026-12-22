@@ -4,7 +4,9 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <View style="@style/Carta.Divider" />
+    <View
+        android:id="@+id/divider"
+        style="@style/Carta.Divider" />
 
     <LinearLayout
         android:id="@+id/row"

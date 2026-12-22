@@ -2,8 +2,7 @@
 <resources>
     <string name="app_name" translatable="false">Carta</string>
     <string name="version" translatable="false">Carta %1$s</string>
-    <string name="paper_intensity_value" translatable="false">%1$d%%</string>
-    <string name="paper_intensity_auto" translatable="false">Auto</string>
+    <string name="percent" translatable="false">%1$d%%</string>
     <string name="summary_separator" translatable="false">" · "</string>
 
     <string name="tagline">Your screen, as calm as a printed page.</string>
@@ -12,17 +11,16 @@
     <string name="hero_title_off">Carta is off</string>
     <string name="hero_summary_off">Tap to turn your screen into paper.</string>
 
-    <string name="section_effects">Effects</string>
     <string name="effect_grayscale_title">Grayscale</string>
-    <string name="effect_grayscale_description">Removes color from the whole screen, like ink on paper.</string>
+    <string name="effect_grayscale_description">No color, like ink on paper.</string>
     <string name="effect_warm_light_title">Warm light</string>
-    <string name="effect_warm_light_description">Lays a warm tint over the screen: faint by day, deeper like a lamp in the evening.</string>
+    <string name="effect_warm_light_description">A warm tint, like lamplight.</string>
     <string name="effect_extra_dim_title">Extra dim</string>
-    <string name="effect_extra_dim_description">Lays a soft shade over the screen: paper reflects light, it does not shine.</string>
+    <string name="effect_extra_dim_description">A soft shade over the whites.</string>
     <string name="effect_paper_title">Paper texture</string>
-    <string name="effect_paper_description">Adds a paper grain and softens pure black, like ink on a page.</string>
+    <string name="effect_paper_description">Grain and softer blacks.</string>
     <string name="effect_wallpaper_title">Dimmed wallpaper</string>
-    <string name="effect_wallpaper_description">Fades your wallpaper into the background. It is not replaced or changed.</string>
+    <string name="effect_wallpaper_description">Fades it, without replacing it.</string>
     <string name="short_grayscale">Grayscale</string>
     <string name="short_warm_light">Warm</string>
     <string name="short_extra_dim">Dim</string>
@@ -43,7 +41,7 @@
     <string name="widget_state_on">On</string>
     <string name="widget_state_off">Off</string>
     <string name="setup_modes_title">Screen modes</string>
-    <string name="setup_modes_pending">For grayscale and dimmed wallpaper. Android calls it “Do Not Disturb access”; your notifications are not affected.</string>
+    <string name="setup_modes_pending">For grayscale, dimmed wallpaper, quiet reading and no always-on display. Android calls it “Do Not Disturb access”; notifications change only with quiet reading.</string>
     <string name="setup_modes_done">Allowed.</string>
     <string name="setup_overlay_title">Display over apps</string>
     <string name="setup_overlay_pending">For paper texture, warm light and extra dim.</string>
@@ -53,4 +51,36 @@
     <string name="missing_setup">Open Carta and allow it first.</string>
     <string name="notification_channel">Screen layer</string>
     <string name="notification_text">Carta is drawing on your screen</string>
+
+    <string name="effect_quiet_title">Quiet reading</string>
+    <string name="effect_quiet_description">Only alarms, media, favorites and repeat calls get through.</string>
+    <string name="short_quiet">Quiet</string>
+    <string name="effect_aod_title">No always-on display</string>
+    <string name="effect_aod_description">Stays fully off when idle.</string>
+    <string name="short_aod">No AOD</string>
+    <string name="paper_smooth">Smooth</string>
+    <string name="paper_rough">Rough</string>
+    <string name="paper_laid">Laid</string>
+    <string name="paper_recycled">Recycled</string>
+    <string name="shortcut_on">Turn Carta on</string>
+    <string name="shortcut_off">Turn Carta off</string>
+    <string name="tone_title">Tone</string>
+    <string name="tone_color">Color</string>
+    <string name="tone_gray">Gray</string>
+    <string name="tone_warm">Warm</string>
+    <string name="tone_color_description">Colors stay as they are.</string>
+    <string name="section_page">Page</string>
+    <string name="section_screen">Screen</string>
+    <string name="section_calm">Calm</string>
+    <string name="warm_intensity_title">Warmth</string>
+    <string name="dim_intensity_title">Dim strength</string>
+    <string name="section_access">Quick access</string>
+    <string name="access_widget">Add the widget</string>
+    <string name="access_tile">Add the Quick Settings tile</string>
+    <string name="access_pause_tile">Add the pause tile</string>
+    <string name="access_dream">Choose the screen saver</string>
+    <string name="pause_label">Pause 5 min</string>
+    <string name="hero_summary_paused">Paused, back at %1$s.</string>
+    <string name="tile_already_added">Already added.</string>
+    <string name="widget_state_paused" translatable="false">→ %1$s</string>
 </resources>

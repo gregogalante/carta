@@ -96,7 +96,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:ellipsize="end"
                 android:fontFamily="@font/literata"
+                android:lines="2"
                 android:textColor="@color/hero_text_muted"
                 android:textSize="15sp" />
         </LinearLayout>
@@ -112,12 +114,11 @@
                 style="@style/Carta.Overline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="48dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="32dp"
                 android:text="@string/section_setup" />
 
-            <View
-                style="@style/Carta.Divider"
-                android:layout_marginTop="8dp" />
+            <LinearLayout style="@style/Carta.Card">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -213,99 +214,203 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <View style="@style/Carta.Divider" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- Effects: rows inflated from Toggle -->
+        <!-- Effects in three groups; switch rows are inflated from Toggle -->
         <TextView
             style="@style/Carta.Overline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="48dp"
-            android:text="@string/section_effects" />
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="32dp"
+            android:text="@string/section_page" />
 
         <LinearLayout
-            android:id="@+id/effects"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="vertical" />
+            android:id="@+id/page_card"
+            style="@style/Carta.Card">
 
-        <!-- Texture intensity: live, the overlay service follows the pref while dragging -->
+            <TextView
+                style="@style/Carta.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/tone_title" />
+
+            <LinearLayout
+                style="@style/Carta.Segments"
+                android:layout_marginTop="12dp">
+
+                <TextView
+                    android:id="@+id/tone_color"
+                    style="@style/Carta.Segment"
+                    android:text="@string/tone_color" />
+
+                <TextView
+                    android:id="@+id/tone_gray"
+                    style="@style/Carta.Segment"
+                    android:text="@string/tone_gray" />
+
+                <TextView
+                    android:id="@+id/tone_warm"
+                    style="@style/Carta.Segment"
+                    android:text="@string/tone_warm" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tone_description"
+                style="@style/Carta.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp" />
+
+            <LinearLayout
+                android:id="@+id/warm_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+            <LinearLayout
+                style="@style/Carta.Segments"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/chip_warm_gradual"
+                    style="@style/Carta.Segment"
+                    android:text="@string/warm_mode_gradual" />
+
+                <TextView
+                    android:id="@+id/chip_warm_always"
+                    style="@style/Carta.Segment"
+                    android:text="@string/warm_mode_always" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/warm_slider"
+                layout="@layout/row_slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/Carta.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="32dp"
+            android:text="@string/section_screen" />
+
+        <LinearLayout
+            android:id="@+id/screen_card"
+            style="@style/Carta.Card" />
+
+        <TextView
+            style="@style/Carta.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="32dp"
+            android:text="@string/section_calm" />
+
+        <LinearLayout
+            android:id="@+id/calm_card"
+            style="@style/Carta.Card" />
+
+        <!-- Texture tuning: moved under the paper row at runtime, shown while it is selected -->
         <LinearLayout
             android:id="@+id/intensity_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="8dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    style="@style/Carta.Body"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/paper_intensity_title" />
-
-                <TextView
-                    android:id="@+id/intensity_auto"
-                    style="@style/Carta.Chip"
-                    android:layout_marginEnd="12dp"
-                    android:text="@string/paper_intensity_auto" />
-
-                <TextView
-                    android:id="@+id/intensity_value"
-                    style="@style/Carta.Body"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minEms="2"
-                    android:gravity="end" />
-            </LinearLayout>
-
-            <SeekBar
-                android:id="@+id/intensity"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:max="100"
-                android:paddingHorizontal="0dp"
-                android:progressBackgroundTint="@color/rule"
-                android:progressTint="@color/accent"
-                android:thumbTint="@color/accent" />
-        </LinearLayout>
-
-        <!-- Warm light mode: moved under the warm light row at runtime, like the intensity row -->
-        <LinearLayout
-            android:id="@+id/warm_mode_row"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
             android:paddingBottom="16dp">
 
-            <TextView
-                style="@style/Carta.Body"
-                android:layout_width="0dp"
+            <LinearLayout
+                style="@style/Carta.Segments">
+
+                <TextView
+                    android:id="@+id/paper_smooth"
+                    style="@style/Carta.Segment"
+                    android:text="@string/paper_smooth" />
+
+                <TextView
+                    android:id="@+id/paper_rough"
+                    style="@style/Carta.Segment"
+                    android:text="@string/paper_rough" />
+
+                <TextView
+                    android:id="@+id/paper_laid"
+                    style="@style/Carta.Segment"
+                    android:text="@string/paper_laid" />
+
+                <TextView
+                    android:id="@+id/paper_recycled"
+                    style="@style/Carta.Segment"
+                    android:text="@string/paper_recycled" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/paper_slider"
+                layout="@layout/row_slider"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/warm_mode_title" />
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+
+        <!-- Strength of the extra dim: moved under its row at runtime, like the texture tuning -->
+        <LinearLayout
+            android:id="@+id/dim_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <include
+                android:id="@+id/dim_slider"
+                layout="@layout/row_slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Carta.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="32dp"
+            android:text="@string/section_access" />
+
+        <LinearLayout style="@style/Carta.Card">
 
             <TextView
-                android:id="@+id/chip_warm_gradual"
-                style="@style/Carta.Chip"
-                android:layout_marginStart="8dp"
-                android:text="@string/warm_mode_gradual" />
+                android:id="@+id/access_widget"
+                style="@style/Carta.Action"
+                android:text="@string/access_widget" />
+
+            <View style="@style/Carta.Divider" />
 
             <TextView
-                android:id="@+id/chip_warm_always"
-                style="@style/Carta.Chip"
-                android:layout_marginStart="8dp"
-                android:text="@string/warm_mode_always" />
+                android:id="@+id/access_tile"
+                style="@style/Carta.Action"
+                android:text="@string/access_tile" />
+
+            <View style="@style/Carta.Divider" />
+
+            <TextView
+                android:id="@+id/access_pause_tile"
+                style="@style/Carta.Action"
+                android:text="@string/access_pause_tile" />
+
+            <View style="@style/Carta.Divider" />
+
+            <TextView
+                android:id="@+id/access_dream"
+                style="@style/Carta.Action"
+                android:text="@string/access_dream" />
         </LinearLayout>
 
         <TextView

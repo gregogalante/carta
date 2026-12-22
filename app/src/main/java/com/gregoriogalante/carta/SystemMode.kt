@@ -7,12 +7,14 @@ import android.content.Context
 import android.net.Uri
 import android.service.notification.Condition
 import android.service.notification.ZenDeviceEffects
+import android.service.notification.ZenPolicy
 import android.util.Log
 
 /**
- * Carta as an Android "mode" (Android 15+), the public way for an app to turn the screen gray and dim
- * the wallpaper. The mode lets every notification through: it carries
- * screen effects only. Android undoes them by itself when the mode goes off or Carta is uninstalled.
+ * Carta as an Android "mode" (Android 15+), the public way for an app to turn the screen gray, dim
+ * the wallpaper, stop the always-on display and quiet notifications. The mode lets every notification
+ * through unless the user chooses quiet reading. Android undoes everything by itself when the mode
+ * goes off or Carta is uninstalled.
  */
 class SystemMode(private val context: Context) {
 
@@ -32,7 +34,8 @@ class SystemMode(private val context: Context) {
             val current = id?.let(manager::getAutomaticZenRule)
             val ruleId = when {
                 current == null -> manager.addAutomaticZenRule(rule).also { state.edit().putString(KEY_ID, it).apply() }
-                current.deviceEffects != rule.deviceEffects || !current.isEnabled -> id.also {
+                current.deviceEffects != rule.deviceEffects ||
+                    current.interruptionFilter != rule.interruptionFilter || !current.isEnabled -> id.also {
                     setState(it, false) // Restarted, so the new effects apply at once.
                     manager.updateAutomaticZenRule(it, rule)
                 }
@@ -51,15 +54,37 @@ class SystemMode(private val context: Context) {
     private fun rule(effects: Set<Toggle>) =
         AutomaticZenRule.Builder(context.getString(R.string.app_name), conditionId)
             .setConfigurationActivity(ComponentName(context, MainActivity::class.java))
-            .setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
+            .setInterruptionFilter(
+                if (Toggle.QUIET in effects) {
+                    NotificationManager.INTERRUPTION_FILTER_PRIORITY
+                } else {
+                    NotificationManager.INTERRUPTION_FILTER_ALL
+                },
+            )
+            .setZenPolicy(quietPolicy())
             .setIconResId(R.drawable.ic_page)
             .setDeviceEffects(
                 ZenDeviceEffects.Builder()
                     .setShouldDisplayGrayscale(Toggle.GRAYSCALE in effects)
                     .setShouldDimWallpaper(Toggle.DIM_WALLPAPER in effects)
+                    .setShouldSuppressAmbientDisplay(Toggle.NO_AOD in effects)
                     .build(),
             )
             .build()
+
+    /** Applies only with quiet reading: alarms, media, starred contacts and repeat callers get through. */
+    private fun quietPolicy() = ZenPolicy.Builder()
+        .allowAlarms(true)
+        .allowMedia(true)
+        .allowCalls(ZenPolicy.PEOPLE_TYPE_STARRED)
+        .allowRepeatCallers(true)
+        .allowMessages(ZenPolicy.PEOPLE_TYPE_NONE)
+        .allowConversations(ZenPolicy.CONVERSATION_SENDERS_NONE)
+        .allowReminders(false)
+        .allowEvents(false)
+        .allowSystem(false)
+        .showPeeking(false)
+        .build()
 
     private companion object {
         const val TAG = "SystemMode"

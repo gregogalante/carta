@@ -1,7 +1,12 @@
 package com.gregoriogalante.carta
 
 import android.app.Activity
+import android.app.StatusBarManager
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
+import android.content.SharedPreferences
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -32,19 +37,28 @@ class MainActivity : Activity() {
             setOnClickListener { toggleCarta() }
             accessibilityDelegate = SwitchAccessibility { mode.isActive() }
         }
-        val effects = findViewById<LinearLayout>(R.id.effects)
-        val intensityRow = findViewById<View>(R.id.intensity_row)
-        (intensityRow.parent as ViewGroup).removeView(intensityRow)
-        val warmModeRow = findViewById<View>(R.id.warm_mode_row)
-        (warmModeRow.parent as ViewGroup).removeView(warmModeRow)
-        Toggle.entries.forEach {
-            effects.addView(effectRow(effects, it))
-            // The slider belongs right under the effect it tunes.
-            if (it == Toggle.PAPER) effects.addView(intensityRow)
-            if (it == Toggle.WARM_LIGHT) effects.addView(warmModeRow)
+        // Each tuning row belongs right under its effect: detached here, added back in place.
+        val tuningRows = TUNING_ROWS.mapValues { (_, id) ->
+            findViewById<View>(id).also { (it.parent as ViewGroup).removeView(it) }
         }
-        bindIntensity()
-        bindWarmMode()
+        CARDS.forEach { (cardId, toggles) ->
+            val card = findViewById<LinearLayout>(cardId)
+            toggles.forEach { toggle ->
+                card.addView(effectRow(card, toggle))
+                tuningRows[toggle]?.let(card::addView)
+            }
+        }
+        // Found through the rows: detached ones are no longer part of the activity's tree.
+        bindSlider(tuningRows.getValue(Toggle.PAPER), R.string.paper_intensity_title, PAPER_INTENSITY_KEY, prefs.paperIntensity())
+        bindSlider(tuningRows.getValue(Toggle.EXTRA_DIM), R.string.dim_intensity_title, DIM_INTENSITY_KEY, prefs.dimIntensity())
+        bindSlider(findViewById(R.id.warm_slider), R.string.warm_intensity_title, WARM_INTENSITY_KEY, prefs.warmIntensity())
+        bindQuickAccess()
+        bindChips(paperChips) { prefs.edit().putString(PAPER_TYPE_KEY, it.key).apply() }
+        bindChips(warmModeChips, mode::setWarmLightMode)
+        bindChips(toneChips) { tone ->
+            mode.setTone(tone)
+            tone.toggle?.let { if (!mode.isGranted(it.requirement)) openSettingsFor(it.requirement) }
+        }
 
         findViewById<View>(R.id.modes_button).setOnClickListener { openSettingsFor(Requirement.MODES) }
         findViewById<View>(R.id.overlay_button).setOnClickListener { openSettingsFor(Requirement.OVERLAY) }
@@ -57,10 +71,23 @@ class MainActivity : Activity() {
         mode.refresh() // Back from settings with a new permission, or the service was stopped.
         refreshEffects()
         refreshSetup()
+        prefs.registerOnSharedPreferenceChangeListener(onStateChanged)
+    }
+
+    override fun onPause() {
+        prefs.unregisterOnSharedPreferenceChangeListener(onStateChanged)
+        super.onPause()
+    }
+
+    // A pause can end while the app is on screen.
+    private val onStateChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == ACTIVE_KEY) refreshHero()
     }
 
     private fun effectRow(parent: LinearLayout, toggle: Toggle): View {
         val row = layoutInflater.inflate(R.layout.row_effect, parent, false)
+        // Dividers only between the rows of a card.
+        if (parent.childCount == 0) row.findViewById<View>(R.id.divider).visibility = View.GONE
         row.findViewById<TextView>(R.id.title).setText(toggle.title)
         row.findViewById<TextView>(R.id.description).setText(toggle.description)
         val switch = row.findViewById<Switch>(R.id.toggle).apply {
@@ -75,34 +102,53 @@ class MainActivity : Activity() {
         return row
     }
 
-    /** Auto uses the suggested intensity; dragging the slider switches to manual. */
-    private fun bindIntensity() {
-        val value = findViewById<TextView>(R.id.intensity_value)
-        val autoChip = findViewById<TextView>(R.id.intensity_auto)
-        val slider = findViewById<SeekBar>(R.id.intensity)
-        val show = {
-            slider.progress = prefs.paperIntensity(isDarkTheme())
-            value.text = getString(R.string.paper_intensity_value, slider.progress)
-            autoChip.isActivated = prefs.isPaperIntensityAuto()
-        }
-        slider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
-                if (!fromUser) return
-                prefs.edit()
-                    .putBoolean(PAPER_INTENSITY_AUTO_KEY, false)
-                    .putInt(PAPER_INTENSITY_KEY, progress)
-                    .apply()
-                show()
-            }
+    private fun bindSlider(row: View, title: Int, key: String, initial: Int) {
+        row.findViewById<TextView>(R.id.slider_title).setText(title)
+        val value = row.findViewById<TextView>(R.id.slider_value)
+        val show = { progress: Int -> value.text = getString(R.string.percent, progress) }
+        row.findViewById<SeekBar>(R.id.slider).apply {
+            isSaveEnabled = false // Same id in every slider row; prefs are the source of truth.
+            progress = initial
+            show(initial)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
+                    if (!fromUser) return
+                    prefs.edit().putInt(key, progress).apply()
+                    show(progress)
+                }
 
-            override fun onStartTrackingTouch(bar: SeekBar) = Unit
-            override fun onStopTrackingTouch(bar: SeekBar) = Unit
-        })
-        autoChip.setOnClickListener {
-            prefs.edit().putBoolean(PAPER_INTENSITY_AUTO_KEY, true).apply()
-            show()
+                override fun onStartTrackingTouch(bar: SeekBar) = Unit
+                override fun onStopTrackingTouch(bar: SeekBar) = Unit
+            })
         }
-        show()
+    }
+
+    /** One tap to what would otherwise stay hidden in Android's own screens. */
+    private fun bindQuickAccess() {
+        findViewById<View>(R.id.access_widget).setOnClickListener {
+            AppWidgetManager.getInstance(this)
+                .requestPinAppWidget(ComponentName(this, EinkWidget::class.java), null, null)
+        }
+        findViewById<View>(R.id.access_tile).setOnClickListener {
+            addTile(EinkTile::class.java, R.string.app_name, R.drawable.ic_page)
+        }
+        findViewById<View>(R.id.access_pause_tile).setOnClickListener {
+            addTile(EinkPauseTile::class.java, R.string.pause_label, R.drawable.ic_pause)
+        }
+        findViewById<View>(R.id.access_dream).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_DREAM_SETTINGS))
+        }
+    }
+
+    private fun addTile(tile: Class<*>, label: Int, icon: Int) {
+        getSystemService(StatusBarManager::class.java).requestAddTileService(
+            ComponentName(this, tile), getString(label), Icon.createWithResource(this, icon), mainExecutor,
+        ) { result ->
+            // Android stays silent when the tile is already there.
+            if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
+                Toast.makeText(this, R.string.tile_already_added, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private val warmModeChips by lazy {
@@ -112,9 +158,26 @@ class MainActivity : Activity() {
         )
     }
 
-    private fun bindWarmMode() = warmModeChips.forEach { (warmMode, chip) ->
+    private val toneChips by lazy {
+        mapOf(
+            Tone.COLOR to findViewById<View>(R.id.tone_color),
+            Tone.GRAY to findViewById<View>(R.id.tone_gray),
+            Tone.WARM to findViewById<View>(R.id.tone_warm),
+        )
+    }
+
+    private val paperChips by lazy {
+        mapOf(
+            PaperType.SMOOTH to findViewById<View>(R.id.paper_smooth),
+            PaperType.ROUGH to findViewById<View>(R.id.paper_rough),
+            PaperType.LAID to findViewById<View>(R.id.paper_laid),
+            PaperType.RECYCLED to findViewById<View>(R.id.paper_recycled),
+        )
+    }
+
+    private fun <T> bindChips(chips: Map<T, View>, select: (T) -> Unit) = chips.forEach { (value, chip) ->
         chip.setOnClickListener {
-            mode.setWarmLightMode(warmMode)
+            select(value)
             refreshEffects()
         }
     }
@@ -144,19 +207,19 @@ class MainActivity : Activity() {
     }
 
     private fun refreshEffects() {
-        Toggle.entries.forEach { showSwitch(it, mode.isSelected(it)) }
+        switches.keys.forEach { showSwitch(it, mode.isSelected(it)) }
+        val tone = mode.tone()
+        toneChips.forEach { (value, chip) -> chip.isActivated = value == tone }
+        findViewById<TextView>(R.id.tone_description)
+            .setText(tone.toggle?.description ?: R.string.tone_color_description)
+        findViewById<View>(R.id.warm_row).visibility = if (tone == Tone.WARM) View.VISIBLE else View.GONE
         refreshHero()
-        // Tunable while Carta is off too, as long as the texture is part of the configuration.
-        val paperSelected = mode.isSelected(Toggle.PAPER)
-        findViewById<View>(R.id.intensity_row).alpha = if (paperSelected) 1f else DISABLED_ALPHA
-        findViewById<View>(R.id.intensity).isEnabled = paperSelected
-        // Like the slider: set while Carta is off too, as long as warm light is selected.
-        val warmSelected = mode.isSelected(Toggle.WARM_LIGHT)
-        findViewById<View>(R.id.warm_mode_row).alpha = if (warmSelected) 1f else DISABLED_ALPHA
-        warmModeChips.forEach { (warmMode, chip) ->
-            chip.isEnabled = warmSelected
-            chip.isActivated = warmMode == mode.warmLightMode()
+        // Tunable while Carta is off too, as long as the effect is part of the configuration.
+        TUNING_ROWS.forEach { (toggle, id) ->
+            findViewById<View>(id).visibility = if (mode.isSelected(toggle)) View.VISIBLE else View.GONE
         }
+        paperChips.forEach { (type, chip) -> chip.isActivated = type == prefs.paperType() }
+        warmModeChips.forEach { (warmMode, chip) -> chip.isActivated = warmMode == mode.warmLightMode() }
     }
 
     private fun refreshHero() {
@@ -171,6 +234,8 @@ class MainActivity : Activity() {
         findViewById<TextView>(R.id.hero_summary).text =
             if (active) {
                 mode.availableToggles().joinToString(getString(R.string.summary_separator)) { getString(it.shortLabel) }
+            } else if (mode.isPaused()) {
+                getString(R.string.hero_summary_paused, resumeTime(this))
             } else {
                 getString(R.string.hero_summary_off)
             }
@@ -221,6 +286,13 @@ class MainActivity : Activity() {
     }
 
     private companion object {
-        const val DISABLED_ALPHA = 0.4f
+        val TUNING_ROWS = mapOf(Toggle.PAPER to R.id.intensity_row, Toggle.EXTRA_DIM to R.id.dim_row)
+
+        /** The switch rows of each group; grayscale and warm light are the page tone, above them. */
+        val CARDS = mapOf(
+            R.id.page_card to listOf(Toggle.PAPER, Toggle.EXTRA_DIM),
+            R.id.screen_card to listOf(Toggle.DIM_WALLPAPER, Toggle.NO_AOD),
+            R.id.calm_card to listOf(Toggle.QUIET),
+        )
     }
 }

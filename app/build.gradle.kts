@@ -18,8 +18,8 @@ android {
         applicationId = "com.gregoriogalante.carta"
         minSdk = 35 // Screen modes with device effects.
         targetSdk = 36
-        versionCode = 8
-        versionName = "2.0.0"
+        versionCode = 9
+        versionName = "2.1.0"
     }
 
     signingConfigs {
@@ -45,6 +45,11 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = signingConfigs.findByName("release")
         }
+    }
+
+    // Robolectric tests read the app's strings.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 
     // Lists the bundled languages in Android's per-app language settings.

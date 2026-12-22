@@ -11,10 +11,11 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.ServiceInfo
-import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.hardware.input.InputManager
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.provider.Settings
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
@@ -22,13 +23,18 @@ import java.time.LocalTime
 
 /**
  * Keeps the overlay (texture, warm tint, dimming) on screen. A foreground service, or Android would
- * drop the layer as soon as it reclaimed the app's process.
+ * drop the layer as soon as it reclaimed the app's process. It also stays up through a pause, to
+ * switch Carta back on when it ends.
  */
 class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeListener {
 
     private val prefs by lazy { einkPrefs() }
     private val windowManager by lazy { getSystemService(WindowManager::class.java) }
     private var overlay: PaperOverlayView? = null
+    private val handler = Handler(Looper.getMainLooper())
+
+    // The handler sleeps with the phone; the clock receiver catches up when the screen comes back.
+    private val endPause = Runnable { syncOverlay() }
 
     // Gradual warm light follows the clock.
     private val clock = object : BroadcastReceiver() {
@@ -51,35 +57,39 @@ class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeList
 
     override fun onSharedPreferenceChanged(prefs: SharedPreferences, key: String?) = syncOverlay()
 
-    // The automatic texture intensity depends on the light/dark theme.
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        syncOverlay()
-    }
-
     override fun onDestroy() {
         prefs.unregisterOnSharedPreferenceChangeListener(this)
         unregisterReceiver(clock)
+        handler.removeCallbacks(endPause)
         removeOverlay()
         super.onDestroy()
     }
 
     private fun syncOverlay() {
+        handler.removeCallbacks(endPause)
+        val pauseLeft = prefs.resumeAt() - System.currentTimeMillis()
+        if (prefs.resumeAt() != 0L && pauseLeft <= 0) EinkMode(this).refresh()
         if (!isNeeded(this)) {
             removeOverlay()
             return stopSelf()
+        }
+        if (prefs.resumeAt() != 0L) {
+            handler.postDelayed(endPause, pauseLeft.coerceAtLeast(0))
+            return removeOverlay()
         }
         val view = overlay ?: PaperOverlayView(this).also {
             windowManager.addView(it, overlayParams())
             overlay = it
         }
-        view.intensity = if (prefs.isOn(Toggle.PAPER)) prefs.paperIntensity(isDarkTheme()) / 100f else 0f
+        view.paperType = prefs.paperType()
+        view.intensity = if (prefs.isOn(Toggle.PAPER)) prefs.paperIntensity() / 100f else 0f
+        view.warmStrength = prefs.warmIntensity() / 50f
         view.warmth = if (prefs.isOn(Toggle.WARM_LIGHT)) {
             WarmLightSchedule.warmthAt(LocalTime.now(), prefs.warmLightMode())
         } else {
             null
         }
-        view.dimmed = prefs.isOn(Toggle.EXTRA_DIM)
+        view.dim = if (prefs.isOn(Toggle.EXTRA_DIM)) prefs.dimIntensity() / 50f else 0f
     }
 
     private fun removeOverlay() {
@@ -121,8 +131,12 @@ class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeList
         private const val CHANNEL = "overlay"
         private const val NOTIFICATION_ID = 1
 
-        private fun isNeeded(context: Context) = Settings.canDrawOverlays(context) &&
-            Toggle.entries.any { it.requirement == Requirement.OVERLAY && context.einkPrefs().isOn(it) }
+        private fun isNeeded(context: Context): Boolean {
+            val prefs = context.einkPrefs()
+            val drawing = Settings.canDrawOverlays(context) &&
+                Toggle.entries.any { it.requirement == Requirement.OVERLAY && prefs.isOn(it) }
+            return drawing || prefs.resumeAt() != 0L
+        }
 
         fun startIfNeeded(context: Context) {
             if (isNeeded(context)) context.startForegroundService(Intent(context, OverlayService::class.java))

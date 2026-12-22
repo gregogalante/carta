@@ -19,15 +19,10 @@ enum class Toggle(
     val description: Int,
     val shortLabel: Int,
     val requirement: Requirement,
-    val selectedByDefault: Boolean = true,
 ) {
     GRAYSCALE(
         "grayscale", R.string.effect_grayscale_title, R.string.effect_grayscale_description,
         R.string.short_grayscale, Requirement.MODES,
-    ),
-    DARK_THEME(
-        "dark_theme", R.string.effect_dark_title, R.string.effect_dark_description,
-        R.string.short_dark, Requirement.MODES, selectedByDefault = false,
     ),
     DIM_WALLPAPER(
         "dim_wallpaper", R.string.effect_wallpaper_title, R.string.effect_wallpaper_description,
@@ -58,7 +53,7 @@ const val ACTIVE_KEY = "active"
 private val Toggle.selectedKey get() = "${key}_selected"
 
 /** Part of the user's Carta configuration; remembered while Carta is off. */
-fun SharedPreferences.isSelected(toggle: Toggle) = getBoolean(toggle.selectedKey, toggle.selectedByDefault)
+fun SharedPreferences.isSelected(toggle: Toggle) = getBoolean(toggle.selectedKey, true)
 
 fun SharedPreferences.Editor.putSelected(toggle: Toggle, selected: Boolean): SharedPreferences.Editor =
     putBoolean(toggle.selectedKey, selected)

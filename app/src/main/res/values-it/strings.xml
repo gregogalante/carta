@@ -36,11 +36,8 @@
     <string name="widget_description">Attiva e spegni Carta dalla schermata Home.</string>
     <string name="widget_state_on">Attiva</string>
     <string name="widget_state_off">Spenta</string>
-    <string name="effect_dark_title">Tema scuro</string>
-    <string name="effect_dark_description">Passa il telefono al tema scuro mentre Carta è attiva.</string>
-    <string name="short_dark">Scuro</string>
     <string name="setup_modes_title">Modalità schermo</string>
-    <string name="setup_modes_pending">Per scala di grigi, tema scuro e sfondo attenuato. Android lo chiama “Accesso Non disturbare”; le notifiche non cambiano.</string>
+    <string name="setup_modes_pending">Per scala di grigi e sfondo attenuato. Android lo chiama “Accesso Non disturbare”; le notifiche non cambiano.</string>
     <string name="setup_modes_done">Consentito.</string>
     <string name="setup_overlay_title">Mostra sopra le app</string>
     <string name="setup_overlay_pending">Per texture carta, luce calda e luminosità ridotta.</string>

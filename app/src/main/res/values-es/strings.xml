@@ -36,11 +36,8 @@
     <string name="widget_description">Activa y desactiva Carta desde la pantalla de inicio.</string>
     <string name="widget_state_on">Activada</string>
     <string name="widget_state_off">Desactivada</string>
-    <string name="effect_dark_title">Tema oscuro</string>
-    <string name="effect_dark_description">Cambia el teléfono al tema oscuro mientras Carta está activa.</string>
-    <string name="short_dark">Oscuro</string>
     <string name="setup_modes_title">Modos de pantalla</string>
-    <string name="setup_modes_pending">Para escala de grises, tema oscuro y fondo atenuado. Android lo llama “Acceso a No molestar”; las notificaciones no cambian.</string>
+    <string name="setup_modes_pending">Para escala de grises y fondo atenuado. Android lo llama “Acceso a No molestar”; las notificaciones no cambian.</string>
     <string name="setup_modes_done">Permitido.</string>
     <string name="setup_overlay_title">Mostrar sobre apps</string>
     <string name="setup_overlay_pending">Para textura de papel, luz cálida y atenuación extra.</string>

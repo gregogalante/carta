@@ -36,11 +36,8 @@
     <string name="widget_description">Activez et désactivez Carta depuis l’écran d’accueil.</string>
     <string name="widget_state_on">Activée</string>
     <string name="widget_state_off">Désactivée</string>
-    <string name="effect_dark_title">Thème sombre</string>
-    <string name="effect_dark_description">Passe le téléphone en thème sombre tant que Carta est activée.</string>
-    <string name="short_dark">Sombre</string>
     <string name="setup_modes_title">Modes d’écran</string>
-    <string name="setup_modes_pending">Pour les niveaux de gris, le thème sombre et le fond atténué. Android l’appelle « Accès Ne pas déranger » ; vos notifications ne changent pas.</string>
+    <string name="setup_modes_pending">Pour les niveaux de gris et le fond atténué. Android l’appelle « Accès Ne pas déranger » ; vos notifications ne changent pas.</string>
     <string name="setup_modes_done">Autorisé.</string>
     <string name="setup_overlay_title">Superposition aux applis</string>
     <string name="setup_overlay_pending">Pour la texture papier, la lumière chaude et l’atténuation.</string>

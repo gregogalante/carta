@@ -36,11 +36,8 @@
     <string name="widget_description">Schalte Carta vom Startbildschirm aus ein und aus.</string>
     <string name="widget_state_on">An</string>
     <string name="widget_state_off">Aus</string>
-    <string name="effect_dark_title">Dunkles Design</string>
-    <string name="effect_dark_description">Schaltet das Telefon ins dunkle Design, solange Carta aktiv ist.</string>
-    <string name="short_dark">Dunkel</string>
     <string name="setup_modes_title">Bildschirmmodi</string>
-    <string name="setup_modes_pending">Für Graustufen, dunkles Design und gedimmtes Hintergrundbild. Android nennt es „Zugriff auf Bitte nicht stören“; Benachrichtigungen bleiben unverändert.</string>
+    <string name="setup_modes_pending">Für Graustufen und gedimmtes Hintergrundbild. Android nennt es „Zugriff auf Bitte nicht stören“; Benachrichtigungen bleiben unverändert.</string>
     <string name="setup_modes_done">Erlaubt.</string>
     <string name="setup_overlay_title">Über anderen Apps</string>
     <string name="setup_overlay_pending">Für Papiertextur, warmes Licht und extra Dimmen.</string>

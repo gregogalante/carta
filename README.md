@@ -11,11 +11,12 @@ This is the store version: no computer, no adb. Android 15 or newer.
 | Effect | What it does | Needs |
 |---|---|---|
 | Grayscale | Removes color from the whole screen. | Screen modes |
-| Dark theme | Dark theme while Carta is on (off by default). Apps cannot force the light one. | Screen modes |
 | Dimmed wallpaper | Fades the wallpaper into the background, without replacing it. | Screen modes |
 | Paper texture | A paper grain over apps and slightly softened blacks, automatic or adjustable. | Display over apps |
 | Warm light | A warm tint, gradual through the evening or always on. | Display over apps |
 | Extra dim | A soft shade that lowers the whites. | Display over apps |
+
+Carta follows the phone’s light or dark theme and never changes it.
 
 A home screen widget, resizable from 1×1 to wide, turns everything on and off.
 

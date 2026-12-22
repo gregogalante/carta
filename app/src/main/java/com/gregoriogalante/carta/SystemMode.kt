@@ -10,8 +10,8 @@ import android.service.notification.ZenDeviceEffects
 import android.util.Log
 
 /**
- * Carta as an Android "mode" (Android 15+), the public way for an app to turn the screen gray, switch
- * the dark theme on and dim the wallpaper. The mode lets every notification through: it carries
+ * Carta as an Android "mode" (Android 15+), the public way for an app to turn the screen gray and dim
+ * the wallpaper. The mode lets every notification through: it carries
  * screen effects only. Android undoes them by itself when the mode goes off or Carta is uninstalled.
  */
 class SystemMode(private val context: Context) {
@@ -33,8 +33,7 @@ class SystemMode(private val context: Context) {
             val ruleId = when {
                 current == null -> manager.addAutomaticZenRule(rule).also { state.edit().putString(KEY_ID, it).apply() }
                 current.deviceEffects != rule.deviceEffects || !current.isEnabled -> id.also {
-                    // Editing an active mode postpones the theme to the next screen off: restart it.
-                    setState(it, false)
+                    setState(it, false) // Restarted, so the new effects apply at once.
                     manager.updateAutomaticZenRule(it, rule)
                 }
                 else -> id
@@ -43,7 +42,7 @@ class SystemMode(private val context: Context) {
         }
     }.onFailure { Log.w(TAG, "Could not update the Carta mode", it) }.isSuccess
 
-    // "User action" makes Android switch the theme at once instead of waiting for the screen to go off.
+    // Every change comes from a tap of the user, which also lifts a manual deactivation of the mode.
     private fun setState(id: String, on: Boolean) = manager.setAutomaticZenRuleState(
         id,
         Condition(conditionId, "", if (on) Condition.STATE_TRUE else Condition.STATE_FALSE, Condition.SOURCE_USER_ACTION),
@@ -57,7 +56,6 @@ class SystemMode(private val context: Context) {
             .setDeviceEffects(
                 ZenDeviceEffects.Builder()
                     .setShouldDisplayGrayscale(Toggle.GRAYSCALE in effects)
-                    .setShouldUseNightMode(Toggle.DARK_THEME in effects)
                     .setShouldDimWallpaper(Toggle.DIM_WALLPAPER in effects)
                     .build(),
             )

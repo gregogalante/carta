@@ -35,8 +35,6 @@
     <string name="warm_mode_gradual">Allmählich</string>
     <string name="warm_mode_always">Immer warm</string>
 
-    <string name="theme_title">Design</string>
-    <string name="theme_description">So sieht das Telefon aus, solange Carta an ist. Deines kehrt beim Ausschalten zurück.</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>

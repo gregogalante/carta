@@ -17,6 +17,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.CompoundButton
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.RadioButton
 import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
@@ -41,7 +42,7 @@ class MainActivity : Activity() {
 
         hero = findViewById<View>(R.id.hero).apply {
             setOnClickListener { toggleCarta() }
-            accessibilityDelegate = SwitchAccessibility { mode.isActive() }
+            accessibilityDelegate = CheckableAccessibility(Switch::class.java) { mode.isActive() }
         }
         val effects = findViewById<LinearLayout>(R.id.effects)
         val intensityRow = findViewById<View>(R.id.intensity_row)
@@ -140,26 +141,38 @@ class MainActivity : Activity() {
         show()
     }
 
-    private val themeChips by lazy {
+    private val themeSegments by lazy {
         mapOf(
-            CartaTheme.SYSTEM to findViewById<View>(R.id.chip_theme_system),
-            CartaTheme.LIGHT to findViewById<View>(R.id.chip_theme_light),
-            CartaTheme.DARK to findViewById<View>(R.id.chip_theme_dark),
+            CartaTheme.SYSTEM to findViewById<View>(R.id.theme_system),
+            CartaTheme.LIGHT to findViewById<View>(R.id.theme_light),
+            CartaTheme.DARK to findViewById<View>(R.id.theme_dark),
         )
     }
 
-    private fun bindTheme() = themeChips.forEach { (theme, chip) ->
-        chip.setOnClickListener {
-            val apply = {
-                if (!mode.setPreferredTheme(theme)) showMissing(Requirement.SECURE_SETTINGS)
-                refreshTheme()
-            }
-            // While on, picking another theme flips the phone right away: same curtain as switching.
-            if (mode.isActive() && theme != mode.preferredTheme()) {
-                EinkOverlayService.cover(theme.dark ?: mode.isDark(), chip.screenCenter(), apply)
-            } else {
-                apply()
-            }
+    private fun bindTheme() = themeSegments.forEach { (theme, segment) ->
+        segment.accessibilityDelegate = CheckableAccessibility(RadioButton::class.java) { theme == shownTheme() }
+        segment.setOnClickListener { pickTheme(theme, segment) }
+    }
+
+    /** The theme in force while on (the theme widget may have picked it), else the one to switch on in. */
+    private fun shownTheme() = if (mode.isActive()) mode.activeTheme() else mode.preferredTheme()
+
+    /**
+     * Like the light/dark widget: a theme turns Carta on in it, another one switches, the current one
+     * turns Carta off. The pick is remembered for the card and the on/off widget.
+     */
+    private fun pickTheme(theme: CartaTheme, segment: View) {
+        val active = mode.isActive()
+        if (active && theme == shownTheme()) return toggleCarta()
+        val save = {
+            if (!mode.setPreferredTheme(theme)) showMissing(Requirement.SECURE_SETTINGS)
+            refreshEffects()
+        }
+        when {
+            // Already on: same curtain as switching.
+            active -> EinkOverlayService.cover(theme.dark ?: mode.isDark(), segment.screenCenter(), save)
+            mode.setPreferredTheme(theme) -> toggleCarta()
+            else -> showMissing(Requirement.SECURE_SETTINGS)
         }
     }
 
@@ -175,11 +188,6 @@ class MainActivity : Activity() {
             mode.setWarmLightMode(warmMode)
             refreshEffects()
         }
-    }
-
-    private fun refreshTheme() {
-        val preferred = mode.preferredTheme()
-        themeChips.forEach { (theme, chip) -> chip.isActivated = theme == preferred }
     }
 
     /** The switches edit the configuration; it is applied right away only while Carta is on. */
@@ -209,7 +217,6 @@ class MainActivity : Activity() {
     private fun refreshEffects() {
         Toggle.supported.forEach { showSwitch(it, mode.isSelected(it)) }
         refreshHero()
-        refreshTheme()
         // Tunable while Carta is off too, as long as the texture is part of the configuration.
         val paperSelected = mode.isSelected(Toggle.PAPER)
         findViewById<View>(R.id.intensity_row).alpha = if (paperSelected) 1f else DISABLED_ALPHA
@@ -227,6 +234,7 @@ class MainActivity : Activity() {
         val active = mode.isActive()
         // Activation propagates to the children: colors, icon tint and pill all follow it.
         hero.isActivated = active
+        themeSegments.forEach { (theme, segment) -> segment.isSelected = theme == shownTheme() }
         val knob = findViewById<View>(R.id.hero_knob)
         knob.layoutParams = (knob.layoutParams as FrameLayout.LayoutParams).apply {
             gravity = Gravity.CENTER_VERTICAL or if (active) Gravity.END else Gravity.START
@@ -293,11 +301,14 @@ class MainActivity : Activity() {
         return Point(location[0] + width / 2, location[1] + height / 2)
     }
 
-    /** Announces the hero card as a switch to TalkBack. */
-    private class SwitchAccessibility(private val isOn: () -> Boolean) : View.AccessibilityDelegate() {
+    /** Announces a plain view to TalkBack as a switch or radio button. */
+    private class CheckableAccessibility(
+        private val role: Class<out View>,
+        private val isOn: () -> Boolean,
+    ) : View.AccessibilityDelegate() {
         override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
             super.onInitializeAccessibilityNodeInfo(host, info)
-            info.className = Switch::class.java.name
+            info.className = role.name
             info.isCheckable = true
             info.isChecked = isOn()
         }

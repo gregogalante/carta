@@ -15,7 +15,7 @@ Carta makes a phone look and feel closer to an e-ink reader. You pick the effect
 | Still motion | Turns off system animations, so screens change instantly. | System permission (one adb command) |
 | Paper texture | A paper grain over every app and slightly softened blacks, with adjustable intensity or an automatic one that follows the light/dark theme. | Accessibility service |
 | Neutral wallpaper | Near-white wallpaper with the light theme, ink with the dark one. Your wallpaper is saved and restored. | All files access |
-| Theme | Optionally puts the phone in the light or dark theme while Carta is on (System leaves it alone); your own theme comes back when you turn it off. | System permission (one adb command) |
+| Theme | System, Light or Dark, picked inside the big card: one tap turns Carta on in that theme, or switches to it (System leaves your theme alone). Your own theme comes back when you turn it off. | System permission (one adb command) |
 
 Also included:
 

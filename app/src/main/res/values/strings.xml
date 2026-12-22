@@ -42,8 +42,6 @@
     <string name="warm_mode_gradual">Gradual</string>
     <string name="warm_mode_always">Always warm</string>
 
-    <string name="theme_title">Theme</string>
-    <string name="theme_description">The look of the phone while Carta is on. Your own comes back when you turn it off.</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>

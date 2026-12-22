@@ -35,8 +35,6 @@
     <string name="warm_mode_gradual">Progressive</string>
     <string name="warm_mode_always">Toujours chaude</string>
 
-    <string name="theme_title">Thème</string>
-    <string name="theme_description">L’apparence du téléphone quand Carta est activée. La vôtre revient quand vous la désactivez.</string>
     <string name="theme_system">Système</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>

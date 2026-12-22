@@ -35,8 +35,6 @@
     <string name="warm_mode_gradual">Gradual</string>
     <string name="warm_mode_always">Siempre cálida</string>
 
-    <string name="theme_title">Tema</string>
-    <string name="theme_description">El aspecto del teléfono mientras Carta está activa. El tuyo vuelve al desactivarla.</string>
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>

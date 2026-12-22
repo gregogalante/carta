@@ -185,6 +185,8 @@ class MainActivity : Activity() {
     }
 
     private fun refreshSetup() {
+        val complete = Requirement.entries.all(mode::isGranted)
+        findViewById<View>(R.id.setup).visibility = if (complete) View.GONE else View.VISIBLE
         showSetup(Requirement.MODES, 1, R.id.modes_marker, R.id.modes_body, R.id.modes_button,
             R.string.setup_modes_pending, R.string.setup_modes_done)
         showSetup(Requirement.OVERLAY, 2, R.id.overlay_marker, R.id.overlay_body, R.id.overlay_button,

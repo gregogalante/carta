@@ -28,6 +28,10 @@ enum class Toggle(
         "dim_wallpaper", R.string.effect_wallpaper_title, R.string.effect_wallpaper_description,
         R.string.short_wallpaper, Requirement.MODES,
     ),
+    EXTRA_DIM(
+        "extra_dim", R.string.effect_extra_dim_title, R.string.effect_extra_dim_description,
+        R.string.short_extra_dim, Requirement.OVERLAY,
+    ),
     PAPER(
         "paper", R.string.effect_paper_title, R.string.effect_paper_description,
         R.string.short_paper, Requirement.OVERLAY,
@@ -35,10 +39,6 @@ enum class Toggle(
     WARM_LIGHT(
         "warm_light", R.string.effect_warm_light_title, R.string.effect_warm_light_description,
         R.string.short_warm_light, Requirement.OVERLAY,
-    ),
-    EXTRA_DIM(
-        "extra_dim", R.string.effect_extra_dim_title, R.string.effect_extra_dim_description,
-        R.string.short_extra_dim, Requirement.OVERLAY,
     ),
 }
 

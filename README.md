@@ -6,7 +6,7 @@ Carta makes a phone look and feel closer to an e-ink reader. You pick the effect
 
 ## Effects
 
-This is the store version: no computer, no adb. Android 15 or newer.
+No computer, no adb. Android 15 or newer.
 
 | Effect | What it does | Needs |
 |---|---|---|
@@ -21,6 +21,14 @@ Carta follows the phone’s light or dark theme and never changes it.
 A home screen widget, resizable from 1×1 to wide, turns everything on and off.
 
 **Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects only and lets every notification through. **Display over apps** draws a layer above other apps, below the status and navigation bars; a foreground service keeps it there. Both are granted from the app's Setup section.
+
+## Install
+
+Download `carta-<version>.apk` from [Releases](https://github.com/gregogalante/carta/releases), install it and follow the **Setup** section in the app.
+
+Updating from 1.x: turn Carta off first, or the settings it changed stay as they are.
+
+The app is in English, Italian, Spanish, French, German and Portuguese, following the device language (English otherwise).
 
 ## Privacy
 

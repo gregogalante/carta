@@ -3,164 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carta — your Android screen, as calm as a printed page</title>
-  <meta name="description" content="Carta makes an Android phone look and feel closer to an e-ink reader: grayscale, warm light, paper texture and more, toggled together with one tap. No computer needed.">
-  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+  <title>Carta — turn your Android phone into an e-ink reader</title>
+  <meta name="description" content="Grayscale, paper texture, warm light and dim in one tap. Carta makes your Android screen as calm as a printed page. Free, no ads, no tracking.">
+  <link rel="canonical" href="https://carta.gregoriogalante.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://carta.gregoriogalante.com/">
+  <meta property="og:title" content="Carta — your Android screen, as calm as paper">
+  <meta property="og:description" content="One tap turns your phone into a quiet, e-ink style reader.">
+  <meta property="og:image" content="https://carta.gregoriogalante.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3EFE6">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+  <script>
+    // Before first paint: the saved choice, else the browser's language.
+    let lang
+    try { lang = localStorage.getItem('lang') } catch (e) {}
+    document.documentElement.lang = lang || (navigator.language.startsWith('it') ? 'it' : 'en')
+  </script>
   <style>
-    :root {
-      --paper: #F3EFE6;
-      --paper-dim: #E7E2D6;
-      --ink: #1C1B19;
-      --ink-muted: #6B675E;
-      --hairline: #D3CDBF;
-      --accent: #2E5A88;
-      --on-accent: #F3EFE6;
-      --grain-opacity: .07;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #1C1B19;
-        --paper-dim: #34322E;
-        --ink: #F3EFE6;
-        --ink-muted: #A9A496;
-        --hairline: #3E3B36;
-        --accent: #9DB8D6;
-        --on-accent: #1C1B19;
-        --grain-opacity: .05;
-      }
-    }
-
+    :root { --paper:#F3EFE6; --paper-dim:#E9E4D8; --ink:#1C1B19; --muted:#5F5B52; --line:#D3CDBF; --accent:#2E5A88; }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 400 1.0625rem/1.6 Literata, Georgia, serif;
-      text-rendering: optimizeLegibility;
-    }
-    /* Same idea as the app's texture overlay: a fixed paper grain above everything. */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: var(--grain-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.6 Literata,Georgia,serif; }
+    html[lang=en] [lang=it], html[lang=it] [lang=en] { display:none !important; }
+    a { color:inherit; }
+    img { max-width:100%; height:auto; }
+    .wrap { max-width:68rem; margin:0 auto; padding:0 1.25rem; }
+    nav.wrap { display:flex; align-items:center; justify-content:space-between; padding-top:1rem; padding-bottom:1rem; }
+    .brand { display:flex; align-items:center; gap:.6rem; font-weight:700; font-size:1.3rem; text-decoration:none; }
+    .brand img { border:1px solid var(--line); border-radius:8px; }
+    button { font:inherit; font-size:.9rem; color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:.3rem .9rem; cursor:pointer; }
+    h1,h2,h3 { line-height:1.1; letter-spacing:-.02em; margin:0 0 1rem; text-wrap:balance; }
+    h1 { font-size:clamp(2.6rem,6.5vw,4.6rem); }
+    h2 { font-size:clamp(1.9rem,4vw,2.8rem); text-align:center; }
+    h3 { font-size:1.2rem; margin-bottom:.4rem; }
+    .hero { display:grid; gap:3rem; grid-template-columns:1.15fr .85fr; align-items:center; padding-top:3rem; padding-bottom:5rem; }
+    .lead { font-size:1.3rem; color:var(--muted); margin:0 0 1.5rem; }
+    .play { display:inline-block; margin-left:-12px; }
+    .fine { margin:0; font-size:.9rem; color:var(--muted); }
 
-    a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-    main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+    .demo { justify-self:center; width:min(300px,100%); text-align:center; }
+    .phone { position:relative; aspect-ratio:9/18; border:10px solid var(--ink); border-radius:42px; overflow:hidden; box-shadow:0 30px 60px -20px rgb(28 27 25/.45); }
+    .screen { position:absolute; inset:0; background:#fff; padding:1rem; }
+    .bar { height:8px; width:40%; border-radius:4px; background:#111; margin:0 0 1.2rem; }
+    .apps { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:1.2rem; }
+    .apps i { aspect-ratio:1; border-radius:30%; background:var(--c); }
+    .card { border-radius:16px; padding:.8rem; margin-bottom:.8rem; background:#f4f5f8; text-align:left; }
+    .card b { display:block; height:80px; border-radius:10px; margin-bottom:.6rem; background:linear-gradient(135deg,var(--c),#ffc83d); }
+    .card em { display:block; height:8px; border-radius:4px; background:#c9ccd6; margin-top:6px; }
+    .card em:last-child { width:65%; }
+    .screen.after { filter:grayscale(1) sepia(.35) contrast(.92) brightness(.97); clip-path:inset(0 0 0 var(--split,50%)); }
+    .screen.after::after { content:""; position:absolute; inset:0; opacity:.22; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .handle { position:absolute; top:0; bottom:0; left:var(--split,50%); width:2px; background:var(--ink); }
+    input[type=range] { width:100%; margin-top:1.2rem; accent-color:var(--accent); }
 
-    .hero { padding: 5rem 0 3.5rem; text-align: center; }
-    .icon {
-      width: 96px; height: 96px; border-radius: 22px;
-      border: 1px solid var(--hairline);
-    }
-    h1 {
-      font-weight: 600; font-size: clamp(2.75rem, 9vw, 4rem);
-      line-height: 1; letter-spacing: -.02em; margin: 1.5rem 0 .75rem;
-    }
-    .tagline { font-style: italic; font-size: 1.3rem; color: var(--ink-muted); margin: 0 auto 2.25rem; max-width: 24rem; }
+    section { padding:4.5rem 0; }
+    .alt { background:var(--paper-dim); }
+    .sub { text-align:center; color:var(--muted); max-width:36rem; margin:0 auto 2.5rem; }
+    .grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); }
+    .box { border:1px solid var(--line); border-radius:20px; padding:1.5rem; background:var(--paper); }
+    .box p { margin:0; color:var(--muted); }
+    .shots { display:flex; gap:1.25rem; justify-content:center; flex-wrap:wrap; }
+    .shots img { width:min(260px,100%); border-radius:24px; border:1px solid var(--line); box-shadow:0 20px 40px -24px rgb(28 27 25/.5); }
+    .num { display:inline-grid; place-items:center; width:2.4rem; height:2.4rem; border-radius:50%; background:var(--ink); color:var(--paper); margin-bottom:1rem; }
+    details { max-width:42rem; margin:0 auto; border-bottom:1px solid var(--line); padding:1rem 0; }
+    summary { cursor:pointer; font-weight:700; }
+    .final { background:var(--ink); color:var(--paper); text-align:center; }
+    footer { padding:2rem 1.25rem 3rem; text-align:center; font-size:.9rem; color:var(--muted); }
 
-    .cta {
-      display: inline-flex; align-items: center; gap: .6rem;
-      padding: .9rem 1.6rem; border-radius: 999px;
-      background: var(--accent); color: var(--on-accent);
-      font-weight: 600; font-size: 1.05rem; text-decoration: none;
-      transition: transform .15s ease;
-    }
-    .cta:hover { transform: translateY(-1px); }
-    .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    .cta svg { width: 1.15em; height: 1.15em; }
-    .meta { margin-top: .9rem; font-size: .9rem; color: var(--ink-muted); }
-
-    section { padding: 2.5rem 0; border-top: 1px solid var(--hairline); }
-    h2 { font-weight: 600; font-size: 1.5rem; margin: 0 0 1.25rem; }
-    .intro p:first-child::first-letter {
-      float: left; font-weight: 600; font-size: 3.6em; line-height: .85; margin: .08em .1em 0 0;
-    }
-
-    .effects { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
-    .effects li { display: grid; gap: .1rem; }
-    .effects strong { font-weight: 600; }
-    .effects span { color: var(--ink-muted); }
-
-    ol.steps { padding-left: 1.25rem; margin: 0; }
-    ol.steps li { margin-bottom: 1rem; padding-left: .25rem; }
-    pre {
-      margin: .6rem 0 0; padding: .85rem 1rem; border-radius: 10px;
-      background: var(--paper-dim); overflow-x: auto;
-      font: .82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .note { color: var(--ink-muted); font-style: italic; }
-
-    footer { padding: 2rem 1rem 3rem; border-top: 1px solid var(--hairline); color: var(--ink-muted); font-size: .9rem; text-align: center; }
+    @media (max-width:48rem) { .hero { grid-template-columns:1fr; text-align:center; padding-top:1.5rem; } .play { margin-left:0; } }
   </style>
 </head>
 <body>
+  <nav class="wrap">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="36" height="36">Carta</a>
+    <button type="button" id="switch"><span lang="en">Italiano</span><span lang="it">English</span></button>
+  </nav>
+
   <main>
-    <header class="hero">
-      <img class="icon" src="favicon.svg" alt="" width="96" height="96">
-      <h1>Carta</h1>
-      <p class="tagline">Your Android screen, as calm as a printed page.</p>
-      <a class="cta" id="download" href="https://github.com/gregogalante/carta/releases/latest">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
-        <span id="download-label">Download APK</span>
-      </a>
-      <p class="meta">Free and open source · Android 15 or newer · <a href="https://github.com/gregogalante/carta/releases">All releases</a></p>
+    <header class="wrap hero">
+      <div>
+        <h1><span lang="en">Your phone, as calm as a printed page.</span><span lang="it">Il tuo telefono, quieto come una pagina stampata.</span></h1>
+        <p class="lead"><span lang="en">One tap turns your Android screen into an e-ink style reader: less color, less glare, fewer reasons to keep scrolling.</span><span lang="it">Un tocco trasforma lo schermo Android in un lettore in stile e-ink: meno colori, meno abbaglio, meno motivi per continuare a scorrere.</span></p>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.gregoriogalante.carta"><img lang="en" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="220" height="85"><img lang="it" src="https://play.google.com/intl/en_us/badges/static/images/badges/it_badge_web_generic.png" alt="Disponibile su Google Play" width="220" height="85"></a>
+        <p class="fine"><span lang="en">Free · No ads · No tracking · Android 15+</span><span lang="it">Gratis · Senza pubblicità · Senza tracciamento · Android 15+</span></p>
+      </div>
+      <div class="demo">
+        <div class="phone" id="phone"><div class="screen before" aria-hidden="true"><div class="bar"></div><div class="apps"><i style="--c:#ff3b6b"></i><i style="--c:#ffb020"></i><i style="--c:#22c58b"></i><i style="--c:#3b82ff"></i><i style="--c:#a855f7"></i><i style="--c:#ff6b35"></i><i style="--c:#06b6d4"></i><i style="--c:#ef4444"></i></div><div class="card" style="--c:#ff5c8a"><b></b><em></em><em></em></div><div class="card" style="--c:#3b82ff"><b></b><em></em><em></em></div></div><div class="screen after" aria-hidden="true"><div class="bar"></div><div class="apps"><i style="--c:#ff3b6b"></i><i style="--c:#ffb020"></i><i style="--c:#22c58b"></i><i style="--c:#3b82ff"></i><i style="--c:#a855f7"></i><i style="--c:#ff6b35"></i><i style="--c:#06b6d4"></i><i style="--c:#ef4444"></i></div><div class="card" style="--c:#ff5c8a"><b></b><em></em><em></em></div><div class="card" style="--c:#3b82ff"><b></b><em></em><em></em></div></div><div class="handle"></div></div>
+        <input type="range" id="split" min="0" max="100" value="50" aria-label="Before and after / Prima e dopo">
+        <p class="fine"><span lang="en">Drag to compare (illustration)</span><span lang="it">Trascina per confrontare (illustrazione)</span></p>
+      </div>
     </header>
 
-    <section class="intro">
-      <p>Carta makes a phone look and feel closer to an e-ink reader. You pick the effects you want once; one tap in the app, or on a home screen widget, turns them all on and off together and puts your phone back exactly as it was. It follows your light or dark theme.</p>
+    <section class="alt">
+      <div class="wrap">
+        <h2><span lang="en">Everything that makes paper restful</span><span lang="it">Tutto ciò che rende riposante la carta</span></h2>
+        <p class="sub"><span lang="en">Pick the effects you like. Carta applies them all together.</span><span lang="it">Scegli gli effetti che preferisci. Carta li applica tutti insieme.</span></p>
+        <div class="grid">
+          <div class="box"><h3><span lang="en">Grayscale</span><span lang="it">Scala di grigi</span></h3><p><span lang="en">No more candy-colored icons pulling at you. The whole screen turns to ink.</span><span lang="it">Basta icone colorate che ti richiamano. Tutto lo schermo diventa inchiostro.</span></p></div><div class="box"><h3><span lang="en">Paper texture</span><span lang="it">Texture carta</span></h3><p><span lang="en">A fine grain and softer blacks give glass the feel of a page. Automatic or adjustable.</span><span lang="it">Una grana sottile e neri più morbidi danno al vetro l’aspetto di una pagina. Automatica o regolabile.</span></p></div><div class="box"><h3><span lang="en">Warm light</span><span lang="it">Luce calda</span></h3><p><span lang="en">A tint that deepens through the evening, like a reading lamp.</span><span lang="it">Una tinta che si intensifica la sera, come una lampada da lettura.</span></p></div><div class="box"><h3><span lang="en">Extra dim</span><span lang="it">Luminosità ridotta</span></h3><p><span lang="en">A soft shade takes the glare off white pages.</span><span lang="it">Un’ombra leggera toglie l’abbaglio dalle pagine bianche.</span></p></div><div class="box"><h3><span lang="en">Quiet wallpaper</span><span lang="it">Sfondo attenuato</span></h3><p><span lang="en">Your wallpaper steps into the background, untouched.</span><span lang="it">Il tuo sfondo passa in secondo piano, senza essere modificato.</span></p></div><div class="box"><h3><span lang="en">One tap widget</span><span lang="it">Widget a un tocco</span></h3><p><span lang="en">Turn everything on or off from the home screen.</span><span lang="it">Accendi e spegni tutto dalla schermata Home.</span></p></div>
+        </div>
+      </div>
     </section>
 
     <section>
-      <h2>Effects</h2>
-      <ul class="effects">
-        <li><strong>Grayscale</strong><span>Removes color from the whole screen.</span></li>
-        <li><strong>Dimmed wallpaper</strong><span>Fades your wallpaper into the background, without replacing it.</span></li>
-        <li><strong>Extra dim</strong><span>A soft shade that lowers the whites.</span></li>
-        <li><strong>Paper texture</strong><span>A paper grain over apps and softened blacks, following the light/dark theme.</span></li>
-        <li><strong>Warm light</strong><span>A warm tint, gradually through the day or always on.</span></li>
-      </ul>
+      <div class="wrap">
+        <h2><span lang="en">One card. One tap.</span><span lang="it">Una card. Un tocco.</span></h2>
+        <p class="sub"><span lang="en">No menus to dig through: set it up once, then switch it on whenever you want to slow down.</span><span lang="it">Niente menu in cui perdersi: configuri una volta, poi accendi quando vuoi rallentare.</span></p>
+        <div class="shots">
+          <img lang="en" src="img/en-1-off.jpg" alt="Carta main screen" width="540" height="960" loading="lazy"><img lang="it" src="img/it-1-off.jpg" alt="Schermata principale di Carta" width="540" height="960" loading="lazy">
+          <img lang="en" src="img/en-3-effects.jpg" alt="Carta effects list" width="540" height="960" loading="lazy"><img lang="it" src="img/it-3-effects.jpg" alt="Elenco degli effetti di Carta" width="540" height="960" loading="lazy">
+          <img lang="en" src="img/en-4-setup.jpg" alt="Carta guided setup" width="540" height="960" loading="lazy"><img lang="it" src="img/it-4-setup.jpg" alt="Configurazione guidata di Carta" width="540" height="960" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <h2><span lang="en">Ready in a minute</span><span lang="it">Pronto in un minuto</span></h2>
+        <div class="grid">
+          <div class="box"><span class="num">1</span><h3><span lang="en">Install</span><span lang="it">Installa</span></h3><p><span lang="en">Get Carta on your phone. No computer, no root.</span><span lang="it">Scarica Carta sul telefono. Niente computer, niente root.</span></p></div><div class="box"><span class="num">2</span><h3><span lang="en">Allow</span><span lang="it">Consenti</span></h3><p><span lang="en">Two switches in Android settings, guided by the app.</span><span lang="it">Due interruttori nelle impostazioni Android, guidati dall’app.</span></p></div><div class="box"><span class="num">3</span><h3><span lang="en">Read</span><span lang="it">Leggi</span></h3><p><span lang="en">One tap turns your screen into paper. Another brings the colors back.</span><span lang="it">Un tocco trasforma lo schermo in carta. Un altro riporta i colori.</span></p></div>
+        </div>
+      </div>
     </section>
 
     <section>
-      <h2>Install</h2>
-      <ol class="steps">
-        <li>Download the APK above and install it.</li>
-        <li>Open Carta and allow the two accesses it asks for: <em>Do Not Disturb</em> (grayscale and wallpaper; your notifications are not affected) and <em>Display over other apps</em> (texture, warm light and extra dim).</li>
-      </ol>
-      <p class="note">Coming from version 1.x? Turn Carta off before updating, so your phone gets its own settings back.</p>
+      <div class="wrap">
+        <h2><span lang="en">Questions</span><span lang="it">Domande</span></h2>
+        <details><summary><span lang="en">Is it free?</span><span lang="it">È gratis?</span></summary><p><span lang="en">Yes. No ads, no subscriptions, no in-app purchases.</span><span lang="it">Sì. Niente pubblicità, abbonamenti o acquisti in app.</span></p></details><details><summary><span lang="en">Which phones work?</span><span lang="it">Su quali telefoni funziona?</span></summary><p><span lang="en">Android 15 or newer. Grayscale relies on the phone’s own color correction, so results can vary by maker.</span><span lang="it">Android 15 o successivo. La scala di grigi usa la correzione colore del telefono, quindi il risultato può variare in base al produttore.</span></p></details><details><summary><span lang="en">Why does it ask for Do Not Disturb access?</span><span lang="it">Perché chiede l’accesso Non disturbare?</span></summary><p><span lang="en">Android ties grayscale and wallpaper dimming to its “modes”. Your notifications are never silenced or changed.</span><span lang="it">Android lega scala di grigi e sfondo attenuato alle sue “modalità”. Le notifiche non vengono mai silenziate né modificate.</span></p></details><details><summary><span lang="en">Can it see what I do?</span><span lang="it">Può vedere cosa faccio?</span></summary><p><span lang="en">No. Carta has no internet permission and does not read your screen.</span><span lang="it">No. Carta non ha accesso a internet e non legge lo schermo.</span></p></details><details><summary><span lang="en">Does it change my settings?</span><span lang="it">Cambia le mie impostazioni?</span></summary><p><span lang="en">Turn Carta off and the screen is back to how you left it. Your light or dark theme is never touched.</span><span lang="it">Spegni Carta e lo schermo torna com’era. Il tema chiaro o scuro non viene mai toccato.</span></p></details>
+      </div>
     </section>
 
-    <section>
-      <h2>Privacy</h2>
-      <p>Carta has no internet permission and collects nothing. It does not read screen content.</p>
+    <section class="final">
+      <div class="wrap">
+        <h2><span lang="en">Give your eyes a quieter screen.</span><span lang="it">Regala ai tuoi occhi uno schermo più quieto.</span></h2>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.gregoriogalante.carta"><img lang="en" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="220" height="85"><img lang="it" src="https://play.google.com/intl/en_us/badges/static/images/badges/it_badge_web_generic.png" alt="Disponibile su Google Play" width="220" height="85"></a>
+        <p><a href="https://github.com/gregogalante/carta/releases/latest"><span lang="en">Or download the APK from GitHub</span><span lang="it">Oppure scarica l’APK da GitHub</span></a></p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <a href="https://github.com/gregogalante/carta">Source on GitHub</a> · <a href="https://github.com/gregogalante/carta/blob/main/LICENSE">MIT License</a> · <a href="privacy.html">Privacy</a> · Typeset in Literata
+    <a href="privacy.html">Privacy</a> · <a href="https://github.com/gregogalante/carta"><span lang="en">Source code</span><span lang="it">Codice sorgente</span></a> · <a href="https://github.com/gregogalante/carta/blob/main/LICENSE">MIT</a> · Literata<br>
+    Google Play and the Google Play logo are trademarks of Google LLC.
   </footer>
 
   <script>
-    // Point the button straight at the latest APK; the releases page stays as fallback.
-    fetch('https://api.github.com/repos/gregogalante/carta/releases/latest')
-      .then(res => res.ok ? res.json() : Promise.reject(res.status))
-      .then(release => {
-        const apk = release.assets.find(asset => asset.name.endsWith('.apk'))
-        if (!apk) return
-        document.getElementById('download').href = apk.browser_download_url
-        document.getElementById('download-label').textContent = `Download ${release.tag_name}`
-      })
-      .catch(() => {})
+    const root = document.documentElement
+    document.getElementById('switch').addEventListener('click', () => {
+      root.lang = root.lang === 'it' ? 'en' : 'it'
+      try { localStorage.setItem('lang', root.lang) } catch (e) {}
+    })
+    const phone = document.getElementById('phone')
+    document.getElementById('split').addEventListener('input', e => phone.style.setProperty('--split', e.target.value + '%'))
   </script>
 </body>
 </html>

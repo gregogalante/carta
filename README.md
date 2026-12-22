@@ -2,6 +2,8 @@
 
 Your Android screen, as calm as a printed page.
 
+**[carta.gregoriogalante.com](https://carta.gregoriogalante.com/)**
+
 Carta makes a phone look and feel closer to an e-ink reader. You pick the effects you want once; the big card in the app (or the home screen widget) turns them all on and off together, and puts your phone back exactly as it was.
 
 ## Effects

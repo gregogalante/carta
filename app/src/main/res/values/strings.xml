@@ -2,13 +2,11 @@
 <resources>
     <string name="app_name" translatable="false">Carta</string>
     <string name="version" translatable="false">Carta %1$s</string>
-    <string name="secure_command" translatable="false">adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS\nadb shell appops set %1$s ACCESS_RESTRICTED_SETTINGS allow</string>
     <string name="paper_intensity_value" translatable="false">%1$d%%</string>
     <string name="paper_intensity_auto" translatable="false">Auto</string>
     <string name="summary_separator" translatable="false">" · "</string>
 
     <string name="tagline">Your screen, as calm as a printed page.</string>
-    <string name="a11y_description">Draws a paper texture over the screen to mimic an e-ink display. It does not read screen content.</string>
 
     <string name="hero_title_on">Carta is on</string>
     <string name="hero_title_off">Carta is off</string>
@@ -18,22 +16,16 @@
     <string name="effect_grayscale_title">Grayscale</string>
     <string name="effect_grayscale_description">Removes color from the whole screen, like ink on paper.</string>
     <string name="effect_warm_light_title">Warm light</string>
-    <string name="effect_warm_light_description">Filters out blue light: close to paper by day, warmer like a lamp in the evening. A warmer Night Light of yours is kept.</string>
+    <string name="effect_warm_light_description">Lays a warm tint over the screen: faint by day, deeper like a lamp in the evening.</string>
     <string name="effect_extra_dim_title">Extra dim</string>
-    <string name="effect_extra_dim_description">Dims whites below the usual minimum brightness: paper reflects light, it does not shine. Strength is set in Android’s settings.</string>
-    <string name="effect_bold_text_title">Bold text</string>
-    <string name="effect_bold_text_description">Thicker letters everywhere, full and sharp like print.</string>
-    <string name="effect_no_animations_title">Still motion</string>
-    <string name="effect_no_animations_description">Turns off system animations: screens change instantly.</string>
+    <string name="effect_extra_dim_description">Lays a soft shade over the screen: paper reflects light, it does not shine.</string>
     <string name="effect_paper_title">Paper texture</string>
     <string name="effect_paper_description">Adds a paper grain and softens pure black, like ink on a page.</string>
-    <string name="effect_wallpaper_title">Neutral wallpaper</string>
-    <string name="effect_wallpaper_description">Paper with the light theme, ink with the dark one. Your wallpaper comes back when you turn it off.</string>
+    <string name="effect_wallpaper_title">Dimmed wallpaper</string>
+    <string name="effect_wallpaper_description">Fades your wallpaper into the background. It is not replaced or changed.</string>
     <string name="short_grayscale">Grayscale</string>
     <string name="short_warm_light">Warm</string>
     <string name="short_extra_dim">Dim</string>
-    <string name="short_bold_text">Bold</string>
-    <string name="short_no_animations">Still</string>
     <string name="short_paper">Texture</string>
     <string name="short_wallpaper">Wallpaper</string>
 
@@ -42,32 +34,23 @@
     <string name="warm_mode_gradual">Gradual</string>
     <string name="warm_mode_always">Always warm</string>
 
-    <string name="theme_system">System</string>
-    <string name="theme_light">Light</string>
-    <string name="theme_dark">Dark</string>
 
     <string name="section_setup">Setup</string>
-    <string name="setup_secure_title">System permission</string>
-    <string name="setup_secure_pending">Needed for grayscale, warm light, extra dim, bold text and still motion. Run this once from a computer with the phone connected:</string>
-    <string name="setup_secure_done">Granted. Grayscale and still motion are available.</string>
-    <string name="setup_service_title">Texture service</string>
-    <string name="setup_service_pending">Needed to draw the paper texture. Enable Carta among the accessibility services.</string>
-    <string name="setup_service_done">Active. The paper texture can be drawn over every app.</string>
-    <string name="setup_service_action">Open accessibility settings</string>
-    <string name="setup_service_restricted">Is Carta greyed out there? Android restricts apps installed from a file: open App info, tap ⋮ and choose Allow restricted settings.</string>
-    <string name="setup_service_info_action">Open app info</string>
-    <string name="setup_files_title">File access</string>
-    <string name="setup_files_pending">Needed to save your wallpaper and put it back later. Android only allows it through All files access.</string>
-    <string name="setup_files_done">Granted. Your wallpaper is saved before it changes.</string>
-    <string name="setup_files_action">Grant access</string>
 
-    <string name="missing_permission">Grant the system permission first, see Setup.</string>
-    <string name="missing_files_access">Grant file access first, see Setup.</string>
 
     <string name="widget_label">Carta switch</string>
     <string name="widget_description">Turn Carta on and off from the home screen.</string>
     <string name="widget_state_on">On</string>
     <string name="widget_state_off">Off</string>
-    <string name="widget_theme_label">Carta light and dark</string>
-    <string name="widget_theme_description">Turn Carta on in the light or dark theme from the home screen.</string>
+    <string name="setup_modes_title">Screen modes</string>
+    <string name="setup_modes_pending">For grayscale and dimmed wallpaper. Android calls it “Do Not Disturb access”; your notifications are not affected.</string>
+    <string name="setup_modes_done">Allowed.</string>
+    <string name="setup_overlay_title">Display over apps</string>
+    <string name="setup_overlay_pending">For paper texture, warm light and extra dim.</string>
+    <string name="setup_overlay_done">Allowed.</string>
+    <string name="setup_action">Allow</string>
+    <string name="setup_hint">Turn on Carta in the list, then come back.</string>
+    <string name="missing_setup">Open Carta and allow it first.</string>
+    <string name="notification_channel">Screen layer</string>
+    <string name="notification_text">Carta is drawing on your screen</string>
 </resources>

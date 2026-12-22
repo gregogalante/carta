@@ -6,11 +6,10 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Point
-import android.os.Build
 import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
+import android.widget.Toast
 
 /** Home screen switch: the same ink/paper look as the app, toggling every effect at once. */
 class EinkWidget : AppWidgetProvider() {
@@ -21,10 +20,8 @@ class EinkWidget : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == ACTION_TOGGLE) {
-            // No activity to start from here: a live wallpaper cannot be brought back, the rest is restored.
-            val mode = EinkMode(context)
-            val origin = intent.sourceBounds?.let { Point(it.centerX(), it.centerY()) } // The tapped widget.
-            EinkOverlayService.cover(mode.toggleCurtainDark(), origin) { mode.toggle() }
+            // Nothing allowed yet: open the app, where the setup is.
+            if (!EinkMode(context).toggle()) Toast.makeText(context, R.string.missing_setup, Toast.LENGTH_SHORT).show()
         } else {
             super.onReceive(context, intent)
         }
@@ -41,14 +38,12 @@ class EinkWidget : AppWidgetProvider() {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, EinkWidget::class.java))
             if (ids.isNotEmpty()) manager.updateAppWidget(ids, views(context))
-            ThemeWidget.refreshAll(context)
         }
 
-        /** Android 12+ picks the layout per size on its own; Android 11 always gets the wide one. */
+        /** The launcher picks the layout per size on its own. */
         private fun views(context: Context): RemoteViews {
             val active = EinkMode(context).isActive()
             val wide = layout(context, R.layout.widget_wide, active)
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return wide
             return RemoteViews(
                 mapOf(
                     SizeF(MIN_SIZE_DP, MIN_SIZE_DP) to layout(context, R.layout.widget_square, active),

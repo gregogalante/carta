@@ -16,10 +16,10 @@ android {
 
     defaultConfig {
         applicationId = "com.gregoriogalante.carta"
-        minSdk = 30
+        minSdk = 35 // Screen modes with device effects.
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.3.0"
+        versionCode = 8
+        versionName = "2.0.0"
     }
 
     signingConfigs {

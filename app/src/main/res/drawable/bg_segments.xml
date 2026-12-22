@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Track of the hero's theme segments: a faint sheet that works on both hero colors. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="22dp" />
-    <solid android:color="#26F3EFE6" />
-</shape>

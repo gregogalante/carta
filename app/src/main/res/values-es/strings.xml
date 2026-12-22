@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tagline">Tu pantalla, tranquila como una página impresa.</string>
-    <string name="a11y_description">Dibuja una textura de papel sobre la pantalla para imitar una pantalla de tinta electrónica. No lee el contenido de la pantalla.</string>
 
     <string name="hero_title_on">Carta está activada</string>
     <string name="hero_title_off">Carta está desactivada</string>
@@ -11,22 +10,16 @@
     <string name="effect_grayscale_title">Escala de grises</string>
     <string name="effect_grayscale_description">Quita el color de toda la pantalla, como tinta sobre papel.</string>
     <string name="effect_warm_light_title">Luz cálida</string>
-    <string name="effect_warm_light_description">Filtra la luz azul: casi neutra como el papel de día, más cálida como una lámpara por la noche. Si tu Luz nocturna es más cálida, se mantiene.</string>
+    <string name="effect_warm_light_description">Pone un tinte cálido sobre la pantalla: suave de día, más intenso como una lámpara por la noche.</string>
     <string name="effect_extra_dim_title">Atenuación extra</string>
-    <string name="effect_extra_dim_description">Baja los blancos por debajo del brillo mínimo: el papel refleja la luz, no la emite. La intensidad se ajusta en los ajustes de Android.</string>
-    <string name="effect_bold_text_title">Texto en negrita</string>
-    <string name="effect_bold_text_description">Letras más gruesas en todas partes, llenas y nítidas como en papel impreso.</string>
-    <string name="effect_no_animations_title">Movimiento quieto</string>
-    <string name="effect_no_animations_description">Desactiva las animaciones del sistema: las pantallas cambian al instante.</string>
+    <string name="effect_extra_dim_description">Pone una sombra suave sobre la pantalla: el papel refleja la luz, no brilla.</string>
     <string name="effect_paper_title">Textura de papel</string>
     <string name="effect_paper_description">Añade la textura del papel y suaviza el negro puro, como tinta en una página.</string>
-    <string name="effect_wallpaper_title">Fondo neutro</string>
-    <string name="effect_wallpaper_description">Papel con el tema claro, tinta con el oscuro. Tu fondo vuelve cuando lo desactivas.</string>
+    <string name="effect_wallpaper_title">Fondo atenuado</string>
+    <string name="effect_wallpaper_description">El fondo pasa a segundo plano. No se sustituye ni se modifica.</string>
     <string name="short_grayscale">Grises</string>
     <string name="short_warm_light">Cálida</string>
     <string name="short_extra_dim">Atenuado</string>
-    <string name="short_bold_text">Negrita</string>
-    <string name="short_no_animations">Quieto</string>
     <string name="short_paper">Textura</string>
     <string name="short_wallpaper">Fondo</string>
 
@@ -35,32 +28,23 @@
     <string name="warm_mode_gradual">Gradual</string>
     <string name="warm_mode_always">Siempre cálida</string>
 
-    <string name="theme_system">Sistema</string>
-    <string name="theme_light">Claro</string>
-    <string name="theme_dark">Oscuro</string>
 
     <string name="section_setup">Configuración</string>
-    <string name="setup_secure_title">Permiso del sistema</string>
-    <string name="setup_secure_pending">Necesario para la escala de grises, la luz cálida, la atenuación extra, la negrita y el movimiento quieto. Ejecútalo una vez desde un ordenador con el teléfono conectado:</string>
-    <string name="setup_secure_done">Concedido. La escala de grises y el movimiento quieto están disponibles.</string>
-    <string name="setup_service_title">Servicio de textura</string>
-    <string name="setup_service_pending">Necesario para dibujar la textura de papel. Activa Carta entre los servicios de accesibilidad.</string>
-    <string name="setup_service_done">Activo. La textura de papel puede dibujarse sobre cualquier app.</string>
-    <string name="setup_service_action">Abrir ajustes de accesibilidad</string>
-    <string name="setup_service_restricted">¿Carta aparece desactivada? Android restringe las apps instaladas desde un archivo: abre Información de la app, toca ⋮ y elige Permitir ajustes restringidos.</string>
-    <string name="setup_service_info_action">Abrir información de la app</string>
-    <string name="setup_files_title">Acceso a archivos</string>
-    <string name="setup_files_pending">Necesario para guardar tu fondo y restaurarlo después. Android solo lo permite con el acceso a todos los archivos.</string>
-    <string name="setup_files_done">Concedido. Tu fondo se guarda antes de cambiarlo.</string>
-    <string name="setup_files_action">Conceder acceso</string>
 
-    <string name="missing_permission">Primero concede el permiso del sistema, ver Configuración.</string>
-    <string name="missing_files_access">Primero concede el acceso a archivos, ver Configuración.</string>
 
     <string name="widget_label">Interruptor de Carta</string>
     <string name="widget_description">Activa y desactiva Carta desde la pantalla de inicio.</string>
     <string name="widget_state_on">Activada</string>
     <string name="widget_state_off">Desactivada</string>
-    <string name="widget_theme_label">Carta claro y oscuro</string>
-    <string name="widget_theme_description">Activa Carta con tema claro u oscuro desde la pantalla de inicio.</string>
+    <string name="setup_modes_title">Modos de pantalla</string>
+    <string name="setup_modes_pending">Para escala de grises y fondo atenuado. Android lo llama “Acceso a No molestar”; las notificaciones no cambian.</string>
+    <string name="setup_modes_done">Permitido.</string>
+    <string name="setup_overlay_title">Mostrar sobre apps</string>
+    <string name="setup_overlay_pending">Para textura de papel, luz cálida y atenuación extra.</string>
+    <string name="setup_overlay_done">Permitido.</string>
+    <string name="setup_action">Permitir</string>
+    <string name="setup_hint">Activa Carta en la lista y vuelve.</string>
+    <string name="missing_setup">Abre Carta y concede el acceso primero.</string>
+    <string name="notification_channel">Capa de pantalla</string>
+    <string name="notification_text">Carta está dibujando en la pantalla</string>
 </resources>

@@ -1,14 +1,9 @@
 package com.gregoriogalante.carta
 
 import android.app.Activity
-import android.content.ComponentName
 import android.content.Intent
-import android.database.ContentObserver
-import android.graphics.Point
 import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
@@ -17,7 +12,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.CompoundButton
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import android.widget.RadioButton
 import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
@@ -27,14 +21,8 @@ class MainActivity : Activity() {
 
     private val prefs by lazy { einkPrefs() }
     private val mode by lazy { EinkMode(this) }
-    private val wallpaper by lazy { NeutralWallpaper(this) }
     private val switches = mutableMapOf<Toggle, Switch>()
     private lateinit var hero: View
-
-    // Keeps the setup section current while the user toggles the service in system settings.
-    private val accessibilityObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
-        override fun onChange(selfChange: Boolean) = refreshSetup()
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,57 +30,33 @@ class MainActivity : Activity() {
 
         hero = findViewById<View>(R.id.hero).apply {
             setOnClickListener { toggleCarta() }
-            accessibilityDelegate = CheckableAccessibility(Switch::class.java) { mode.isActive() }
+            accessibilityDelegate = SwitchAccessibility { mode.isActive() }
         }
         val effects = findViewById<LinearLayout>(R.id.effects)
         val intensityRow = findViewById<View>(R.id.intensity_row)
         (intensityRow.parent as ViewGroup).removeView(intensityRow)
         val warmModeRow = findViewById<View>(R.id.warm_mode_row)
         (warmModeRow.parent as ViewGroup).removeView(warmModeRow)
-        Toggle.supported.forEach {
+        Toggle.entries.forEach {
             effects.addView(effectRow(effects, it))
             // The slider belongs right under the effect it tunes.
             if (it == Toggle.PAPER) effects.addView(intensityRow)
             if (it == Toggle.WARM_LIGHT) effects.addView(warmModeRow)
         }
         bindIntensity()
-        bindTheme()
         bindWarmMode()
 
-        findViewById<TextView>(R.id.secure_command).text = getString(R.string.secure_command, packageName)
-        findViewById<View>(R.id.service_button).setOnClickListener {
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
-        findViewById<View>(R.id.service_info_button).setOnClickListener {
-            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
-        }
-        findViewById<View>(R.id.files_button).setOnClickListener {
-            startActivity(
-                Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.fromParts("package", packageName, null)),
-            )
-        }
+        findViewById<View>(R.id.modes_button).setOnClickListener { openSettingsFor(Requirement.MODES) }
+        findViewById<View>(R.id.overlay_button).setOnClickListener { openSettingsFor(Requirement.OVERLAY) }
         findViewById<TextView>(R.id.version).text =
             getString(R.string.version, packageManager.getPackageInfo(packageName, 0).versionName)
     }
 
-    override fun onStart() {
-        super.onStart()
-        contentResolver.registerContentObserver(
-            Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES), false, accessibilityObserver,
-        )
-    }
-
     override fun onResume() {
         super.onResume()
-        // Covers theme switches while the overlay service (which also follows them) is off.
-        wallpaper.followTheme(isDarkTheme())
-        refreshEffects() // The widget may have changed things while the app was in the background.
+        mode.refresh() // Back from settings with a new permission, or the service was stopped.
+        refreshEffects()
         refreshSetup()
-    }
-
-    override fun onStop() {
-        contentResolver.unregisterContentObserver(accessibilityObserver)
-        super.onStop()
     }
 
     private fun effectRow(parent: LinearLayout, toggle: Toggle): View {
@@ -141,41 +105,6 @@ class MainActivity : Activity() {
         show()
     }
 
-    private val themeSegments by lazy {
-        mapOf(
-            CartaTheme.SYSTEM to findViewById<View>(R.id.theme_system),
-            CartaTheme.LIGHT to findViewById<View>(R.id.theme_light),
-            CartaTheme.DARK to findViewById<View>(R.id.theme_dark),
-        )
-    }
-
-    private fun bindTheme() = themeSegments.forEach { (theme, segment) ->
-        segment.accessibilityDelegate = CheckableAccessibility(RadioButton::class.java) { theme == shownTheme() }
-        segment.setOnClickListener { pickTheme(theme, segment) }
-    }
-
-    /** The theme in force while on (the theme widget may have picked it), else the one to switch on in. */
-    private fun shownTheme() = if (mode.isActive()) mode.activeTheme() else mode.preferredTheme()
-
-    /**
-     * Like the light/dark widget: a theme turns Carta on in it, another one switches, the current one
-     * turns Carta off. The pick is remembered for the card and the on/off widget.
-     */
-    private fun pickTheme(theme: CartaTheme, segment: View) {
-        val active = mode.isActive()
-        if (active && theme == shownTheme()) return toggleCarta()
-        val save = {
-            if (!mode.setPreferredTheme(theme)) showMissing(Requirement.SECURE_SETTINGS)
-            refreshEffects()
-        }
-        when {
-            // Already on: same curtain as switching.
-            active -> EinkOverlayService.cover(theme.dark ?: mode.isDark(), segment.screenCenter(), save)
-            mode.setPreferredTheme(theme) -> toggleCarta()
-            else -> showMissing(Requirement.SECURE_SETTINGS)
-        }
-    }
-
     private val warmModeChips by lazy {
         mapOf(
             WarmLightMode.GRADUAL to findViewById<View>(R.id.chip_warm_gradual),
@@ -193,29 +122,29 @@ class MainActivity : Activity() {
     /** The switches edit the configuration; it is applied right away only while Carta is on. */
     private fun onSwitchChanged(button: CompoundButton, selected: Boolean) {
         val toggle = button.tag as Toggle
-        if (!mode.select(toggle, selected, ::startActivity)) showMissing(toggle.requirement)
+        mode.select(toggle, selected)
+        // Choosing an effect that still needs a permission leads straight to it.
+        if (selected && !mode.isGranted(toggle.requirement)) openSettingsFor(toggle.requirement)
         refreshEffects()
     }
 
     private fun toggleCarta() {
-        val turningOn = !mode.isActive()
-        EinkOverlayService.cover(mode.toggleCurtainDark(), hero.screenCenter()) {
-            val skipped = mode.toggle(::startActivity)
-            if (turningOn) skipped.firstOrNull()?.let { showMissing(it.requirement) }
-            refreshEffects()
-        }
+        if (!mode.toggle()) openSettingsFor(Requirement.entries.first { !mode.isGranted(it) })
+        refreshEffects()
     }
 
-    private fun showMissing(requirement: Requirement) {
-        val message = when (requirement) {
-            Requirement.ALL_FILES -> R.string.missing_files_access
-            else -> R.string.missing_permission
+    private fun openSettingsFor(requirement: Requirement) {
+        val intent = when (requirement) {
+            Requirement.MODES -> Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+            Requirement.OVERLAY ->
+                Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null))
         }
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, R.string.setup_hint, Toast.LENGTH_LONG).show()
+        startActivity(intent)
     }
 
     private fun refreshEffects() {
-        Toggle.supported.forEach { showSwitch(it, mode.isSelected(it)) }
+        Toggle.entries.forEach { showSwitch(it, mode.isSelected(it)) }
         refreshHero()
         // Tunable while Carta is off too, as long as the texture is part of the configuration.
         val paperSelected = mode.isSelected(Toggle.PAPER)
@@ -234,7 +163,6 @@ class MainActivity : Activity() {
         val active = mode.isActive()
         // Activation propagates to the children: colors, icon tint and pill all follow it.
         hero.isActivated = active
-        themeSegments.forEach { (theme, segment) -> segment.isSelected = theme == shownTheme() }
         val knob = findViewById<View>(R.id.hero_knob)
         knob.layoutParams = (knob.layoutParams as FrameLayout.LayoutParams).apply {
             gravity = Gravity.CENTER_VERTICAL or if (active) Gravity.END else Gravity.START
@@ -242,7 +170,7 @@ class MainActivity : Activity() {
         findViewById<TextView>(R.id.hero_title).setText(if (active) R.string.hero_title_on else R.string.hero_title_off)
         findViewById<TextView>(R.id.hero_summary).text =
             if (active) {
-                mode.selectedToggles().joinToString(getString(R.string.summary_separator)) { getString(it.shortLabel) }
+                mode.availableToggles().joinToString(getString(R.string.summary_separator)) { getString(it.shortLabel) }
             } else {
                 getString(R.string.hero_summary_off)
             }
@@ -257,25 +185,21 @@ class MainActivity : Activity() {
     }
 
     private fun refreshSetup() {
-        val secureGranted = mode.isGranted(Requirement.SECURE_SETTINGS)
-        showMarker(R.id.secure_marker, secureGranted, 1)
-        findViewById<TextView>(R.id.secure_body)
-            .setText(if (secureGranted) R.string.setup_secure_done else R.string.setup_secure_pending)
-        findViewById<View>(R.id.secure_command).visibility = if (secureGranted) View.GONE else View.VISIBLE
+        val complete = Requirement.entries.all(mode::isGranted)
+        findViewById<View>(R.id.setup).visibility = if (complete) View.GONE else View.VISIBLE
+        showSetup(Requirement.MODES, 1, R.id.modes_marker, R.id.modes_body, R.id.modes_button,
+            R.string.setup_modes_pending, R.string.setup_modes_done)
+        showSetup(Requirement.OVERLAY, 2, R.id.overlay_marker, R.id.overlay_body, R.id.overlay_button,
+            R.string.setup_overlay_pending, R.string.setup_overlay_done)
+    }
 
-        val serviceOn = isOverlayServiceEnabled()
-        showMarker(R.id.service_marker, serviceOn, 2)
-        findViewById<TextView>(R.id.service_body)
-            .setText(if (serviceOn) R.string.setup_service_done else R.string.setup_service_pending)
-        findViewById<View>(R.id.service_button).visibility = if (serviceOn) View.GONE else View.VISIBLE
-        findViewById<View>(R.id.service_restricted).visibility = if (serviceOn) View.GONE else View.VISIBLE
-        findViewById<View>(R.id.service_info_button).visibility = if (serviceOn) View.GONE else View.VISIBLE
-
-        val filesGranted = mode.isGranted(Requirement.ALL_FILES)
-        showMarker(R.id.files_marker, filesGranted, 3)
-        findViewById<TextView>(R.id.files_body)
-            .setText(if (filesGranted) R.string.setup_files_done else R.string.setup_files_pending)
-        findViewById<View>(R.id.files_button).visibility = if (filesGranted) View.GONE else View.VISIBLE
+    private fun showSetup(
+        requirement: Requirement, step: Int, markerId: Int, bodyId: Int, buttonId: Int, pending: Int, done: Int,
+    ) {
+        val granted = mode.isGranted(requirement)
+        showMarker(markerId, granted, step)
+        findViewById<TextView>(bodyId).setText(if (granted) done else pending)
+        findViewById<View>(buttonId).visibility = if (granted) View.GONE else View.VISIBLE
     }
 
     /** Step number while pending, an accent check once done. */
@@ -286,29 +210,11 @@ class MainActivity : Activity() {
         }
     }
 
-    // Reads the same setting the observer watches; AccessibilityManager's list proved unreliable
-    // right after (re)installs on Motorola.
-    private fun isOverlayServiceEnabled(): Boolean {
-        val self = ComponentName(this, EinkOverlayService::class.java)
-        return Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-            .orEmpty()
-            .split(':')
-            .any { ComponentName.unflattenFromString(it) == self }
-    }
-
-    private fun View.screenCenter(): Point {
-        val location = IntArray(2).also(::getLocationOnScreen)
-        return Point(location[0] + width / 2, location[1] + height / 2)
-    }
-
-    /** Announces a plain view to TalkBack as a switch or radio button. */
-    private class CheckableAccessibility(
-        private val role: Class<out View>,
-        private val isOn: () -> Boolean,
-    ) : View.AccessibilityDelegate() {
+    /** Announces the hero card as a switch to TalkBack. */
+    private class SwitchAccessibility(private val isOn: () -> Boolean) : View.AccessibilityDelegate() {
         override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
             super.onInitializeAccessibilityNodeInfo(host, info)
-            info.className = role.name
+            info.className = Switch::class.java.name
             info.isCheckable = true
             info.isChecked = isOn()
         }

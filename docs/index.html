@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carta — your Android screen, as calm as a printed page</title>
-  <meta name="description" content="Carta makes an Android phone look and feel closer to an e-ink reader: grayscale, warm light, paper texture and more, toggled together with one tap.">
+  <meta name="description" content="Carta makes an Android phone look and feel closer to an e-ink reader: grayscale, warm light, paper texture and more, toggled together with one tap. No computer needed.">
   <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -113,24 +113,21 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
         <span id="download-label">Download APK</span>
       </a>
-      <p class="meta">Free and open source · Android 11 or newer · <a href="https://github.com/gregogalante/carta/releases">All releases</a></p>
+      <p class="meta">Free and open source · Android 15 or newer · <a href="https://github.com/gregogalante/carta/releases">All releases</a></p>
     </header>
 
     <section class="intro">
-      <p>Carta makes a phone look and feel closer to an e-ink reader. You pick the effects you want once; one tap in the app, or on a home screen widget, turns them all on and off together and puts your phone back exactly as it was. Carta can also switch the phone to a light or dark theme while it is on.</p>
+      <p>Carta makes a phone look and feel closer to an e-ink reader. You pick the effects you want once; one tap in the app, or on a home screen widget, turns them all on and off together and puts your phone back exactly as it was. It follows your light or dark theme.</p>
     </section>
 
     <section>
       <h2>Effects</h2>
       <ul class="effects">
-        <li><strong>Grayscale</strong><span>Removes color from the whole screen, using Android's own color correction.</span></li>
-        <li><strong>Warm light</strong><span>Filters out blue light, gradually through the day (close to paper by day, warmer in the evening) or always warm.</span></li>
-        <li><strong>Extra dim</strong><span>Dims whites below the usual minimum brightness. Android 12+.</span></li>
-        <li><strong>Bold text</strong><span>Full, print-like letters everywhere. Android 12+.</span></li>
-        <li><strong>Still motion</strong><span>Turns off system animations, so screens change instantly.</span></li>
-        <li><strong>Paper texture</strong><span>A paper grain over every app and softened blacks, following the light/dark theme.</span></li>
-        <li><strong>Neutral wallpaper</strong><span>Near-white with the light theme, ink with the dark one. Your wallpaper is saved and restored.</span></li>
-        <li><strong>Theme</strong><span>Light or dark while Carta is on, whatever the phone uses; your own theme comes back after.</span></li>
+        <li><strong>Grayscale</strong><span>Removes color from the whole screen.</span></li>
+        <li><strong>Dimmed wallpaper</strong><span>Fades your wallpaper into the background, without replacing it.</span></li>
+        <li><strong>Extra dim</strong><span>A soft shade that lowers the whites.</span></li>
+        <li><strong>Paper texture</strong><span>A paper grain over apps and softened blacks, following the light/dark theme.</span></li>
+        <li><strong>Warm light</strong><span>A warm tint, gradually through the day or always on.</span></li>
       </ul>
     </section>
 
@@ -138,18 +135,14 @@
       <h2>Install</h2>
       <ol class="steps">
         <li>Download the APK above and install it.</li>
-        <li>Grant the system permission once, from a computer with <a href="https://developer.android.com/tools/adb">adb</a> and USB debugging enabled. The second command lifts the restriction Android 13+ puts on accessibility services of apps installed from a file:
-          <pre><code>adb shell pm grant com.gregoriogalante.carta android.permission.WRITE_SECURE_SETTINGS
-adb shell appops set com.gregoriogalante.carta ACCESS_RESTRICTED_SETTINGS allow</code></pre>
-        </li>
-        <li>Open Carta and follow the <em>Setup</em> section for the texture service and file access. If Carta is greyed out among the accessibility services, open its App info, tap ⋮ and choose <em>Allow restricted settings</em>.</li>
+        <li>Open Carta and allow the two accesses it asks for: <em>Do Not Disturb</em> (grayscale and wallpaper; your notifications are not affected) and <em>Display over other apps</em> (texture, warm light and extra dim).</li>
       </ol>
-      <p class="note">Each permission only unlocks its own effects; skip any you do not need.</p>
+      <p class="note">Coming from version 1.x? Turn Carta off before updating, so your phone gets its own settings back.</p>
     </section>
 
     <section>
       <h2>Privacy</h2>
-      <p>Carta has no internet permission and collects nothing. The accessibility service only draws the texture above other apps: it does not read screen content and listens to no events.</p>
+      <p>Carta has no internet permission and collects nothing. It does not read screen content.</p>
     </section>
   </main>
 

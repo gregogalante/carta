@@ -36,6 +36,14 @@
     .brand { display:flex; align-items:center; gap:.6rem; font-weight:700; font-size:1.3rem; text-decoration:none; }
     .brand img { border:1px solid var(--line); border-radius:8px; }
     button { font:inherit; font-size:.9rem; color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:.3rem .9rem; cursor:pointer; }
+    .links { display:flex; align-items:center; gap:1.3rem; font-size:.95rem; }
+    .links a { text-decoration:none; }
+    .quiet { color:var(--muted); }
+    .quiet:hover { color:var(--ink); }
+    .get { white-space:nowrap; background:var(--ink); color:var(--paper); border-radius:999px; padding:.35rem 1rem; }
+    .eyebrow { margin:0 0 1rem; font-style:italic; color:var(--muted); }
+    .proof { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:0; padding:1.5rem; border-radius:20px; background:var(--paper-dim); text-align:center; font-size:.9rem; color:var(--muted); }
+    .proof strong { display:block; font-size:1.5rem; line-height:1.3; color:var(--ink); }
     h1,h2,h3 { line-height:1.1; letter-spacing:-.02em; margin:0 0 1rem; text-wrap:balance; }
     h1 { font-size:clamp(2.6rem,6.5vw,4.6rem); }
     h2 { font-size:clamp(1.9rem,4vw,2.8rem); text-align:center; }
@@ -74,22 +82,31 @@
     .final { background:var(--ink); color:var(--paper); text-align:center; }
     footer { padding:2rem 1.25rem 3rem; text-align:center; font-size:.9rem; color:var(--muted); }
 
-    @media (max-width:48rem) { .hero { grid-template-columns:1fr; text-align:center; padding-top:1.5rem; } .play { margin-left:0; } }
+    @media (max-width:48rem) { .hero { grid-template-columns:1fr; text-align:center; padding-top:1.5rem; } .play { margin-left:0; } .proof { grid-template-columns:1fr 1fr; } .quiet { display:none; } .links { gap:.6rem; } }
+    @media (max-width:26rem) { .get { display:none; } }
   </style>
 </head>
 <body>
   <nav class="wrap">
     <a class="brand" href="./"><img src="favicon.svg" alt="" width="36" height="36">Carta</a>
-    <button type="button" id="switch"><span lang="en">Italiano</span><span lang="it">English</span></button>
+    <div class="links">
+      <a class="quiet" href="#features"><span lang="en">Features</span><span lang="it">Funzioni</span></a>
+      <a class="quiet" href="#how"><span lang="en">How it works</span><span lang="it">Come funziona</span></a>
+      <a class="quiet" href="#faq">FAQ</a>
+      <a class="quiet" href="https://github.com/gregogalante/carta">GitHub</a>
+      <button type="button" id="switch"><span lang="en">Italiano</span><span lang="it">English</span></button>
+      <a class="get" href="#downloads"><span lang="en">Download free</span><span lang="it">Scarica gratis</span></a>
+    </div>
   </nav>
 
   <main>
     <header class="wrap hero">
       <div>
+        <p class="eyebrow"><span lang="en">Free and open source</span><span lang="it">Gratuita e open source</span></p>
         <h1><span lang="en">Your phone, as calm as a printed page.</span><span lang="it">Il tuo telefono, quieto come una pagina stampata.</span></h1>
         <p class="lead"><span lang="en">One tap turns your Android screen into an e-ink style reader: less color, less glare, fewer reasons to keep scrolling.</span><span lang="it">Un tocco trasforma lo schermo Android in un lettore in stile e-ink: meno colori, meno abbaglio, meno motivi per continuare a scorrere.</span></p>
         <a class="play" href="https://play.google.com/store/apps/details?id=com.gregoriogalante.carta"><img lang="en" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="220" height="85"><img lang="it" src="https://play.google.com/intl/en_us/badges/static/images/badges/it_badge_web_generic.png" alt="Disponibile su Google Play" width="220" height="85"></a>
-        <p class="fine"><span lang="en">Free · No ads · No tracking · Android 15+</span><span lang="it">Gratis · Senza pubblicità · Senza tracciamento · Android 15+</span></p>
+        <p class="fine">Android 15+ · <a href="#how"><span lang="en">See how it works</span><span lang="it">Come funziona</span></a></p>
       </div>
       <div class="demo">
         <div class="phone" id="phone"><div class="screen before" aria-hidden="true"><div class="bar"></div><div class="apps"><i style="--c:#ff3b6b"></i><i style="--c:#ffb020"></i><i style="--c:#22c58b"></i><i style="--c:#3b82ff"></i><i style="--c:#a855f7"></i><i style="--c:#ff6b35"></i><i style="--c:#06b6d4"></i><i style="--c:#ef4444"></i></div><div class="card" style="--c:#ff5c8a"><b></b><em></em><em></em></div><div class="card" style="--c:#3b82ff"><b></b><em></em><em></em></div></div><div class="screen after" aria-hidden="true"><div class="bar"></div><div class="apps"><i style="--c:#ff3b6b"></i><i style="--c:#ffb020"></i><i style="--c:#22c58b"></i><i style="--c:#3b82ff"></i><i style="--c:#a855f7"></i><i style="--c:#ff6b35"></i><i style="--c:#06b6d4"></i><i style="--c:#ef4444"></i></div><div class="card" style="--c:#ff5c8a"><b></b><em></em><em></em></div><div class="card" style="--c:#3b82ff"><b></b><em></em><em></em></div></div><div class="handle"></div></div>
@@ -98,7 +115,16 @@
       </div>
     </header>
 
-    <section class="alt">
+    <div class="wrap">
+      <ul class="proof">
+        <li><strong>€0</strong><span lang="en">No ads, no subscriptions</span><span lang="it">Niente pubblicità o abbonamenti</span></li>
+        <li><strong><span lang="en">100% local</span><span lang="it">100% locale</span></strong><span lang="en">No internet permission</span><span lang="it">Nessun accesso a internet</span></li>
+        <li><strong><span lang="en">1 tap</span><span lang="it">1 tocco</span></strong><span lang="en">On, off, back to normal</span><span lang="it">Accendi, spegni, torna come prima</span></li>
+        <li><strong><span lang="en">No root</span><span lang="it">Niente root</span></strong><span lang="en">And no computer needed</span><span lang="it">E non serve un computer</span></li>
+      </ul>
+    </div>
+
+    <section id="features">
       <div class="wrap">
         <h2><span lang="en">Everything that makes paper restful</span><span lang="it">Tutto ciò che rende riposante la carta</span></h2>
         <p class="sub"><span lang="en">Pick the effects you like. Carta applies them all together.</span><span lang="it">Scegli gli effetti che preferisci. Carta li applica tutti insieme.</span></p>
@@ -108,7 +134,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="alt">
       <div class="wrap">
         <h2><span lang="en">One card. One tap.</span><span lang="it">Una card. Un tocco.</span></h2>
         <p class="sub"><span lang="en">No menus to dig through: set it up once, then switch it on whenever you want to slow down.</span><span lang="it">Niente menu in cui perdersi: configuri una volta, poi accendi quando vuoi rallentare.</span></p>
@@ -120,7 +146,7 @@
       </div>
     </section>
 
-    <section class="alt">
+    <section id="how">
       <div class="wrap">
         <h2><span lang="en">Ready in a minute</span><span lang="it">Pronto in un minuto</span></h2>
         <div class="grid">
@@ -129,14 +155,14 @@
       </div>
     </section>
 
-    <section>
+    <section id="faq" class="alt">
       <div class="wrap">
         <h2><span lang="en">Questions</span><span lang="it">Domande</span></h2>
         <details><summary><span lang="en">Is it free?</span><span lang="it">È gratis?</span></summary><p><span lang="en">Yes. No ads, no subscriptions, no in-app purchases.</span><span lang="it">Sì. Niente pubblicità, abbonamenti o acquisti in app.</span></p></details><details><summary><span lang="en">Which phones work?</span><span lang="it">Su quali telefoni funziona?</span></summary><p><span lang="en">Android 15 or newer. Grayscale relies on the phone’s own color correction, so results can vary by maker.</span><span lang="it">Android 15 o successivo. La scala di grigi usa la correzione colore del telefono, quindi il risultato può variare in base al produttore.</span></p></details><details><summary><span lang="en">Why does it ask for Do Not Disturb access?</span><span lang="it">Perché chiede l’accesso Non disturbare?</span></summary><p><span lang="en">Android ties grayscale and wallpaper dimming to its “modes”. Your notifications are never silenced or changed.</span><span lang="it">Android lega scala di grigi e sfondo attenuato alle sue “modalità”. Le notifiche non vengono mai silenziate né modificate.</span></p></details><details><summary><span lang="en">Can it see what I do?</span><span lang="it">Può vedere cosa faccio?</span></summary><p><span lang="en">No. Carta has no internet permission and does not read your screen.</span><span lang="it">No. Carta non ha accesso a internet e non legge lo schermo.</span></p></details><details><summary><span lang="en">Does it change my settings?</span><span lang="it">Cambia le mie impostazioni?</span></summary><p><span lang="en">Turn Carta off and the screen is back to how you left it. Your light or dark theme is never touched.</span><span lang="it">Spegni Carta e lo schermo torna com’era. Il tema chiaro o scuro non viene mai toccato.</span></p></details>
       </div>
     </section>
 
-    <section class="final">
+    <section id="downloads" class="final">
       <div class="wrap">
         <h2><span lang="en">Give your eyes a quieter screen.</span><span lang="it">Regala ai tuoi occhi uno schermo più quieto.</span></h2>
         <a class="play" href="https://play.google.com/store/apps/details?id=com.gregoriogalante.carta"><img lang="en" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="220" height="85"><img lang="it" src="https://play.google.com/intl/en_us/badges/static/images/badges/it_badge_web_generic.png" alt="Disponibile su Google Play" width="220" height="85"></a>

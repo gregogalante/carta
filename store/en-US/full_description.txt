@@ -1,0 +1,30 @@
+Carta makes your Android phone look and feel like an e-ink reader. One tap turns the screen into a calm, printed page. Another tap brings everything back.
+
+Ideal for reading in the evening, for a less distracting phone and for anyone who likes the quiet look of paper.
+
+WHAT CARTA CAN DO
+• Grayscale mode: removes color from the whole screen, so apps pull less at your attention
+• Paper texture: a subtle e-ink grain with softer blacks, automatic or adjustable
+• Warm light: a warm tint that deepens in the evening, or stays on all day
+• Extra dim: a soft shade that takes the glare off white pages
+• Dimmed wallpaper: your wallpaper fades into the background, without being changed
+• Home screen widget: switch Carta on and off without opening the app
+
+YOU CHOOSE THE EFFECTS
+Pick only what you like. Carta remembers your setup and applies it all together.
+
+SIMPLE SETUP
+No computer, no root, no adb. Carta asks for two permissions, each with one switch in Android settings:
+• Do Not Disturb access: used only to create a screen mode for grayscale and wallpaper dimming. Your notifications are not silenced or changed.
+• Display over other apps: used only to draw the texture, warm tint and dimming.
+
+PRIVATE BY DESIGN
+No internet permission, no ads, no accounts, no tracking. Carta does not read what is on your screen.
+
+GOOD TO KNOW
+• Requires Android 15 or newer.
+• Texture, warm light and extra dim do not cover the status and navigation bars.
+• Android may show a notice that Carta is displaying over other apps.
+• Carta follows your light or dark theme and does not change it.
+
+Carta is free and open source.

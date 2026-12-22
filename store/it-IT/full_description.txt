@@ -1,0 +1,30 @@
+Carta fa sembrare il tuo telefono Android un lettore e-ink. Un tocco trasforma lo schermo in una pagina stampata, quieta. Un altro tocco riporta tutto com’era.
+
+Ideale per leggere la sera, per un telefono che distrae meno e per chi ama l’aspetto tranquillo della carta.
+
+COSA PUÒ FARE CARTA
+• Scala di grigi: toglie il colore a tutto lo schermo, così le app richiamano meno l’attenzione
+• Texture carta: una grana e-ink delicata con neri più morbidi, automatica o regolabile
+• Luce calda: una tinta calda che si intensifica la sera, oppure sempre attiva
+• Luminosità extra ridotta: un’ombra leggera che toglie l’abbaglio dalle pagine bianche
+• Sfondo attenuato: lo sfondo si fa discreto, senza essere modificato
+• Widget: accendi e spegni Carta dalla schermata Home
+
+SCEGLI TU GLI EFFETTI
+Attiva solo quelli che preferisci. Carta ricorda la tua configurazione e li applica tutti insieme.
+
+CONFIGURAZIONE SEMPLICE
+Niente computer, niente root, niente adb. Carta chiede due permessi, ognuno con un interruttore nelle impostazioni di Android:
+• Accesso Non disturbare: serve solo a creare una modalità schermo per scala di grigi e sfondo attenuato. Le notifiche non vengono silenziate né modificate.
+• Mostra sopra altre app: serve solo a disegnare texture, tinta calda e attenuazione.
+
+PRIVACY PRIMA DI TUTTO
+Nessun permesso internet, niente pubblicità, account o tracciamento. Carta non legge il contenuto dello schermo.
+
+DA SAPERE
+• Richiede Android 15 o successivo.
+• Texture, luce calda e attenuazione non coprono barra di stato e barra di navigazione.
+• Android può avvisare che Carta si sta sovrapponendo ad altre app.
+• Carta segue il tema chiaro o scuro del telefono e non lo cambia.
+
+Carta è gratuita e open source.

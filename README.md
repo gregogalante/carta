@@ -55,6 +55,10 @@ keyPassword=...
 ./gradlew assembleRelease
 ```
 
+## License
+
+The code is released under the [MIT License](LICENSE).
+
 ## Credits
 
 Typeset in [Literata](https://github.com/googlefonts/literata), licensed under the SIL Open Font License 1.1 (see [`licenses/Literata-OFL.txt`](licenses/Literata-OFL.txt)).

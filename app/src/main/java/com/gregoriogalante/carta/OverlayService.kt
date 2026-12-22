@@ -1,0 +1,131 @@
+package com.gregoriogalante.carta
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.SharedPreferences
+import android.content.pm.ServiceInfo
+import android.content.res.Configuration
+import android.graphics.PixelFormat
+import android.hardware.input.InputManager
+import android.os.IBinder
+import android.provider.Settings
+import android.view.WindowManager
+import android.view.WindowManager.LayoutParams
+import java.time.LocalTime
+
+/**
+ * Keeps the overlay (texture, warm tint, dimming) on screen. A foreground service, or Android would
+ * drop the layer as soon as it reclaimed the app's process.
+ */
+class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeListener {
+
+    private val prefs by lazy { einkPrefs() }
+    private val windowManager by lazy { getSystemService(WindowManager::class.java) }
+    private var overlay: PaperOverlayView? = null
+
+    // Gradual warm light follows the clock.
+    private val clock = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = syncOverlay()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        prefs.registerOnSharedPreferenceChangeListener(this)
+        registerReceiver(clock, IntentFilter(Intent.ACTION_TIME_TICK).apply { addAction(Intent.ACTION_SCREEN_ON) })
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        syncOverlay()
+        return START_STICKY
+    }
+
+    override fun onSharedPreferenceChanged(prefs: SharedPreferences, key: String?) = syncOverlay()
+
+    // The automatic texture intensity depends on the light/dark theme.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        syncOverlay()
+    }
+
+    override fun onDestroy() {
+        prefs.unregisterOnSharedPreferenceChangeListener(this)
+        unregisterReceiver(clock)
+        removeOverlay()
+        super.onDestroy()
+    }
+
+    private fun syncOverlay() {
+        if (!isNeeded(this)) {
+            removeOverlay()
+            return stopSelf()
+        }
+        val view = overlay ?: PaperOverlayView(this).also {
+            windowManager.addView(it, overlayParams())
+            overlay = it
+        }
+        view.intensity = if (prefs.isOn(Toggle.PAPER)) prefs.paperIntensity(isDarkTheme()) / 100f else 0f
+        view.warmth = if (prefs.isOn(Toggle.WARM_LIGHT)) {
+            WarmLightSchedule.warmthAt(LocalTime.now(), prefs.warmLightMode())
+        } else {
+            null
+        }
+        view.dimmed = prefs.isOn(Toggle.EXTRA_DIM)
+    }
+
+    private fun removeOverlay() {
+        overlay?.let(windowManager::removeView)
+        overlay = null
+    }
+
+    private fun overlayParams() = LayoutParams(
+        LayoutParams.MATCH_PARENT,
+        LayoutParams.MATCH_PARENT,
+        LayoutParams.TYPE_APPLICATION_OVERLAY,
+        LayoutParams.FLAG_NOT_TOUCHABLE or
+            LayoutParams.FLAG_NOT_FOCUSABLE or
+            LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+            LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+        PixelFormat.TRANSLUCENT,
+    ).apply {
+        // Android blocks touches passing through a more opaque window.
+        alpha = getSystemService(InputManager::class.java).maximumObscuringOpacityForTouch
+        fitInsetsTypes = 0
+        layoutInDisplayCutoutMode = LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+    }
+
+    private fun notification(): Notification {
+        getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(CHANNEL, getString(R.string.notification_channel), NotificationManager.IMPORTANCE_MIN),
+        )
+        val open = PendingIntent.getActivity(
+            this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
+        )
+        return Notification.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_page)
+            .setContentTitle(getString(R.string.notification_text))
+            .setContentIntent(open)
+            .build()
+    }
+
+    companion object {
+        private const val CHANNEL = "overlay"
+        private const val NOTIFICATION_ID = 1
+
+        private fun isNeeded(context: Context) = Settings.canDrawOverlays(context) &&
+            Toggle.entries.any { it.requirement == Requirement.OVERLAY && context.einkPrefs().isOn(it) }
+
+        fun startIfNeeded(context: Context) {
+            if (isNeeded(context)) context.startForegroundService(Intent(context, OverlayService::class.java))
+        }
+    }
+}

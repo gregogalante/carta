@@ -13,7 +13,8 @@ import kotlin.math.roundToInt
 import kotlin.random.Random
 
 /**
- * Full-screen, non-interactive layer that makes the screen read like paper.
+ * Full-screen, non-interactive layer that makes the screen read like paper, and optionally warmer
+ * and dimmer.
  *
  * Windows are composed with plain alpha blending, so the layer has two tools: a light veil that
  * lifts blacks (e-ink ink is never pure black) and a black grain that only darkens. Darkening is
@@ -31,7 +32,24 @@ class PaperOverlayView(context: Context) : View(context) {
             invalidate()
         }
 
-    private val liftPaint = Paint().apply { color = PAPER_TINT }
+    /** 0..1 from the daytime tint to the evening one; null for no tint. */
+    var warmth: Float? = null
+        set(value) {
+            field = value
+            warmPaint.alpha = value?.let { (DAY_TINT_ALPHA + (NIGHT_TINT_ALPHA - DAY_TINT_ALPHA) * it).roundToInt() } ?: 0
+            invalidate()
+        }
+
+    var dimmed = false
+        set(value) {
+            field = value
+            dimPaint.alpha = if (value) DIM_ALPHA else 0
+            invalidate()
+        }
+
+    private val warmPaint = Paint().apply { color = WARM_TINT; alpha = 0 }
+    private val dimPaint = Paint().apply { color = Color.BLACK; alpha = 0 }
+    private val liftPaint = Paint().apply { color = PAPER_TINT; alpha = 0 }
 
     // One grain cell per dp, so the texture has the same physical size on every screen density.
     private val grainPaint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
@@ -44,12 +62,18 @@ class PaperOverlayView(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         canvas.drawPaint(liftPaint)
         canvas.drawPaint(grainPaint)
+        canvas.drawPaint(warmPaint)
+        canvas.drawPaint(dimPaint)
     }
 
     private companion object {
         const val TILE = 256
         const val MAX_LIFT_ALPHA = 26 // ~10%: blacks become a deep gray, like e-ink.
         const val MAX_GRAIN_ALPHA = 41 // ~16% darkening at the darkest fiber.
+        const val DAY_TINT_ALPHA = 18
+        const val NIGHT_TINT_ALPHA = 56
+        const val DIM_ALPHA = 80
+        val WARM_TINT = Color.rgb(255, 130, 0)
         const val SEED = 7 // Same texture on every start, so it never "jumps".
         val PAPER_TINT = Color.rgb(255, 236, 200)
 

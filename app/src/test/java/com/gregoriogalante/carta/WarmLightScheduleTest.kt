@@ -2,7 +2,6 @@ package com.gregoriogalante.carta
 
 import com.gregoriogalante.carta.WarmLightSchedule.DAY_KELVIN
 import com.gregoriogalante.carta.WarmLightSchedule.NIGHT_KELVIN
-import java.time.LocalDateTime
 import java.time.LocalTime
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -35,18 +34,9 @@ class WarmLightScheduleTest {
     }
 
     @Test
-    fun `next change is the first quarter hour of the evening ramp`() {
-        assertEquals(
-            LocalDateTime.of(2026, 11, 23, 19, 15),
-            WarmLightSchedule.nextChange(LocalDateTime.of(2026, 11, 23, 12, 7, 30)),
-        )
-    }
-
-    @Test
-    fun `next change after the evening is in the morning`() {
-        assertEquals(
-            LocalDateTime.of(2026, 11, 24, 6, 15),
-            WarmLightSchedule.nextChange(LocalDateTime.of(2026, 11, 23, 22, 0)),
-        )
+    fun `warmth goes from day to evening`() {
+        assertEquals(0f, WarmLightSchedule.warmthAt(LocalTime.of(12, 0), WarmLightMode.GRADUAL), 0f)
+        assertEquals(0.5f, WarmLightSchedule.warmthAt(LocalTime.of(20, 0), WarmLightMode.GRADUAL), 0f)
+        assertEquals(1f, WarmLightSchedule.warmthAt(LocalTime.of(12, 0), WarmLightMode.ALWAYS), 0f)
     }
 }

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tagline">Dein Bildschirm, ruhig wie eine gedruckte Seite.</string>
-    <string name="a11y_description">Legt eine Papiertextur über den Bildschirm, um ein E-Ink-Display nachzuahmen. Liest keine Bildschirminhalte.</string>
 
     <string name="hero_title_on">Carta ist an</string>
     <string name="hero_title_off">Carta ist aus</string>
@@ -11,22 +10,16 @@
     <string name="effect_grayscale_title">Graustufen</string>
     <string name="effect_grayscale_description">Entfernt die Farbe vom ganzen Bildschirm, wie Tinte auf Papier.</string>
     <string name="effect_warm_light_title">Warmes Licht</string>
-    <string name="effect_warm_light_description">Filtert blaues Licht: tagsüber fast neutral wie Papier, abends wärmer wie eine Lampe. Ein wärmeres Nachtlicht von dir bleibt erhalten.</string>
+    <string name="effect_warm_light_description">Legt einen warmen Ton über den Bildschirm: tagsüber zart, abends kräftiger wie eine Lampe.</string>
     <string name="effect_extra_dim_title">Extradunkel</string>
-    <string name="effect_extra_dim_description">Dimmt Weiß unter die minimale Helligkeit: Papier reflektiert Licht, es leuchtet nicht. Die Stärke stellst du in den Android-Einstellungen ein.</string>
-    <string name="effect_bold_text_title">Fettschrift</string>
-    <string name="effect_bold_text_description">Dickere Buchstaben überall, voll und scharf wie gedruckt.</string>
-    <string name="effect_no_animations_title">Animationen aus</string>
-    <string name="effect_no_animations_description">Schaltet Systemanimationen aus: Bildschirme wechseln sofort.</string>
+    <string name="effect_extra_dim_description">Legt einen sanften Schatten über den Bildschirm: Papier reflektiert Licht, es leuchtet nicht.</string>
     <string name="effect_paper_title">Papiertextur</string>
     <string name="effect_paper_description">Fügt Papierstruktur hinzu und mildert reines Schwarz, wie Tinte auf einer Seite.</string>
-    <string name="effect_wallpaper_title">Neutraler Hintergrund</string>
-    <string name="effect_wallpaper_description">Papier beim hellen Design, Tinte beim dunklen. Dein Hintergrund kommt zurück, wenn du es ausschaltest.</string>
+    <string name="effect_wallpaper_title">Gedimmtes Hintergrundbild</string>
+    <string name="effect_wallpaper_description">Das Hintergrundbild tritt zurück. Es wird weder ersetzt noch verändert.</string>
     <string name="short_grayscale">Grau</string>
     <string name="short_warm_light">Warm</string>
     <string name="short_extra_dim">Dunkel</string>
-    <string name="short_bold_text">Fett</string>
-    <string name="short_no_animations">Ruhig</string>
     <string name="short_paper">Textur</string>
     <string name="short_wallpaper">Hintergrund</string>
 
@@ -35,32 +28,26 @@
     <string name="warm_mode_gradual">Allmählich</string>
     <string name="warm_mode_always">Immer warm</string>
 
-    <string name="theme_system">System</string>
-    <string name="theme_light">Hell</string>
-    <string name="theme_dark">Dunkel</string>
 
     <string name="section_setup">Einrichtung</string>
-    <string name="setup_secure_title">Systemberechtigung</string>
-    <string name="setup_secure_pending">Nötig für Graustufen, warmes Licht, Extradunkel, Fettschrift und „Animationen aus“. Einmal von einem Computer mit verbundenem Telefon ausführen:</string>
-    <string name="setup_secure_done">Erteilt. Graustufen und „Animationen aus“ sind verfügbar.</string>
-    <string name="setup_service_title">Texturdienst</string>
-    <string name="setup_service_pending">Nötig, um die Papiertextur zu zeichnen. Aktiviere Carta unter den Bedienungshilfen.</string>
-    <string name="setup_service_done">Aktiv. Die Papiertextur kann über jeder App erscheinen.</string>
-    <string name="setup_service_action">Bedienungshilfen öffnen</string>
-    <string name="setup_service_restricted">Ist Carta dort ausgegraut? Android schränkt aus einer Datei installierte Apps ein: Öffne App-Info, tippe auf ⋮ und wähle Eingeschränkte Einstellungen zulassen.</string>
-    <string name="setup_service_info_action">App-Info öffnen</string>
-    <string name="setup_files_title">Dateizugriff</string>
-    <string name="setup_files_pending">Nötig, um deinen Hintergrund zu sichern und später wiederherzustellen. Android erlaubt das nur mit Zugriff auf alle Dateien.</string>
-    <string name="setup_files_done">Erteilt. Dein Hintergrund wird vor jeder Änderung gesichert.</string>
-    <string name="setup_files_action">Zugriff erlauben</string>
 
-    <string name="missing_permission">Erteile zuerst die Systemberechtigung, siehe Einrichtung.</string>
-    <string name="missing_files_access">Erteile zuerst den Dateizugriff, siehe Einrichtung.</string>
 
     <string name="widget_label">Carta-Schalter</string>
     <string name="widget_description">Schalte Carta vom Startbildschirm aus ein und aus.</string>
     <string name="widget_state_on">An</string>
     <string name="widget_state_off">Aus</string>
-    <string name="widget_theme_label">Carta hell und dunkel</string>
-    <string name="widget_theme_description">Carta im hellen oder dunklen Design vom Startbildschirm aus einschalten.</string>
+    <string name="effect_dark_title">Dunkles Design</string>
+    <string name="effect_dark_description">Schaltet das Telefon ins dunkle Design, solange Carta aktiv ist.</string>
+    <string name="short_dark">Dunkel</string>
+    <string name="setup_modes_title">Bildschirmmodi</string>
+    <string name="setup_modes_pending">Für Graustufen, dunkles Design und gedimmtes Hintergrundbild. Android nennt es „Zugriff auf Bitte nicht stören“; Benachrichtigungen bleiben unverändert.</string>
+    <string name="setup_modes_done">Erlaubt.</string>
+    <string name="setup_overlay_title">Über anderen Apps</string>
+    <string name="setup_overlay_pending">Für Papiertextur, warmes Licht und extra Dimmen.</string>
+    <string name="setup_overlay_done">Erlaubt.</string>
+    <string name="setup_action">Erlauben</string>
+    <string name="setup_hint">Aktiviere Carta in der Liste und komm zurück.</string>
+    <string name="missing_setup">Öffne Carta und erlaube zuerst den Zugriff.</string>
+    <string name="notification_channel">Bildschirmebene</string>
+    <string name="notification_text">Carta zeichnet auf dem Bildschirm</string>
 </resources>

@@ -26,11 +26,11 @@ Carta follows the phone’s light or dark theme and never changes it.
 
 A home screen widget (resizable from 1×1 to wide), a Quick Settings tile and an icon shortcut turn everything on and off. A second tile, the circle on the wide widget or a long press on the icon pauses Carta for five minutes. A screen saver shows time and date as a printed page. Warm tint, extra dim and texture have their own strength.
 
-**Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects and lets every notification through, unless you turn on Quiet reading. **Accessibility service** draws the layer above other apps, status and navigation bars included. Android trusts only this kind of layer: under any other, some apps (Google Calendar, for one) ignore taps on protected buttons. The service receives no events and cannot read the screen. Both are granted from the app’s Setup section. If Android greys the switch out for a downloaded APK, choose *Allow restricted settings* in Carta’s App info first.
+**Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects and lets every notification through, unless you turn on Quiet reading. **Accessibility service** draws the layer above other apps, status and navigation bars included. Android trusts only this kind of layer: under any other, some apps (Google Calendar, for one) ignore taps on protected buttons. The service receives no events and cannot read the screen. Both are granted from the app’s Setup section.
 
 ## Install
 
-Download `carta-<version>.apk` from [Releases](https://github.com/gregogalante/carta/releases), install it and follow the **Setup** section in the app.
+Get it on [Google Play](https://play.google.com/store/apps/details?id=com.gregoriogalante.carta) and follow the **Setup** section in the app.
 
 Updating from 1.x: turn Carta off first, or the settings it changed stay as they are.
 

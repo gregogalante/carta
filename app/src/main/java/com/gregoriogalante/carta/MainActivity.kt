@@ -125,10 +125,8 @@ class MainActivity : Activity() {
 
     /** One tap to what would otherwise stay hidden in Android's own screens. */
     private fun bindQuickAccess() {
-        findViewById<View>(R.id.access_widget).setOnClickListener {
-            AppWidgetManager.getInstance(this)
-                .requestPinAppWidget(ComponentName(this, EinkWidget::class.java), null, null)
-        }
+        findViewById<View>(R.id.access_widget).setOnClickListener { addWidget(EinkWidget::class.java) }
+        findViewById<View>(R.id.access_tone_widget).setOnClickListener { addWidget(ToneWidget::class.java) }
         findViewById<View>(R.id.access_tile).setOnClickListener {
             addTile(EinkTile::class.java, R.string.app_name, R.drawable.ic_page)
         }
@@ -138,6 +136,10 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.access_dream).setOnClickListener {
             startActivity(Intent(Settings.ACTION_DREAM_SETTINGS))
         }
+    }
+
+    private fun addWidget(widget: Class<*>) {
+        AppWidgetManager.getInstance(this).requestPinAppWidget(ComponentName(this, widget), null, null)
     }
 
     private fun addTile(tile: Class<*>, label: Int, icon: Int) {

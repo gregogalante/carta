@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2×1 and larger: one button per page tone, the current one filled; labels only where they fit. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:background="@drawable/bg_widget"
+    android:clipToOutline="true"
+    android:orientation="horizontal"
+    android:padding="6dp"
+    tools:targetApi="31">
+
+    <LinearLayout
+        android:id="@+id/widget_color"
+        style="@style/Carta.WidgetTone">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_tone_color" />
+
+        <TextView
+            android:id="@+id/widget_color_label"
+            style="@style/Carta.WidgetTone.Label"
+            android:text="@string/tone_color" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_gray"
+        style="@style/Carta.WidgetTone">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_tone_gray" />
+
+        <TextView
+            android:id="@+id/widget_gray_label"
+            style="@style/Carta.WidgetTone.Label"
+            android:text="@string/tone_gray" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_warm"
+        style="@style/Carta.WidgetTone">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_tone_warm" />
+
+        <TextView
+            android:id="@+id/widget_warm_label"
+            style="@style/Carta.WidgetTone.Label"
+            android:text="@string/tone_warm" />
+    </LinearLayout>
+</LinearLayout>

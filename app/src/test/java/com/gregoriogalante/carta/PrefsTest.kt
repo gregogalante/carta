@@ -1,10 +1,12 @@
 package com.gregoriogalante.carta
 
+import android.app.NotificationManager
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 
 @RunWith(RobolectricTestRunner::class)
 class PrefsTest {
@@ -29,6 +31,25 @@ class PrefsTest {
             assertEquals(tone, mode.tone())
             assertEquals(listOfNotNull(tone.toggle), Tone.entries.mapNotNull { it.toggle }.filter(mode::isSelected))
         }
+    }
+
+    @Test
+    fun `a tone button turns Carta on in that tone, changes it, then turns it off`() {
+        val app = RuntimeEnvironment.getApplication()
+        shadowOf(app.getSystemService(NotificationManager::class.java)).setNotificationPolicyAccessGranted(true)
+        val mode = EinkMode(app)
+
+        assertEquals(true, mode.toggle(Tone.COLOR)) // The dimmed wallpaper is left to apply.
+        assertEquals(Tone.COLOR to true, mode.tone() to mode.isActive())
+        assertEquals(true, mode.toggle(Tone.GRAY))
+        assertEquals(Tone.GRAY to true, mode.tone() to mode.isActive())
+
+        // Warm light needs the accessibility service: nothing changes without it.
+        assertEquals(false, mode.toggle(Tone.WARM))
+        assertEquals(Tone.GRAY to true, mode.tone() to mode.isActive())
+
+        assertEquals(true, mode.toggle(Tone.GRAY))
+        assertEquals(false, mode.isActive())
     }
 
     @Test

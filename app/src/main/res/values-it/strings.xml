@@ -33,6 +33,8 @@
 
     <string name="widget_label">Interruttore Carta</string>
     <string name="widget_description">Attiva e spegni Carta dalla schermata Home.</string>
+    <string name="tone_widget_label">Toni di Carta</string>
+    <string name="tone_widget_description">Attiva Carta a colori, in grigio o calda, e spegnila.</string>
     <string name="widget_state_on">Attiva</string>
     <string name="widget_state_off">Spenta</string>
     <string name="setup_modes_title">Modalità schermo</string>
@@ -69,6 +71,7 @@
     <string name="dim_intensity_title">Intensità ombra</string>
     <string name="section_access">Accesso rapido</string>
     <string name="access_widget">Aggiungi il widget</string>
+    <string name="access_tone_widget">Aggiungi il widget dei toni</string>
     <string name="access_tile">Aggiungi il riquadro rapido</string>
     <string name="access_pause_tile">Aggiungi il riquadro pausa</string>
     <string name="access_dream">Scegli il salvaschermo</string>

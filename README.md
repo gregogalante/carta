@@ -24,7 +24,7 @@ No computer, no adb. Android 15 or newer.
 
 Carta follows the phone’s light or dark theme and never changes it.
 
-A home screen widget (resizable from 1×1 to wide), a Quick Settings tile and an icon shortcut turn everything on and off. A second tile, the circle on the wide widget or a long press on the icon pauses Carta for five minutes. A screen saver shows time and date as a printed page. Warm tint, extra dim and texture have their own strength.
+A home screen widget (resizable from 1×1 to wide), a Quick Settings tile and an icon shortcut turn everything on and off. A second widget has one button per page tone: it turns Carta on in that tone, or off. A second tile, the circle on the wide widget or a long press on the icon pauses Carta for five minutes. A screen saver shows time and date as a printed page. Warm tint, extra dim and texture have their own strength.
 
 **Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects and lets every notification through, unless you turn on Quiet reading. **Accessibility service** draws the layer above other apps, status and navigation bars included. Android trusts only this kind of layer: under any other, some apps (Google Calendar, for one) ignore taps on protected buttons. The service receives no events and cannot read the screen. Both are granted from the app’s Setup section.
 

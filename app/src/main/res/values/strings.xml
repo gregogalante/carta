@@ -38,6 +38,8 @@
 
     <string name="widget_label">Carta switch</string>
     <string name="widget_description">Turn Carta on and off from the home screen.</string>
+    <string name="tone_widget_label">Carta tones</string>
+    <string name="tone_widget_description">Turn Carta on in color, gray or warm, and off again.</string>
     <string name="widget_state_on">On</string>
     <string name="widget_state_off">Off</string>
     <string name="setup_modes_title">Screen modes</string>
@@ -74,6 +76,7 @@
     <string name="dim_intensity_title">Dim strength</string>
     <string name="section_access">Quick access</string>
     <string name="access_widget">Add the widget</string>
+    <string name="access_tone_widget">Add the tone widget</string>
     <string name="access_tile">Add the Quick Settings tile</string>
     <string name="access_pause_tile">Add the pause tile</string>
     <string name="access_dream">Choose the screen saver</string>

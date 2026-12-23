@@ -51,6 +51,14 @@ class EinkMode(private val context: Context) {
         return true
     }
 
+    /** Switches Carta on in [tone], or off if it already is. Returns false when it is not allowed to. */
+    fun toggle(tone: Tone): Boolean {
+        if (isActive() && tone() == tone) return toggle()
+        if (tone.toggle != null && !isGranted(tone.toggle.requirement)) return false
+        setTone(tone)
+        return isActive() || toggle()
+    }
+
     fun isPaused() = prefs.resumeAt() != 0L
 
     /** Switches Carta off for a few minutes, after which it comes back by itself. */
@@ -74,6 +82,7 @@ class EinkMode(private val context: Context) {
         }
         if (isPaused()) scheduleResume() // The overlay follows the preferences by itself.
         EinkWidget.refreshAll(context)
+        ToneWidget.refreshAll(context)
         EinkTile.refresh(context)
         EinkPauseTile.refresh(context)
         ToggleActivity.publishShortcut(context, prefs.isActive())

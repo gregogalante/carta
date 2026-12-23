@@ -394,6 +394,13 @@
             <View style="@style/Carta.Divider" />
 
             <TextView
+                android:id="@+id/access_tone_widget"
+                style="@style/Carta.Action"
+                android:text="@string/access_tone_widget" />
+
+            <View style="@style/Carta.Divider" />
+
+            <TextView
                 android:id="@+id/access_tile"
                 style="@style/Carta.Action"
                 android:text="@string/access_tile" />

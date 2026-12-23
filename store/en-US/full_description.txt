@@ -4,18 +4,20 @@ Ideal for reading in the evening, for a less distracting phone and for anyone wh
 
 WHAT CARTA CAN DO
 • Grayscale mode: removes color from the whole screen, so apps pull less at your attention
-• Paper texture: a subtle e-ink grain with softer blacks, automatic or adjustable
-• Warm light: a warm tint that deepens in the evening, or stays on all day
+• Paper texture: smooth, rough, laid or recycled grain with softer blacks, as subtle or strong as you like
+• Warm light: a warm tint that deepens in the evening, or stays on all day (instead of grayscale)
 • Extra dim: a soft shade that takes the glare off white pages
 • Dimmed wallpaper: your wallpaper fades into the background, without being changed
-• Home screen widget: switch Carta on and off without opening the app
+• Quiet reading: silences notifications, while alarms, media, favorites and repeat callers get through (off by default)
+• Five-minute pause: see a photo or a map in color, then the page comes back by itself
+• Home screen widget, Quick Settings tile and screen saver
 
 YOU CHOOSE THE EFFECTS
 Pick only what you like. Carta remembers your setup and applies it all together.
 
 SIMPLE SETUP
 No computer, no root, no adb. Carta asks for two permissions, each with one switch in Android settings:
-• Do Not Disturb access: used only to create a screen mode for grayscale and wallpaper dimming. Your notifications are not silenced or changed.
+• Do Not Disturb access: used only to create a screen mode for grayscale, wallpaper dimming, quiet reading and no always-on display. Notifications are silenced only if you turn on Quiet reading, and are never read.
 • Accessibility service: Carta uses the AccessibilityService API only to draw the texture, warm tint and dimming over other apps without blocking their buttons. It receives no events, reads nothing on your screen and collects no data. It is optional: grayscale, dimmed wallpaper and quiet reading work without it.
 
 PRIVATE BY DESIGN

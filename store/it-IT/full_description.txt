@@ -4,18 +4,20 @@ Ideale per leggere la sera, per un telefono che distrae meno e per chi ama l’a
 
 COSA PUÒ FARE CARTA
 • Scala di grigi: toglie il colore a tutto lo schermo, così le app richiamano meno l’attenzione
-• Texture carta: una grana e-ink delicata con neri più morbidi, automatica o regolabile
-• Luce calda: una tinta calda che si intensifica la sera, oppure sempre attiva
+• Texture carta: grana liscia, ruvida, vergata o riciclata con neri più morbidi, lieve o marcata come preferisci
+• Luce calda: una tinta calda che si intensifica la sera, oppure sempre attiva (in alternativa alla scala di grigi)
 • Luminosità extra ridotta: un’ombra leggera che toglie l’abbaglio dalle pagine bianche
 • Sfondo attenuato: lo sfondo si fa discreto, senza essere modificato
-• Widget: accendi e spegni Carta dalla schermata Home
+• Lettura tranquilla: silenzia le notifiche, mentre sveglie, media, preferiti e chiamate ripetute passano (spenta all’inizio)
+• Pausa di cinque minuti: guardi una foto o una mappa a colori, poi la pagina torna da sola
+• Widget, riquadro nelle Impostazioni rapide e salvaschermo
 
 SCEGLI TU GLI EFFETTI
 Attiva solo quelli che preferisci. Carta ricorda la tua configurazione e li applica tutti insieme.
 
 CONFIGURAZIONE SEMPLICE
 Niente computer, niente root, niente adb. Carta chiede due permessi, ognuno con un interruttore nelle impostazioni di Android:
-• Accesso Non disturbare: serve solo a creare una modalità schermo per scala di grigi e sfondo attenuato. Le notifiche non vengono silenziate né modificate.
+• Accesso Non disturbare: serve solo a creare una modalità schermo per scala di grigi, sfondo attenuato, lettura tranquilla e always-on spento. Le notifiche vengono silenziate solo se attivi Lettura tranquilla, e non vengono mai lette.
 • Servizio di accessibilità: Carta usa l’API AccessibilityService solo per disegnare texture, tinta calda e attenuazione sopra le altre app senza bloccarne i pulsanti. Non riceve eventi, non legge nulla sullo schermo e non raccoglie dati. È facoltativo: scala di grigi, sfondo attenuato e lettura tranquilla funzionano anche senza.
 
 PRIVACY PRIMA DI TUTTO

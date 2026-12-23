@@ -38,14 +38,12 @@
     <string name="setup_modes_title">Bildschirmmodi</string>
     <string name="setup_modes_pending">Für Graustufen, gedimmtes Hintergrundbild, ruhiges Lesen und ausgeschaltetes Always-on-Display. Android nennt das „Zugriff auf Nicht stören“; Benachrichtigungen ändern sich nur beim ruhigen Lesen.</string>
     <string name="setup_modes_done">Erlaubt.</string>
-    <string name="setup_overlay_title">Über anderen Apps</string>
-    <string name="setup_overlay_pending">Für Papierstruktur, warmes Licht und extra Abdunkeln.</string>
+    <string name="setup_overlay_title">Bedienungshilfe</string>
+    <string name="setup_overlay_pending">Für Papierstruktur, warmes Licht und extra Abdunkeln, ohne Tasten in anderen Apps zu blockieren.</string>
     <string name="setup_overlay_done">Erlaubt.</string>
     <string name="setup_action">Erlauben</string>
     <string name="setup_hint">Aktiviere Carta in der Liste und komm zurück.</string>
     <string name="missing_setup">Öffne Carta und erlaube zuerst den Zugriff.</string>
-    <string name="notification_channel">Bildschirmebene</string>
-    <string name="notification_text">Carta zeichnet auf dem Bildschirm</string>
 
     <string name="effect_quiet_title">Ruhiges Lesen</string>
     <string name="effect_quiet_description">Nur Wecker, Medien, Favoriten und wiederholte Anrufe.</string>
@@ -77,7 +75,9 @@
     <string name="pause_label">5 Min. Pause</string>
     <string name="hero_summary_paused">Pausiert, zurück um %1$s.</string>
     <string name="tile_already_added">Bereits hinzugefügt.</string>
-    <string name="section_touch">Tasten ohne Reaktion</string>
-    <string name="touch_pending">Manche Apps, etwa Google Kalender, ignorieren Tippen auf bestimmte Tasten, während Carta darüber zeichnet. Erlaube Carta als Bedienungshilfe, um das zu beheben. Sie zeichnet nur ihre Ebene: Sie liest weder den Bildschirm noch deine Eingaben.</string>
-    <string name="touch_done">Behoben: Carta zeichnet als Bedienungshilfe.</string>
+    <string name="overlay_service_description">Zeichnet die Ebene für Papier, warmes Licht und Abdunkeln. Liest weder den Bildschirm noch dein Tippen oder deine Eingaben.</string>
+    <string name="disclosure_title">Carta und die Bedienungshilfe</string>
+    <string name="disclosure_body">Carta nutzt die AccessibilityService-API von Android nur zu einem Zweck: ihre Ebene für Papier, warmes Licht und Abdunkeln über anderen Apps als Fenster zu zeichnen, dem Android vertraut, damit deren Tasten weiter auf dein Tippen reagieren.\n\nCarta liest damit weder den Bildschirm noch dein Tippen oder deine Eingaben und handelt nicht für dich. Es werden keine Daten abgerufen, erfasst oder geteilt.\n\nSie ist optional. Graustufen, gedimmtes Hintergrundbild und ruhiges Lesen funktionieren auch ohne. Du kannst sie jederzeit in den Android-Bedienungshilfen ausschalten.\n\nWenn du zustimmst, öffnen sich die Android-Bedienungshilfen: Wähle Carta und schalte sie ein.</string>
+    <string name="disclosure_agree">Zustimmen</string>
+    <string name="disclosure_decline">Nicht jetzt</string>
 </resources>

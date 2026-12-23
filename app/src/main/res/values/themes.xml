@@ -12,6 +12,15 @@
         <item name="android:colorAccent">@color/on_page</item>
         <item name="android:textColorPrimary">@color/on_page</item>
         <item name="android:textColorSecondary">@color/on_page_muted</item>
+        <item name="android:alertDialogTheme">@style/Theme.Carta.Dialog</item>
+    </style>
+
+    <style name="Theme.Carta.Dialog" parent="@android:style/ThemeOverlay.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:fontFamily">@font/literata</item>
+        <item name="android:textColorPrimary">@color/on_page</item>
+        <item name="android:textColorSecondary">@color/on_page_muted</item>
     </style>
 
     <!-- Implicit parent of the Carta.* styles below. -->

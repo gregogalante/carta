@@ -8,7 +8,7 @@ enum class Requirement {
     /** "Do Not Disturb access": lets Carta register a system mode, which carries the screen effects. */
     MODES,
 
-    /** "Display over other apps": the layer drawing texture, warm tint and dimming. */
+    /** The accessibility service: the layer drawing texture, warm tint and dimming. */
     OVERLAY,
 }
 

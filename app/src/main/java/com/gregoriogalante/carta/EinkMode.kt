@@ -1,8 +1,10 @@
 package com.gregoriogalante.carta
 
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
-import android.provider.Settings
 
 /**
  * Carta has a configuration (which effects the user selected, kept while off) and an on/off state.
@@ -19,7 +21,7 @@ class EinkMode(private val context: Context) {
 
     fun isGranted(requirement: Requirement) = when (requirement) {
         Requirement.MODES -> systemMode.hasAccess()
-        Requirement.OVERLAY -> Settings.canDrawOverlays(context)
+        Requirement.OVERLAY -> OverlayService.isEnabled(context)
     }
 
     /** Selected effects that can actually be applied. */
@@ -70,12 +72,19 @@ class EinkMode(private val context: Context) {
         if (systemMode.hasAccess()) {
             systemMode.apply(availableToggles().filter { prefs.isActive() && it.requirement == Requirement.MODES }.toSet())
         }
-        OverlayService.startIfNeeded(context) // It stops itself once there is nothing to draw.
+        if (isPaused()) scheduleResume() // The overlay follows the preferences by itself.
         EinkWidget.refreshAll(context)
         EinkTile.refresh(context)
         EinkPauseTile.refresh(context)
         ToggleActivity.publishShortcut(context, prefs.isActive())
     }
+
+    /** Ends the pause for who uses only the screen modes; the overlay service, if allowed, is more punctual. */
+    private fun scheduleResume() = context.getSystemService(AlarmManager::class.java).setAndAllowWhileIdle(
+        AlarmManager.RTC_WAKEUP,
+        prefs.resumeAt(),
+        PendingIntent.getBroadcast(context, 0, Intent(context, RefreshReceiver::class.java), PendingIntent.FLAG_IMMUTABLE),
+    )
 
     fun warmLightMode() = prefs.warmLightMode()
 

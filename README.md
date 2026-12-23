@@ -15,10 +15,10 @@ No computer, no adb. Android 15 or newer.
 | Effect | What it does | Needs |
 |---|---|---|
 | Page tone: Gray | Removes color from the whole screen. | Screen modes |
-| Page tone: Warm | A warm tint, gradual through the evening or always on. | Display over apps |
+| Page tone: Warm | A warm tint, gradual through the evening or always on. | Accessibility service |
 | Dimmed wallpaper | Fades the wallpaper into the background, without replacing it. | Screen modes |
-| Paper texture | A paper grain (smooth, rough, laid or recycled) over apps and slightly softened blacks, adjustable. | Display over apps |
-| Extra dim | A soft shade that lowers the whites. | Display over apps |
+| Paper texture | A paper grain (smooth, rough, laid or recycled) over apps and slightly softened blacks, adjustable. | Accessibility service |
+| Extra dim | A soft shade that lowers the whites. | Accessibility service |
 | Quiet reading | Silences notifications; alarms, media, starred and repeat callers get through. Off by default. | Screen modes |
 | No always-on display | Keeps the screen fully off when idle. Off by default. | Screen modes |
 
@@ -26,11 +26,7 @@ Carta follows the phone’s light or dark theme and never changes it.
 
 A home screen widget (resizable from 1×1 to wide), a Quick Settings tile and an icon shortcut turn everything on and off. A second tile, the circle on the wide widget or a long press on the icon pauses Carta for five minutes. A screen saver shows time and date as a printed page. Warm tint, extra dim and texture have their own strength.
 
-**Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects and lets every notification through, unless you turn on Quiet reading. **Display over apps** draws a layer above other apps, below the status and navigation bars; a foreground service keeps it there. Both are granted from the app's Setup section.
-
-### Unresponsive buttons
-
-Some apps (Google Calendar, for one) protect certain buttons from taps that pass under another app's window, however transparent. If a button ignores you while Carta is on, allow Carta as an *accessibility service* from the app's Unresponsive buttons section: Android trusts that kind of layer and lets the taps through. It is optional, receives no events and cannot read the screen. The layer then also covers the status and navigation bars. If Android greys the switch out for a downloaded APK, choose *Allow restricted settings* in Carta's App info first.
+**Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects and lets every notification through, unless you turn on Quiet reading. **Accessibility service** draws the layer above other apps, status and navigation bars included. Android trusts only this kind of layer: under any other, some apps (Google Calendar, for one) ignore taps on protected buttons. The service receives no events and cannot read the screen. Both are granted from the app’s Setup section. If Android greys the switch out for a downloaded APK, choose *Allow restricted settings* in Carta’s App info first.
 
 ## Install
 

@@ -1,13 +1,13 @@
 package com.gregoriogalante.carta
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.StatusBarManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.drawable.Icon
-import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
@@ -62,9 +62,6 @@ class MainActivity : Activity() {
 
         findViewById<View>(R.id.modes_button).setOnClickListener { openSettingsFor(Requirement.MODES) }
         findViewById<View>(R.id.overlay_button).setOnClickListener { openSettingsFor(Requirement.OVERLAY) }
-        findViewById<View>(R.id.touch_button).setOnClickListener {
-            openSettings(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
         findViewById<TextView>(R.id.version).text =
             getString(R.string.version, packageManager.getPackageInfo(packageName, 0).versionName)
     }
@@ -200,16 +197,28 @@ class MainActivity : Activity() {
     }
 
     private fun openSettingsFor(requirement: Requirement) {
-        openSettings(when (requirement) {
-            Requirement.MODES -> Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
-            Requirement.OVERLAY ->
-                Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null))
-        })
+        when (requirement) {
+            Requirement.MODES -> openSettings(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+            Requirement.OVERLAY -> askForAccessibility()
+        }
     }
 
-    private fun openSettings(intent: Intent) {
+    /** Google Play requires this disclosure, and an explicit yes, right before the accessibility settings. */
+    private fun askForAccessibility() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.disclosure_title)
+            .setMessage(R.string.disclosure_body)
+            .setPositiveButton(R.string.disclosure_agree) { _, _ ->
+                openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+            }
+            .setNegativeButton(R.string.disclosure_decline, null)
+            .show()
+            .findViewById<TextView>(android.R.id.message).setTextAppearance(R.style.Carta_Body)
+    }
+
+    private fun openSettings(action: String) {
         Toast.makeText(this, R.string.setup_hint, Toast.LENGTH_LONG).show()
-        startActivity(intent)
+        startActivity(Intent(action))
     }
 
     private fun refreshEffects() {
@@ -262,9 +271,6 @@ class MainActivity : Activity() {
             R.string.setup_modes_pending, R.string.setup_modes_done)
         showSetup(Requirement.OVERLAY, 2, R.id.overlay_marker, R.id.overlay_body, R.id.overlay_button,
             R.string.setup_overlay_pending, R.string.setup_overlay_done)
-        val touchFixed = TrustedLayerService.isEnabled(this)
-        findViewById<TextView>(R.id.touch_body).setText(if (touchFixed) R.string.touch_done else R.string.touch_pending)
-        findViewById<View>(R.id.touch_button).visibility = if (touchFixed) View.GONE else View.VISIBLE
     }
 
     private fun showSetup(

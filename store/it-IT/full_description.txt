@@ -16,18 +16,14 @@ Attiva solo quelli che preferisci. Carta ricorda la tua configurazione e li appl
 CONFIGURAZIONE SEMPLICE
 Niente computer, niente root, niente adb. Carta chiede due permessi, ognuno con un interruttore nelle impostazioni di Android:
 • Accesso Non disturbare: serve solo a creare una modalità schermo per scala di grigi e sfondo attenuato. Le notifiche non vengono silenziate né modificate.
-• Mostra sopra altre app: serve solo a disegnare texture, tinta calda e attenuazione.
-
-FACOLTATIVO: SERVIZIO DI ACCESSIBILITÀ
-Alcune app ignorano i tocchi su certi pulsanti mentre un’altra app disegna sopra. Se succede, puoi consentire Carta come servizio di accessibilità: Carta lo usa solo per disegnare lo stesso livello in un modo che lascia passare i tocchi. Non riceve eventi, non legge nulla sullo schermo e non raccoglie dati. Carta funziona anche senza.
+• Servizio di accessibilità: Carta usa l’API AccessibilityService solo per disegnare texture, tinta calda e attenuazione sopra le altre app senza bloccarne i pulsanti. Non riceve eventi, non legge nulla sullo schermo e non raccoglie dati. È facoltativo: scala di grigi, sfondo attenuato e lettura tranquilla funzionano anche senza.
 
 PRIVACY PRIMA DI TUTTO
 Nessun permesso internet, niente pubblicità, account o tracciamento. Carta non legge il contenuto dello schermo.
 
 DA SAPERE
 • Richiede Android 15 o successivo.
-• Texture, luce calda e attenuazione coprono barra di stato e barra di navigazione solo con il servizio di accessibilità facoltativo.
-• Android può avvisare che Carta si sta sovrapponendo ad altre app.
+• Texture, luce calda e attenuazione coprono tutto lo schermo, barra di stato e di navigazione incluse.
 • Carta segue il tema chiaro o scuro del telefono e non lo cambia.
 
 Carta è gratuita e open source.

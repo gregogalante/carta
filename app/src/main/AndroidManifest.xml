@@ -2,11 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Each granted by the user with one switch in Settings. -->
+    <!-- Granted by the user with one switch in Settings, like the accessibility service below. -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
@@ -73,18 +70,9 @@
                 android:resource="@xml/dream_page_info" />
         </service>
 
+        <!-- Draws the overlay as a window Android trusts, so buttons under it keep working. -->
         <service
             android:name=".OverlayService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Keeps a user-enabled paper texture and tint layer on screen" />
-        </service>
-
-        <!-- Optional: draws the overlay as a trusted window, so protected buttons keep working. -->
-        <service
-            android:name=".TrustedLayerService"
             android:exported="false"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
@@ -92,11 +80,11 @@
             </intent-filter>
             <meta-data
                 android:name="android.accessibilityservice"
-                android:resource="@xml/trusted_layer_info" />
+                android:resource="@xml/overlay_service_info" />
         </service>
 
         <receiver
-            android:name=".BootReceiver"
+            android:name=".RefreshReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

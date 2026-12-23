@@ -38,14 +38,12 @@
     <string name="setup_modes_title">Modes d’écran</string>
     <string name="setup_modes_pending">Pour les niveaux de gris, le fond atténué, la lecture au calme et l’affichage permanent coupé. Android l’appelle « Accès Ne pas déranger » ; les notifications ne changent qu’avec la lecture au calme.</string>
     <string name="setup_modes_done">Autorisé.</string>
-    <string name="setup_overlay_title">Superposition aux applis</string>
-    <string name="setup_overlay_pending">Pour la texture papier, la lumière chaude et l’atténuation.</string>
+    <string name="setup_overlay_title">Service d’accessibilité</string>
+    <string name="setup_overlay_pending">Pour la texture papier, la lumière chaude et l’atténuation, sans bloquer les boutons des autres applis.</string>
     <string name="setup_overlay_done">Autorisé.</string>
     <string name="setup_action">Autoriser</string>
     <string name="setup_hint">Activez Carta dans la liste, puis revenez.</string>
     <string name="missing_setup">Ouvrez Carta et autorisez-la d’abord.</string>
-    <string name="notification_channel">Calque d’écran</string>
-    <string name="notification_text">Carta dessine sur votre écran</string>
 
     <string name="effect_quiet_title">Lecture au calme</string>
     <string name="effect_quiet_description">Seuls alarmes, médias, favoris et appels répétés passent.</string>
@@ -77,7 +75,9 @@
     <string name="pause_label">Pause 5 min</string>
     <string name="hero_summary_paused">En pause, reprise à %1$s.</string>
     <string name="tile_already_added">Déjà ajouté.</string>
-    <string name="section_touch">Boutons sans réponse</string>
-    <string name="touch_pending">Certaines applis, comme Google Agenda, ignorent les appuis sur certains boutons quand Carta dessine par-dessus. Pour y remédier, autorisez Carta comme service d’accessibilité. Il dessine seulement son calque : il ne lit ni l’écran ni ce que vous écrivez.</string>
-    <string name="touch_done">Résolu : Carta dessine comme service d’accessibilité.</string>
+    <string name="overlay_service_description">Dessine le calque de papier, de lumière chaude et d’atténuation. Ne lit ni l’écran, ni vos appuis, ni ce que vous écrivez.</string>
+    <string name="disclosure_title">Carta et le service d’accessibilité</string>
+    <string name="disclosure_body">Carta utilise l’API AccessibilityService d’Android dans un seul but : dessiner son calque de papier, de lumière chaude et d’atténuation par-dessus les autres applis, comme une fenêtre de confiance pour Android, afin que leurs boutons continuent de répondre à vos appuis.\n\nCarta ne s’en sert pas pour lire l’écran, vos appuis ou ce que vous écrivez, et n’agit pas à votre place. Aucune donnée n’est consultée, collectée ni partagée.\n\nC’est facultatif. Sans lui, les niveaux de gris, le fond atténué et la lecture au calme fonctionnent toujours. Vous pouvez le désactiver à tout moment dans les paramètres d’accessibilité d’Android.\n\nSi vous acceptez, les paramètres d’accessibilité d’Android s’ouvrent : choisissez Carta et activez-la.</string>
+    <string name="disclosure_agree">Accepter</string>
+    <string name="disclosure_decline">Pas maintenant</string>
 </resources>

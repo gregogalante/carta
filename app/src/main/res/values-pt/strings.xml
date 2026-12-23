@@ -38,14 +38,12 @@
     <string name="setup_modes_title">Modos de ecrã</string>
     <string name="setup_modes_pending">Para escala de cinza, plano de fundo atenuado, leitura tranquila e tela sempre ativa desligada. O Android chama de “Acesso ao Não perturbe”; as notificações só mudam com a leitura tranquila.</string>
     <string name="setup_modes_done">Permitido.</string>
-    <string name="setup_overlay_title">Sobrepor a outras apps</string>
-    <string name="setup_overlay_pending">Para textura de papel, luz quente e escurecimento extra.</string>
+    <string name="setup_overlay_title">Serviço de acessibilidade</string>
+    <string name="setup_overlay_pending">Para textura de papel, luz quente e escurecimento extra, sem bloquear os botões de outras apps.</string>
     <string name="setup_overlay_done">Permitido.</string>
     <string name="setup_action">Permitir</string>
     <string name="setup_hint">Ative o Carta na lista e volte.</string>
     <string name="missing_setup">Abra o Carta e permita primeiro o acesso.</string>
-    <string name="notification_channel">Camada de ecrã</string>
-    <string name="notification_text">O Carta está a desenhar no ecrã</string>
 
     <string name="effect_quiet_title">Leitura tranquila</string>
     <string name="effect_quiet_description">Só passam alarmes, mídia, favoritos e chamadas repetidas.</string>
@@ -77,7 +75,9 @@
     <string name="pause_label">Pausa 5 min</string>
     <string name="hero_summary_paused">Em pausa, volta às %1$s.</string>
     <string name="tile_already_added">Já adicionado.</string>
-    <string name="section_touch">Botões que não respondem</string>
-    <string name="touch_pending">Algumas apps, como o Google Agenda, ignoram toques em certos botões enquanto o Carta desenha por cima. Para resolver, permita o Carta como serviço de acessibilidade. Ele só desenha a sua camada: não lê a tela nem o que você escreve.</string>
-    <string name="touch_done">Resolvido: o Carta desenha como serviço de acessibilidade.</string>
+    <string name="overlay_service_description">Desenha a camada de papel, luz quente e escurecimento. Não lê a tela, os seus toques ou o que você escreve.</string>
+    <string name="disclosure_title">Carta e o serviço de acessibilidade</string>
+    <string name="disclosure_body">O Carta usa a API AccessibilityService do Android com um único objetivo: desenhar a sua camada de papel, luz quente e escurecimento sobre outras apps, como uma janela em que o Android confia, para que os botões delas continuem a responder aos seus toques.\n\nO Carta não a usa para ler a tela, os seus toques ou o que você escreve, e não age por você. Nenhum dado é acessado, coletado ou compartilhado.\n\nÉ opcional. Sem ele, escala de cinza, plano de fundo atenuado e leitura tranquila continuam funcionando. Você pode desativá-lo quando quiser nas configurações de acessibilidade do Android.\n\nSe você aceitar, as configurações de acessibilidade do Android se abrem: escolha o Carta e ative-o.</string>
+    <string name="disclosure_agree">Aceito</string>
+    <string name="disclosure_decline">Agora não</string>
 </resources>

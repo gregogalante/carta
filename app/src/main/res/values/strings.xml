@@ -43,14 +43,12 @@
     <string name="setup_modes_title">Screen modes</string>
     <string name="setup_modes_pending">For grayscale, dimmed wallpaper, quiet reading and no always-on display. Android calls it “Do Not Disturb access”; notifications change only with quiet reading.</string>
     <string name="setup_modes_done">Allowed.</string>
-    <string name="setup_overlay_title">Display over apps</string>
-    <string name="setup_overlay_pending">For paper texture, warm light and extra dim.</string>
+    <string name="setup_overlay_title">Accessibility service</string>
+    <string name="setup_overlay_pending">For paper texture, warm light and extra dim, without blocking buttons in other apps.</string>
     <string name="setup_overlay_done">Allowed.</string>
     <string name="setup_action">Allow</string>
     <string name="setup_hint">Turn on Carta in the list, then come back.</string>
     <string name="missing_setup">Open Carta and allow it first.</string>
-    <string name="notification_channel">Screen layer</string>
-    <string name="notification_text">Carta is drawing on your screen</string>
 
     <string name="effect_quiet_title">Quiet reading</string>
     <string name="effect_quiet_description">Only alarms, media, favorites and repeat calls get through.</string>
@@ -83,7 +81,9 @@
     <string name="hero_summary_paused">Paused, back at %1$s.</string>
     <string name="tile_already_added">Already added.</string>
     <string name="widget_state_paused" translatable="false">→ %1$s</string>
-    <string name="section_touch">Unresponsive buttons</string>
-    <string name="touch_pending">Some apps, like Google Calendar, ignore taps on certain buttons while Carta draws over them. To fix it, allow Carta as an accessibility service. It only draws its layer: it does not read the screen or what you type.</string>
-    <string name="touch_done">Fixed: Carta draws as an accessibility service.</string>
+    <string name="overlay_service_description">Draws the paper, warm light and dimming layer. It does not read your screen, your taps or what you type.</string>
+    <string name="disclosure_title">Carta and the accessibility service</string>
+    <string name="disclosure_body">Carta uses Android’s AccessibilityService API for one purpose: to draw its paper, warm light and dimming layer over other apps, as a window that Android trusts, so their buttons keep responding to your taps.\n\nCarta does not use it to read your screen, your taps or what you type, and does not act for you. No data is accessed, collected or shared.\n\nIt is optional. Without it, grayscale, dimmed wallpaper and quiet reading still work. You can turn it off at any time in Android’s accessibility settings.\n\nIf you agree, Android’s accessibility settings open: choose Carta and turn it on.</string>
+    <string name="disclosure_agree">Agree</string>
+    <string name="disclosure_decline">Not now</string>
 </resources>

@@ -18,12 +18,15 @@ No computer, no root, no adb. Carta asks for two permissions, each with one swit
 • Do Not Disturb access: used only to create a screen mode for grayscale and wallpaper dimming. Your notifications are not silenced or changed.
 • Display over other apps: used only to draw the texture, warm tint and dimming.
 
+OPTIONAL: ACCESSIBILITY SERVICE
+Some apps ignore taps on certain buttons while another app draws over them. If that happens, you can allow Carta as an accessibility service: Carta uses it only to draw the same layer in a way Android lets taps through. It receives no events, reads nothing on your screen and collects no data. Carta works without it.
+
 PRIVATE BY DESIGN
 No internet permission, no ads, no accounts, no tracking. Carta does not read what is on your screen.
 
 GOOD TO KNOW
 • Requires Android 15 or newer.
-• Texture, warm light and extra dim do not cover the status and navigation bars.
+• Texture, warm light and extra dim cover the status and navigation bars only with the optional accessibility service.
 • Android may show a notice that Carta is displaying over other apps.
 • Carta follows your light or dark theme and does not change it.
 

@@ -62,6 +62,9 @@ class MainActivity : Activity() {
 
         findViewById<View>(R.id.modes_button).setOnClickListener { openSettingsFor(Requirement.MODES) }
         findViewById<View>(R.id.overlay_button).setOnClickListener { openSettingsFor(Requirement.OVERLAY) }
+        findViewById<View>(R.id.touch_button).setOnClickListener {
+            openSettings(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
         findViewById<TextView>(R.id.version).text =
             getString(R.string.version, packageManager.getPackageInfo(packageName, 0).versionName)
     }
@@ -197,11 +200,14 @@ class MainActivity : Activity() {
     }
 
     private fun openSettingsFor(requirement: Requirement) {
-        val intent = when (requirement) {
+        openSettings(when (requirement) {
             Requirement.MODES -> Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
             Requirement.OVERLAY ->
                 Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", packageName, null))
-        }
+        })
+    }
+
+    private fun openSettings(intent: Intent) {
         Toast.makeText(this, R.string.setup_hint, Toast.LENGTH_LONG).show()
         startActivity(intent)
     }
@@ -256,6 +262,9 @@ class MainActivity : Activity() {
             R.string.setup_modes_pending, R.string.setup_modes_done)
         showSetup(Requirement.OVERLAY, 2, R.id.overlay_marker, R.id.overlay_body, R.id.overlay_button,
             R.string.setup_overlay_pending, R.string.setup_overlay_done)
+        val touchFixed = TrustedLayerService.isEnabled(this)
+        findViewById<TextView>(R.id.touch_body).setText(if (touchFixed) R.string.touch_done else R.string.touch_pending)
+        findViewById<View>(R.id.touch_button).visibility = if (touchFixed) View.GONE else View.VISIBLE
     }
 
     private fun showSetup(

@@ -77,4 +77,7 @@
     <string name="pause_label">5 Min. Pause</string>
     <string name="hero_summary_paused">Pausiert, zurück um %1$s.</string>
     <string name="tile_already_added">Bereits hinzugefügt.</string>
+    <string name="section_touch">Tasten ohne Reaktion</string>
+    <string name="touch_pending">Manche Apps, etwa Google Kalender, ignorieren Tippen auf bestimmte Tasten, während Carta darüber zeichnet. Erlaube Carta als Bedienungshilfe, um das zu beheben. Sie zeichnet nur ihre Ebene: Sie liest weder den Bildschirm noch deine Eingaben.</string>
+    <string name="touch_done">Behoben: Carta zeichnet als Bedienungshilfe.</string>
 </resources>

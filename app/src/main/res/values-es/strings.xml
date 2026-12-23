@@ -77,4 +77,7 @@
     <string name="pause_label">Pausa 5 min</string>
     <string name="hero_summary_paused">En pausa, vuelve a las %1$s.</string>
     <string name="tile_already_added">Ya está añadido.</string>
+    <string name="section_touch">Botones que no responden</string>
+    <string name="touch_pending">Algunas apps, como Google Calendar, ignoran los toques en ciertos botones mientras Carta dibuja encima. Para solucionarlo, permite Carta como servicio de accesibilidad. Solo dibuja su capa: no lee la pantalla ni lo que escribes.</string>
+    <string name="touch_done">Solucionado: Carta dibuja como servicio de accesibilidad.</string>
 </resources>

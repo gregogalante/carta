@@ -77,4 +77,7 @@
     <string name="pause_label">Pause 5 min</string>
     <string name="hero_summary_paused">En pause, reprise à %1$s.</string>
     <string name="tile_already_added">Déjà ajouté.</string>
+    <string name="section_touch">Boutons sans réponse</string>
+    <string name="touch_pending">Certaines applis, comme Google Agenda, ignorent les appuis sur certains boutons quand Carta dessine par-dessus. Pour y remédier, autorisez Carta comme service d’accessibilité. Il dessine seulement son calque : il ne lit ni l’écran ni ce que vous écrivez.</string>
+    <string name="touch_done">Résolu : Carta dessine comme service d’accessibilité.</string>
 </resources>

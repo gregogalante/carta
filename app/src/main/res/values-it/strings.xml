@@ -77,4 +77,7 @@
     <string name="pause_label">Pausa 5 min</string>
     <string name="hero_summary_paused">In pausa, torna alle %1$s.</string>
     <string name="tile_already_added">Già aggiunto.</string>
+    <string name="section_touch">Pulsanti che non rispondono</string>
+    <string name="touch_pending">Alcune app, come Google Calendar, ignorano i tocchi su certi pulsanti mentre Carta disegna sopra. Per risolvere, consenti Carta come servizio di accessibilità. Disegna solo il suo livello: non legge lo schermo né ciò che scrivi.</string>
+    <string name="touch_done">Risolto: Carta disegna come servizio di accessibilità.</string>
 </resources>

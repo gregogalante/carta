@@ -28,6 +28,10 @@ A home screen widget (resizable from 1×1 to wide), a Quick Settings tile and an
 
 **Screen modes** is Android's *Do Not Disturb access*: Carta registers a mode that carries screen effects and lets every notification through, unless you turn on Quiet reading. **Display over apps** draws a layer above other apps, below the status and navigation bars; a foreground service keeps it there. Both are granted from the app's Setup section.
 
+### Unresponsive buttons
+
+Some apps (Google Calendar, for one) protect certain buttons from taps that pass under another app's window, however transparent. If a button ignores you while Carta is on, allow Carta as an *accessibility service* from the app's Unresponsive buttons section: Android trusts that kind of layer and lets the taps through. It is optional, receives no events and cannot read the screen. The layer then also covers the status and navigation bars. If Android greys the switch out for a downloaded APK, choose *Allow restricted settings* in Carta's App info first.
+
 ## Install
 
 Download `carta-<version>.apk` from [Releases](https://github.com/gregogalante/carta/releases), install it and follow the **Setup** section in the app.

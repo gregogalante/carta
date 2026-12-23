@@ -83,4 +83,7 @@
     <string name="hero_summary_paused">Paused, back at %1$s.</string>
     <string name="tile_already_added">Already added.</string>
     <string name="widget_state_paused" translatable="false">→ %1$s</string>
+    <string name="section_touch">Unresponsive buttons</string>
+    <string name="touch_pending">Some apps, like Google Calendar, ignore taps on certain buttons while Carta draws over them. To fix it, allow Carta as an accessibility service. It only draws its layer: it does not read the screen or what you type.</string>
+    <string name="touch_done">Fixed: Carta draws as an accessibility service.</string>
 </resources>

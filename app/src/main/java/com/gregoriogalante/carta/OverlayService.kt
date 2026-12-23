@@ -29,8 +29,8 @@ import java.time.LocalTime
 class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeListener {
 
     private val prefs by lazy { einkPrefs() }
-    private val windowManager by lazy { getSystemService(WindowManager::class.java) }
     private var overlay: PaperOverlayView? = null
+    private var overlayHost: Context? = null
     private val handler = Handler(Looper.getMainLooper())
 
     // The handler sleeps with the phone; the clock receiver catches up when the screen comes back.
@@ -47,6 +47,7 @@ class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeList
         super.onCreate()
         startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         prefs.registerOnSharedPreferenceChangeListener(this)
+        TrustedLayerService.onConnectionChanged = ::syncOverlay
         registerReceiver(clock, IntentFilter(Intent.ACTION_TIME_TICK).apply { addAction(Intent.ACTION_SCREEN_ON) })
     }
 
@@ -59,6 +60,7 @@ class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeList
 
     override fun onDestroy() {
         prefs.unregisterOnSharedPreferenceChangeListener(this)
+        TrustedLayerService.onConnectionChanged = null
         unregisterReceiver(clock)
         handler.removeCallbacks(endPause)
         removeOverlay()
@@ -77,10 +79,9 @@ class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeList
             handler.postDelayed(endPause, pauseLeft.coerceAtLeast(0))
             return removeOverlay()
         }
-        val view = overlay ?: PaperOverlayView(this).also {
-            windowManager.addView(it, overlayParams())
-            overlay = it
-        }
+        val host = TrustedLayerService.connected ?: this
+        if (host != overlayHost) removeOverlay()
+        val view = overlay ?: addOverlay(host)
         view.paperType = prefs.paperType()
         view.intensity = if (prefs.isOn(Toggle.PAPER)) prefs.paperIntensity() / 100f else 0f
         view.warmStrength = prefs.warmIntensity() / 50f
@@ -92,22 +93,34 @@ class OverlayService : Service(), SharedPreferences.OnSharedPreferenceChangeList
         view.dim = if (prefs.isOn(Toggle.EXTRA_DIM)) prefs.dimIntensity() / 50f else 0f
     }
 
-    private fun removeOverlay() {
-        overlay?.let(windowManager::removeView)
-        overlay = null
+    private fun addOverlay(host: Context) = PaperOverlayView(host).also {
+        val type = if (host is TrustedLayerService) {
+            LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+        } else {
+            LayoutParams.TYPE_APPLICATION_OVERLAY
+        }
+        host.getSystemService(WindowManager::class.java).addView(it, overlayParams(type))
+        overlay = it
+        overlayHost = host
     }
 
-    private fun overlayParams() = LayoutParams(
+    private fun removeOverlay() {
+        overlay?.let { overlayHost?.getSystemService(WindowManager::class.java)?.removeView(it) }
+        overlay = null
+        overlayHost = null
+    }
+
+    private fun overlayParams(type: Int) = LayoutParams(
         LayoutParams.MATCH_PARENT,
         LayoutParams.MATCH_PARENT,
-        LayoutParams.TYPE_APPLICATION_OVERLAY,
+        type,
         LayoutParams.FLAG_NOT_TOUCHABLE or
             LayoutParams.FLAG_NOT_FOCUSABLE or
             LayoutParams.FLAG_LAYOUT_IN_SCREEN or
             LayoutParams.FLAG_LAYOUT_NO_LIMITS,
         PixelFormat.TRANSLUCENT,
     ).apply {
-        // Android blocks touches passing through a more opaque window.
+        // Android blocks touches passing through a more opaque window; kept for both types, for one look.
         alpha = getSystemService(InputManager::class.java).maximumObscuringOpacityForTouch
         fitInsetsTypes = 0
         layoutInDisplayCutoutMode = LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS

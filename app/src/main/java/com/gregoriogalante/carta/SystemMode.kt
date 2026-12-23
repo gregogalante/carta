@@ -61,7 +61,8 @@ class SystemMode(private val context: Context) {
                     NotificationManager.INTERRUPTION_FILTER_ALL
                 },
             )
-            .setZenPolicy(quietPolicy())
+            // Android 15 rejects a policy on a rule that lets everything through.
+            .setZenPolicy(if (Toggle.QUIET in effects) quietPolicy() else null)
             .setIconResId(R.drawable.ic_page)
             .setDeviceEffects(
                 ZenDeviceEffects.Builder()
